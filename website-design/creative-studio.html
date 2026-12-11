@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIGIROOM — Interactive Landing Concept</title>
+<style>
+:root{
+  --paper:#eee9e2;--ink:#171514;--muted:#77716b;--orange:#ff6b24;
+  --coral:#ef8a68;--glass:rgba(255,255,255,.48);--line:rgba(255,255,255,.68);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:
+ radial-gradient(ellipse at 75% 20%,rgba(255,124,65,.22),transparent 28%),
+ radial-gradient(ellipse at 15% 60%,rgba(190,171,157,.35),transparent 30%),
+ linear-gradient(135deg,#f2eee8,#e5ddd5 55%,#f4eee7)}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1160px,calc(100% - 36px));z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border:1px solid var(--line);border-radius:99px;background:rgba(247,244,239,.54);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.logo{font-size:13px;font-weight:900;letter-spacing:-.08em}.logo span{color:var(--orange)}
+.navlinks{display:flex;gap:26px}.navlinks a,.nav-cta{font-size:10px;text-decoration:none;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}
+.navlinks a{opacity:.65;transition:.25s}.navlinks a:hover{opacity:1;color:var(--orange)}
+.nav-cta{padding:11px 17px;border-radius:30px;border:1px solid rgba(23,21,20,.22);transition:.25s}.nav-cta:hover{background:var(--ink);color:white}
+main{width:min(1160px,calc(100% - 40px));margin:auto}
+.hero{min-height:790px;padding:150px 0 90px;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--orange)}
+h1{font-size:clamp(66px,10vw,140px);line-height:.86;letter-spacing:-.055em;margin:28px 0 28px;font-weight:700;max-width:690px}
+h1 em{font-style:normal;color:#a39b93}
+.intro{max-width:360px;font-size:14px;line-height:1.65;color:#625c56}
+.actions{display:flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:15px 20px;background:var(--ink);color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-4px);background:var(--orange);box-shadow:0 12px 28px #f0783b44}
+.btn.secondary{background:transparent;color:var(--ink);border:1px solid #17151435}
+.visual{height:500px;position:relative;perspective:1000px}
+.orb{position:absolute;width:340px;height:340px;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 25%,#fff8ed 0 5%,#ffb17b 23%,#ff722e 52%,#c73c1c 75%,#69251d 100%);box-shadow:inset -25px -30px 55px #69251d55,0 45px 90px #c75b3540;animation:float 7s ease-in-out infinite}
+.orb:after{content:"";position:absolute;inset:8% 13% auto 15%;height:30%;border-radius:50%;background:linear-gradient(110deg,#fff9,transparent);filter:blur(15px);transform:rotate(-25deg)}
+.glass{position:absolute;border:1px solid rgba(255,255,255,.85);background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.24));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 25px 65px #4b34251c,inset 0 1px #ffffffb5;border-radius:24px}
+.card-a{width:245px;left:0;top:55px;padding:22px;transform:rotate(-7deg);animation:floatA 6s ease-in-out infinite}
+.card-b{width:245px;right:0;top:155px;padding:22px;transform:rotate(6deg);animation:floatB 7s ease-in-out infinite}
+.card-c{width:210px;left:48px;bottom:25px;padding:18px 20px;background:#191817;color:white;border-color:#ffffff22;transform:rotate(4deg);animation:floatC 8s ease-in-out infinite}
+.card-label{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:#80766e}
+.card-title{font-size:27px;letter-spacing:-.06em;margin:24px 0 7px}
+.card-copy{font-size:10px;line-height:1.5;color:#766d65}
+.card-c .card-label,.card-c .card-copy{color:#bcb4ad}.card-c .card-title{font-size:24px}
+.mini-btn{display:inline-flex;align-items:center;gap:12px;border-radius:99px;background:#171514;color:#fff;padding:10px 13px;font-size:9px;text-decoration:none;margin-top:14px;transition:.2s}
+.mini-btn:hover{background:var(--orange);transform:translateX(3px)}
+.dot{width:7px;height:7px;background:var(--orange);border-radius:50%;display:inline-block;margin-right:6px}
+.scroll-note{position:absolute;bottom:25px;left:0;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#817970}
+.section{padding:100px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}
+h2{font-size:clamp(44px,7vw,88px);line-height:.9;letter-spacing:-.08em;margin:16px 0 0;max-width:720px}
+.section-head p{max-width:260px;font-size:12px;line-height:1.6;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.service{min-height:250px;padding:25px;border-radius:23px;background:rgba(255,255,255,.45);border:1px solid #fff9;backdrop-filter:blur(14px);transition:transform .35s,background .35s;cursor:pointer;position:relative;overflow:hidden}
+.service:hover{transform:translateY(-9px);background:rgba(255,255,255,.75)}
+.service .num{font-size:10px;color:var(--orange);letter-spacing:.12em}
+.service h3{font-size:27px;letter-spacing:-.06em;margin:65px 0 10px}
+.service p{font-size:11px;line-height:1.55;color:#716a64;max-width:260px}
+.arrow{position:absolute;right:22px;top:20px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#171514;color:white;transition:.25s}
+.service:hover .arrow{background:var(--orange);transform:rotate(45deg)}
+.work{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}
+.work-card{min-height:360px;border-radius:24px;padding:26px;position:relative;overflow:hidden;background:#1b1918;color:white}
+.work-card.light{background:#d7cec4;color:#171514;min-height:280px}
+.work-card .big{font-size:clamp(44px,6vw,78px);line-height:.84;letter-spacing:-.09em;max-width:440px;position:relative;z-index:2}
+.work-card .tag{font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.streak{position:absolute;width:120%;height:95px;left:-10%;top:50%;transform:rotate(-18deg);background:linear-gradient(90deg,transparent,#ff5a23 35%,#ffb27d 50%,transparent 75%);filter:blur(22px);opacity:.9;animation:streak 5s ease-in-out infinite}
+.work-card.light .streak{top:65%;opacity:.5}
+.work-card .foot{position:absolute;bottom:24px;left:26px;font-size:10px;opacity:.7}
+.process{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #17151430;border-bottom:1px solid #17151430}
+.step{padding:24px 18px 28px 0;border-right:1px solid #17151420}.step:last-child{border:0}.step b{font-size:11px;color:var(--orange)}.step h3{font-size:19px;letter-spacing:-.04em;margin:30px 0 8px}.step p{font-size:10px;line-height:1.6;color:var(--muted);max-width:190px}
+.contact{padding:70px 35px;border-radius:28px;background:#191817;color:white;position:relative;overflow:hidden}
+.contact:after{content:"";position:absolute;width:360px;height:360px;right:-80px;top:-180px;border-radius:50%;background:radial-gradient(circle,#ff7c3b,transparent 68%);filter:blur(15px);opacity:.75}
+.contact h2{position:relative;z-index:1;max-width:700px}.contact .btn{position:relative;z-index:1;background:#fff;color:#171514;margin-top:28px}.contact .btn:hover{background:var(--orange);color:white}
+footer{padding:35px 0 45px;display:flex;justify-content:space-between;font-size:10px;color:#817970}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-54%) translateY(-8px)}}
+@keyframes floatA{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-13px)}}
+@keyframes floatB{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(3deg) translateY(12px)}}
+@keyframes floatC{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(1deg) translateY(-9px)}}
+@keyframes streak{0%,100%{transform:translateX(-8%) rotate(-18deg);opacity:.55}50%{transform:translateX(8%) rotate(-18deg);opacity:1}}
+@media(max-width:760px){
+ nav{top:10px;width:calc(100% - 20px);padding:10px 12px}.navlinks{gap:12px}.navlinks a{font-size:8px}.nav-cta{font-size:8px;padding:9px 11px}
+ main{width:calc(100% - 28px)}.hero{padding-top:130px;min-height:auto;grid-template-columns:1fr;gap:0}.hero-copy{position:relative;z-index:2}h1{font-size:clamp(65px,17vw,112px);line-height:.88;letter-spacing:-.045em;margin:25px 0}.visual{height:390px;margin-top:5px}.orb{width:245px;height:245px}.card-a{width:190px;left:0;top:30px;padding:16px}.card-b{width:190px;right:0;top:120px;padding:16px}.card-c{width:170px;left:15px;bottom:8px;padding:14px}.card-title{font-size:22px;margin:16px 0 6px}.card-c .card-title{font-size:20px}
+ .scroll-note{display:none}.section{padding:70px 0}.section-head{display:block}.section-head p{margin-top:20px}.services{grid-template-columns:1fr}.service{min-height:205px}.service h3{margin-top:45px}.work{grid-template-columns:1fr}.work-card{min-height:290px}.work-card.light{min-height:240px}.process{grid-template-columns:1fr 1fr}.step{padding:20px 12px 20px 0}.step:nth-child(2){border-right:0}.step:nth-child(3){border-top:1px solid #17151420}.step:nth-child(4){border-top:1px solid #17151420}.contact{padding:45px 23px}footer{gap:15px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<nav>
+  <a class="logo" href="#top" style="text-decoration:none;color:inherit">D<span>/</span>R</a>
+  <div class="navlinks">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a>
+  </div>
+  <a class="nav-cta" href="#contact">Let's talk ↗</a>
+</nav>
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Independent digital studio · 2026</div>
+      <h1>Ideas<br><em>into</em><br>impact.</h1>
+      <p class="intro">We shape digital experiences, websites and tools for brands with something to say. From the first idea to a clear, considered design.</p>
+      <div class="actions">
+        <a class="btn" href="#work">Explore work ↗</a>
+        <a class="btn secondary" href="#services">What we do</a>
+      </div>
+    </div>
+    <div class="visual" aria-label="Floating interactive glass cards">
+      <div class="orb"></div>
+      <div class="glass card-a">
+        <div class="card-label">Selected service / 01</div>
+        <div class="card-title">Digital<br>experiences.</div>
+        <div class="card-copy">Clear ideas. Strong visual language. Thoughtful details.</div>
+        <a class="mini-btn" href="#services">Discover <span>↗</span></a>
+      </div>
+      <div class="glass card-b">
+        <div class="card-label">Project preview</div>
+        <div class="card-title">Make it<br>matter<span style="color:var(--orange)">.</span></div>
+        <div class="card-copy">A digital presence built around your next move.</div>
+        <a class="mini-btn" href="#work">View concept <span>↗</span></a>
+      </div>
+      <div class="glass card-c">
+        <div class="card-label">Digiroom / note</div>
+        <div class="card-title">Less noise.<br>More meaning.</div>
+        <div class="card-copy">Independent thinking for digital-first brands.</div>
+      </div>
+    </div>
+    <div class="scroll-note">Scroll to explore ↓</div>
+  </section>
+  <section class="section reveal" id="about">
+    <div class="section-head">
+      <div><div class="eyebrow">01 / About studio</div><h2>We turn ideas<br>into <span style="color:#a39b93">digital form.</span></h2></div>
+      <p>Strategy, visual direction and digital design — brought together in one focused process.</p>
+    </div>
+  </section>
+  <section class="section reveal" id="services">
+    <div class="section-head"><div><div class="eyebrow">02 / What we do</div><h2>Small details.<br><span style="color:#a39b93">Big difference.</span></h2></div><p>Choose a starting point. We’ll shape the right solution around your project.</p></div>
+    <div class="services">
+      <article class="service" tabindex="0" data-note="Website design: structure, visual direction, responsive layouts and clickable Figma prototype.">
+        <span class="num">01 / WEBSITE DESIGN</span><span class="arrow">↗</span><h3>Landing pages</h3><p>One clear page to introduce your brand, product or service.</p>
+      </article>
+      <article class="service" tabindex="0" data-note="Telegram: bots and Mini Apps for enquiries, customer journeys and digital services.">
+        <span class="num">02 / TELEGRAM</span><span class="arrow">↗</span><h3>Bots & Mini Apps</h3><p>Useful tools that make customer interaction easier.</p>
+      </article>
+      <article class="service" tabindex="0" data-note="Digital systems: connected tools and automation, scoped individually for each business.">
+        <span class="num">03 / DIGITAL SYSTEMS</span><span class="arrow">↗</span><h3>Connected systems</h3><p>Thoughtful digital workflows built around real business needs.</p>
+      </article>
+    </div>
+    <p id="service-note" style="min-height:22px;margin-top:18px;font-size:11px;color:#746c65">Нажми на карточку, чтобы посмотреть подробности.</p>
+  </section>
+  <section class="section reveal" id="work">
+    <div class="section-head"><div><div class="eyebrow">03 / Selected concepts</div><h2>Made to be<br><span style="color:#a39b93">remembered.</span></h2></div><p>Concept projects created to explore digital possibilities and visual direction.</p></div>
+    <div class="work">
+      <article class="work-card"><div class="tag">Concept 01 / Creative identity</div><div class="streak"></div><div class="big" style="margin-top:80px">Move<br>different.</div><div class="foot">Visual direction · Landing page</div></article>
+      <article class="work-card light"><div class="tag">Concept 02 / Digital space</div><div class="streak"></div><div class="big" style="margin-top:65px">A new<br>point of view.</div><div class="foot">Interface concept · Prototype</div></article>
+    </div>
+  </section>
+  <section class="section reveal">
+    <div class="eyebrow">04 / How we work</div><h2 style="margin-bottom:38px">From first thought<br>to <span style="color:#a39b93">launch-ready design.</span></h2>
+    <div class="process">
+      <div class="step"><b>01</b><h3>Discover</h3><p>We learn about your idea, audience and goals.</p></div>
+      <div class="step"><b>02</b><h3>Define</h3><p>We shape the structure and creative direction.</p></div>
+      <div class="step"><b>03</b><h3>Design</h3><p>We build the visual experience and prototype.</p></div>
+      <div class="step"><b>04</b><h3>Deliver</h3><p>You receive a clear design ready for development.</p></div>
+    </div>
+  </section>
+  <section class="section reveal" id="contact">
+    <div class="contact">
+      <div class="eyebrow" style="color:#c9bdb3">05 / Start a project</div>
+      <h2>Have an idea?<br>Let’s give it <span style="color:#ff9567">shape.</span></h2>
+      <a class="btn" href="mailto:hello@digiroom.studio?subject=Project%20enquiry">Discuss your project ↗</a>
+    </div>
+  </section>
+  <footer><span>DIGIROOM © 2026</span><span>Digital design · Websites · Telegram</span><a href="#top" style="color:inherit;text-decoration:none">Back to top ↑</a></footer>
+</main>
+<script>
+const revealItems=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+revealItems.forEach(item=>observer.observe(item));
+const note=document.getElementById('service-note');
+document.querySelectorAll('.service').forEach(card=>{
+ const activate=()=>{note.textContent=card.dataset.note;document.querySelectorAll('.service').forEach(c=>c.style.outline='none');card.style.outline='1px solid rgba(255,107,36,.7)'};
+ card.addEventListener('click',activate);
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+});
+</script>
+</body>
+</html>
