@@ -626,51 +626,5 @@ footer p {
 
 </div>
 
-<nav class="bottom-nav" aria-label="Основная навигация">
-  <a href="index.html" class="active"><i class="nav-dot"></i><span>Главная</span></a>
-  <a href="#services"><i class="nav-dot"></i><span>Услуги</span></a>
-  <a href="#contact"><i class="nav-dot"></i><span>Контакты</span></a>
-</nav>
-
-
-<script>
-(function () {
-  const nav = document.querySelector('.bottom-nav');
-  if (!nav) return;
-  const links = Array.from(nav.querySelectorAll('a'));
-
-  function updateActiveLink() {
-    const currentFile = location.pathname.split('/').pop() || 'index.html';
-    const currentHash = location.hash;
-    let activeLink = currentHash
-      ? links.find(link => link.getAttribute('href') === currentHash)
-      : null;
-
-    if (!activeLink) {
-      activeLink = links.find(link => {
-        const href = link.getAttribute('href');
-        if (!href || href.startsWith('#')) return false;
-        const url = new URL(href, location.href);
-        return url.pathname.split('/').pop() === currentFile && !url.hash;
-      });
-    }
-
-    if (!activeLink && currentFile === 'bots.html') {
-      activeLink = links.find(link => link.getAttribute('href') === '#services');
-    }
-
-    links.forEach(link => {
-      const isActive = link === activeLink;
-      link.classList.toggle('active', isActive);
-      if (isActive) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-  }
-
-  updateActiveLink();
-  window.addEventListener('hashchange', updateActiveLink);
-})();
-</script>
-
 </body>
 </html>
