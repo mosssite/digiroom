@@ -21,7 +21,7 @@ h1 span{color:var(--red)}.intro{max-width:570px;margin:20px 0 30px;color:#625c57
 .panel{padding:26px;border:1px solid rgba(255,255,255,.85);border-radius:20px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);box-shadow:0 18px 50px rgba(0,0,0,.04)}
 label{display:block;margin:17px 0 7px;font-size:10px;font-weight:800;letter-spacing:.5px}
 input{display:block;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.7);font:500 13px Manrope,sans-serif;color:var(--ink);outline:none}
-input:focus{border-color:var(--red)}input::placeholder{color:#aaa39e}
+input:focus,textarea:focus{border-color:var(--red)}input::placeholder,textarea::placeholder{color:#aaa39e}textarea{display:block;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.7);font:500 13px Manrope,sans-serif;color:var(--ink);outline:none;resize:vertical}
 small{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.5}
 button{width:100%;margin-top:24px;padding:15px 18px;border:0;border-radius:30px;background:var(--ink);color:#fff;font:800 11px Manrope,sans-serif;letter-spacing:.5px;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
@@ -50,13 +50,19 @@ footer{margin-top:30px;color:var(--muted);font-size:9px;line-height:1.8}
 <label for="chatId">TELEGRAM CHAT ID КЛИЕНТА</label>
 <input id="chatId" name="chatId" inputmode="numeric" autocomplete="off" placeholder="Например, 123456789" required>
 <small>Клиент должен сначала открыть своего бота и нажать Start, иначе Telegram не разрешит отправить ему тестовое сообщение.</small>
+<label for="services">УСЛУГИ И ЦЕНЫ</label>
+<textarea id="services" name="services" rows="5" placeholder="Стрижка — 2 500 ₽&#10;Укладка — 1 800 ₽&#10;Консультация — Бесплатно" required></textarea>
+<small>Одна услуга на строку. Формат: название — цена.</small>
+<label for="timeSlots">ВРЕМЯ ЗАПИСИ</label>
+<input id="timeSlots" name="timeSlots" placeholder="10:00, 13:30, 16:00" required>
+<small>Укажи доступные слоты через запятую.</small>
 <label for="registrationKey">КЛЮЧ ДОСТУПА DIGIROOM</label>
 <input id="registrationKey" name="registrationKey" type="password" autocomplete="off" placeholder="REGISTRATION_KEY из Cloudflare" required>
 <small>Это секрет администратора. Не передавай его клиентам и не сохраняй на этой странице.</small>
 <button id="submitButton" type="submit">ПРОВЕРИТЬ И ПОДКЛЮЧИТЬ ↗</button>
 </form>
 <div class="result" id="result" role="status" aria-live="polite"></div>
-<div class="notice">Важно: это внутренняя административная страница, а не публичная форма для клиентов. Не отправляй ссылку вместе с ключом доступа. После успешного подключения сохрани выданный Client ID — он понадобится для настройки страницы записи.</div>
+<div class="notice">Важно: это внутренняя административная страница, а не публичная форма для клиентов. Не отправляй ссылку вместе с ключом доступа. После успешного подключения сохрани выданный Client ID — он понадобится для ссылки на универсальную страницу записи.</div>
 </section>
 <footer>DIGIROOM / DIGITAL SOLUTIONS STUDIO<br>Секреты не сохраняются в браузере.</footer>
 </main>
@@ -71,7 +77,22 @@ form.addEventListener("submit", async (event) => {
   const botToken = form.botToken.value.trim();
   const chatId = form.chatId.value.trim();
   const registrationKey = form.registrationKey.value.trim();
-  if (!businessName || !botToken || !chatId || !registrationKey) return;
+  const servicesText = form.services.value.trim();
+  const timeSlotsText = form.timeSlots.value.trim();
+  const services = servicesText.split(/\r?\n/).map(line => {
+    const parts = line.split(/\s*[—–-]\s*/);
+    if (parts.length < 2) return null;
+    const price = parts.pop().trim();
+    const name = parts.join(' — ').trim();
+    return name && price ? { name, price } : null;
+  });
+  const timeSlots = timeSlotsText.split(',').map(value => value.trim()).filter(Boolean);
+  if (!businessName || !botToken || !chatId || !registrationKey || !servicesText || !timeSlots.length || services.some(item => !item)) {
+    resultBox.style.display = 'block';
+    resultBox.className = 'result error';
+    resultBox.textContent = 'Заполни все поля. Для услуг используй формат «Название — цена», а время укажи через запятую.';
+    return;
+  }
   button.disabled = true;
   button.textContent = "ПРОВЕРЯЕМ ПОДКЛЮЧЕНИЕ...";
   resultBox.style.display = "none";
@@ -83,7 +104,7 @@ form.addEventListener("submit", async (event) => {
         "Content-Type": "application/json",
         "X-Registration-Key": registrationKey
       },
-      body: JSON.stringify({ businessName, botToken, chatId })
+      body: JSON.stringify({ businessName, botToken, chatId, services, timeSlots })
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.ok) {
