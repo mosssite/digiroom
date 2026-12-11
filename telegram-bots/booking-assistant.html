@@ -78,8 +78,7 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 .beauty-brand{display:flex;justify-content:space-between;align-items:center;padding:13px 14px 9px;font-size:9px;font-weight:800;letter-spacing:1.2px}
 .beauty-brand small{font-size:7px;color:#777;letter-spacing:1px}
 .beauty-hero{margin:0 12px;height:170px;position:relative;overflow:hidden;background:#777}
-.beauty-hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.beauty-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(223,23,44,.3),transparent 75%)}
+.beauty-hero img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .beauty-hero-copy{position:absolute;z-index:1;left:13px;bottom:12px;color:#fff}
 .beauty-hero-copy small{font-size:7px;font-weight:800;letter-spacing:1.5px}
 .beauty-hero-copy strong{display:block;font-size:29px;line-height:.95;letter-spacing:-1.6px;margin-top:5px}
@@ -138,7 +137,7 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 <div class="phone-head"><span class="dot"></span><div><div class="bot-name">Beauty Studio</div><span class="tg-sub">бот · онлайн</span></div></div>
 <div class="beauty-app" id="beautyApp">
 <div class="beauty-brand"><span>BEAUTY STUDIO</span><small>SELF CARE / 2026</small></div>
-<div class="beauty-hero"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Beauty editorial portrait"><div class="beauty-hero-copy"><small>BEAUTY / SELF CARE / YOU</small><strong>BEAUTY.<br>YOUR WAY.</strong></div></div>
+<div class="beauty-hero"><img src="https://images.unsplash.com/photo-1654969038161-ebd30ff4f73d?auto=format&fit=crop&w=900&q=85" alt="Beauty editorial portrait"><div class="beauty-hero-copy"><small>BEAUTY / SELF CARE / YOU</small><strong>BEAUTY.<br>YOUR WAY.</strong></div></div>
 <p class="beauty-intro">Пространство красоты и заботы о себе. Выберите процедуру и удобное время.</p>
 <div class="beauty-heading"><strong>УСЛУГИ</strong><span>ВЫБЕРИ СВОЮ ↗</span></div>
 <div class="beauty-services">
@@ -173,7 +172,7 @@ const demoTimes=['10:00','12:30','14:00','16:30'];
 function renderBeauty(markup){beautyApp.innerHTML=markup;beautyApp.scrollTop=0}
 function resetBeauty(){Object.assign(demoState,{service:'',price:'',duration:'',date:'',time:'',name:'',phone:''});renderBeauty(`
 <div class="beauty-brand"><span>BEAUTY STUDIO</span><small>SELF CARE / 2026</small></div>
-<div class="beauty-hero"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Beauty editorial portrait"><div class="beauty-hero-copy"><small>BEAUTY / SELF CARE / YOU</small><strong>BEAUTY.<br>YOUR WAY.</strong></div></div>
+<div class="beauty-hero"><img src="https://images.unsplash.com/photo-1654969038161-ebd30ff4f73d?auto=format&fit=crop&w=900&q=85" alt="Beauty editorial portrait"><div class="beauty-hero-copy"><small>BEAUTY / SELF CARE / YOU</small><strong>BEAUTY.<br>YOUR WAY.</strong></div></div>
 <p class="beauty-intro">Пространство красоты и заботы о себе. Выберите процедуру и удобное время.</p>
 <div class="beauty-heading"><strong>УСЛУГИ</strong><span>ВЫБЕРИ СВОЮ ↗</span></div>
 <div class="beauty-services">
