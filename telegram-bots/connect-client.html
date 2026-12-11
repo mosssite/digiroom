@@ -62,6 +62,17 @@ footer{margin-top:30px;color:var(--muted);font-size:9px;line-height:1.8}
 <button id="submitButton" type="submit">ПРОВЕРИТЬ И ПОДКЛЮЧИТЬ ↗</button>
 </form>
 <div class="result" id="result" role="status" aria-live="polite"></div>
+
+<div class="notice" style="margin-top:24px"><strong>ВЫДАТЬ ДОСТУП В КАБИНЕТ</strong><br>Для уже подключённого клиента можно создать или перевыпустить персональную ссылку. Старый ключ при этом перестанет работать.</div>
+<form id="issueForm">
+<label for="existingClientId">CLIENT ID</label>
+<input id="existingClientId" required placeholder="UUID клиента">
+<label for="issueRegistrationKey">КЛЮЧ ДОСТУПА DIGIROOM</label>
+<input id="issueRegistrationKey" type="password" required autocomplete="off" placeholder="REGISTRATION_KEY из Cloudflare">
+<button id="issueButton" type="submit">СОЗДАТЬ ССЫЛКУ В КАБИНЕТ ↗</button>
+</form>
+<div class="result" id="issueResult" role="status" aria-live="polite"></div>
+
 <div class="notice">Важно: это внутренняя административная страница, а не публичная форма для клиентов. Не отправляй ссылку вместе с ключом доступа. После успешного подключения сохрани выданный Client ID — он понадобится для ссылки на универсальную страницу записи.</div>
 </section>
 <footer>DIGIROOM / DIGITAL SOLUTIONS STUDIO<br>Секреты не сохраняются в браузере.</footer>
@@ -127,6 +138,46 @@ form.addEventListener("submit", async (event) => {
     button.textContent = "ПРОВЕРИТЬ И ПОДКЛЮЧИТЬ ↗";
   }
 });
+
+const issueForm = document.getElementById("issueForm");
+const issueButton = document.getElementById("issueButton");
+const issueResult = document.getElementById("issueResult");
+issueForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const clientId = document.getElementById("existingClientId").value.trim();
+  const registrationKey = document.getElementById("issueRegistrationKey").value.trim();
+  issueButton.disabled = true;
+  issueButton.textContent = "СОЗДАЁМ ДОСТУП...";
+  issueResult.style.display = "none";
+  try {
+    const res = await fetch("https://flat-dust-820d.anastasiia004400.workers.dev/issue-manage-key", {
+      method: "POST",
+      headers: {"Content-Type":"application/json","X-Registration-Key":registrationKey},
+      body: JSON.stringify({clientId})
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(data.error || "Не удалось создать доступ.");
+    const link = "https://mosssite.github.io/digiroom/telegram-bots/dashboard.html?clientId=" +
+      encodeURIComponent(clientId) + "#key=" + encodeURIComponent(data.accessKey);
+    issueResult.className = "result success";
+    issueResult.innerHTML = "<strong>КАБИНЕТ ГОТОВ ✓</strong><br>Передай клиенту персональную ссылку. Секретный ключ показывается только сейчас — сохрани ссылку и не публикуй её.<br><br><code>" +
+      link.replace(/[&<>"]/g, "") + "</code><br><br><button type=\"button\" id=\"copyCabinetLink\" style=\"margin-top:8px\">СКОПИРОВАТЬ ССЫЛКУ</button>";
+    issueResult.style.display = "block";
+    document.getElementById("copyCabinetLink").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(link);
+      document.getElementById("copyCabinetLink").textContent = "СКОПИРОВАНО ✓";
+    });
+    issueForm.reset();
+  } catch (error) {
+    issueResult.className = "result error";
+    issueResult.textContent = error.message || "Ошибка.";
+    issueResult.style.display = "block";
+  } finally {
+    issueButton.disabled = false;
+    issueButton.textContent = "СОЗДАТЬ ССЫЛКУ В КАБИНЕТ ↗";
+  }
+});
+
 </script>
 </body>
 </html>
