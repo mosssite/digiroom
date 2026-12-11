@@ -20,7 +20,16 @@ header{height:82px;display:flex;justify-content:space-between;align-items:center
 h1{font-size:clamp(54px,9vw,100px);line-height:.88;letter-spacing:-.07em;margin:0;font-weight:800}
 h1 span{color:var(--red)}
 .intro{max-width:540px;color:#5e5955;font-size:13px;line-height:1.75;margin-top:22px}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:35px 0}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:35px 0}
+.project{min-width:0;overflow:hidden;border:1px solid rgba(15,15,15,.12);border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:inherit;transition:.25s}
+.project:hover{transform:translateY(-4px);border-color:rgba(223,23,44,.4)}
+.preview{height:225px;overflow:hidden;position:relative;background:#e8e4df;border-bottom:1px solid var(--line)}
+.preview iframe{width:400%;height:900px;border:0;transform:scale(.25);transform-origin:top left;pointer-events:none;background:var(--paper)}
+.project-info{padding:17px}
+.project .top{font-size:9px;letter-spacing:1.3px;opacity:.65;font-weight:800;margin-bottom:12px}
+.project h2{font-size:clamp(20px,2.4vw,29px);line-height:1;letter-spacing:-.06em;margin:0 0 18px}
+.project .bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:9px;font-weight:800;letter-spacing:.8px}
+.project .bottom b{font-size:20px;color:var(--red)}
 .project{min-height:270px;padding:23px;border:1px solid rgba(255,255,255,.85);border-radius:18px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;transition:.25s}
 .project:hover{transform:translateY(-4px);border-color:rgba(223,23,44,.4)}
 .project.dark{background:radial-gradient(ellipse at 85% 12%,rgba(223,23,44,.65),transparent 50%),linear-gradient(145deg,#111,#2a1116);color:white;border-color:rgba(255,255,255,.2)}
@@ -33,7 +42,7 @@ h1 span{color:var(--red)}
 .pending{opacity:.68;cursor:default}
 .note{padding:18px 0;border-top:1px solid var(--line);font-size:11px;color:#625c57;line-height:1.7}
 footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:1.2px}
-@media(max-width:650px){.page{padding:0 20px 90px}.projects{grid-template-columns:1fr}.project{min-height:230px}header{height:70px}h1{letter-spacing:-.06em}}
+@media(max-width:850px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:650px){.page{padding:0 20px 90px}.projects{grid-template-columns:1fr}.preview{height:240px}header{height:70px}h1{letter-spacing:-.06em}}
 </style>
 </head>
 <body>
@@ -47,22 +56,9 @@ footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--m
 <p class="intro">Дизайн одностраничных сайтов: от структуры и визуальной концепции до макетов для desktop и mobile и кликабельного прототипа в Figma. Ниже — демонстрационные концепты Digiroom.</p>
 </section>
 <section class="projects">
-<a class="project dark" href="creative-studio.html">
-<div class="top">DEMO CONCEPT / 01</div>
-<div><h2>Creative<br>Studio.</h2><p>Лендинг креативной студии с выразительной типографикой и editorial-композицией.</p></div>
-<div class="bottom"><span>ОТКРЫТЬ ДЕМО</span><b>↗</b></div>
-</a>
-<a class="project" href="beauty-studio.html">
-<div class="top">DEMO CONCEPT / 02</div>
-<div><h2>Beauty<br>Studio.</h2><p>Концепт сайта студии красоты с акцентом на услугах, атмосфере и записи.</p></div>
-<div class="bottom"><span>ОТКРЫТЬ ДЕМО</span><b>↗</b></div>
-</a>
-<a class="project dark" href="personal-brand.html">
-<div class="top">DEMO CONCEPT / 03</div>
-<div><h2>Personal<br>Brand.</h2><p>Редакционный лендинг личного бренда. Финальная версия готовится к публикации.</p></div>
-<div class="bottom"><span>ОТКРЫТЬ ДЕМО</span><b>↗</b></div>
-</div>
-</a>
+<a class="project" href="creative-studio.html"><div class="preview"><iframe src="creative-studio.html" title="Предпросмотр Creative Studio" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 01</div><h2>Creative Studio.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗</b></div></div></a>
+<a class="project" href="beauty-studio.html"><div class="preview"><iframe src="beauty-studio.html" title="Предпросмотр Beauty Studio" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 02</div><h2>Beauty Studio.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗</b></div></div></a>
+<a class="project" href="personal-brand.html"><div class="preview"><iframe src="personal-brand.html" title="Предпросмотр Personal Brand" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 03</div><h2>Personal Brand.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗</b></div></div></a>
 </section>
 <div class="note">Все примеры — демонстрационные концепты, а не реальные клиентские проекты. Разработка и публикация сайта не входят в услугу Website Design.</div>
 </main>
