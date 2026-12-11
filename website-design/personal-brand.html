@@ -16,7 +16,7 @@ nav{display:flex;gap:32px;text-transform:uppercase;letter-spacing:.1em}nav a{opa
 .hero-photo{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(243,243,241,.96) 0%,rgba(243,243,241,.6) 25%,rgba(243,243,241,0) 48%),var(--brand-photo);background-size:cover;background-position:center 42%;z-index:0}
 .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(243,243,241,.08),transparent 30%,rgba(243,243,241,.08))}
 .kicker{position:relative;z-index:2;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
-.hero-copy{position:relative;z-index:2;margin-top:55px;max-width:330px}
+.hero-copy{position:relative;z-index:3;margin-top:55px;max-width:330px}
 h1{font-size:clamp(54px,7vw,100px);line-height:1.02;letter-spacing:-.055em;font-weight:600;margin:0}
 h1 span{display:block;color:#a1a1a0}
 .hero-copy p{font-size:11px;line-height:1.55;color:#555;max-width:225px;margin:18px 0}
@@ -26,7 +26,7 @@ h1 span{display:block;color:#a1a1a0}
 .hero-card:before{content:"";position:absolute;inset:0;background:var(--brand-photo) center 48%/cover;filter:grayscale(1) blur(2px);opacity:.55}
 .hero-card:after{content:"";position:absolute;left:-20%;right:-10%;height:18px;top:52%;background:linear-gradient(90deg,transparent,#ff3214,#ff8a39,transparent);filter:blur(7px);transform:rotate(-8deg)}
 .hero-card small,.hero-card strong,.hero-card em{position:relative;z-index:1}.hero-card small{font-size:8px;opacity:.8}.hero-card strong{font-size:17px;font-weight:500;letter-spacing:-.04em;margin-top:8px}.hero-card em{position:absolute;right:14px;bottom:15px;font-style:normal}
-.giant{position:absolute;z-index:2;bottom:-.08em;left:-.02em;font-size:clamp(135px,24vw,355px);line-height:.78;letter-spacing:-.105em;font-weight:700;color:#fff;white-space:nowrap;pointer-events:none}
+.giant{position:absolute;z-index:1;bottom:-.02em;left:.02em;font-size:clamp(76px,15vw,220px);line-height:.9;letter-spacing:-.045em;font-weight:700;color:rgba(255,255,255,.48);white-space:nowrap;pointer-events:none}
 .intro{padding:105px 10vw 95px;display:flex;justify-content:flex-end;border-bottom:1px solid var(--line)}
 .intro-inner{max-width:800px}.eyebrow{font-size:10px;color:var(--red);letter-spacing:.15em;text-transform:uppercase;margin-bottom:22px}
 .statement{font-size:clamp(30px,4.2vw,59px);line-height:1.02;letter-spacing:-.065em;font-weight:500;margin:0}
@@ -55,8 +55,8 @@ h1 span{display:block;color:#a1a1a0}
 .contact-block p{font-size:11px;line-height:1.55;color:#aaa;max-width:230px}.contact-block .pill-cta{color:#111;margin-top:15px}
 footer{height:65px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#888}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-@media(max-width:850px){.shell{padding:0 20px}header{height:65px}nav{gap:15px}nav a:not(.contact){display:none}.hero{height:650px;min-height:0;padding-top:48px}.hero-photo{background-position:58% center}.hero-copy{margin-top:45px}.hero-card{top:340px;right:1%;width:180px;height:112px}.giant{font-size:26vw;bottom:4px}.intro{padding:75px 0}.services{padding:75px 0}.section-head{display:block}.section-head p{margin-top:20px}.cards{grid-template-columns:1fr 1fr}.card{height:220px}.card:nth-child(even){margin-top:25px}.closing{padding:75px 0}.contact-block{display:block;padding:50px 25px}.contact-block p{margin-top:30px}footer{font-size:8px;gap:12px;flex-wrap:wrap}}
-@media(max-width:480px){.hero{height:600px}.hero-photo{background-position:59% center}.hero-copy{max-width:250px}.hero-card{top:350px;width:155px;height:100px}.giant{font-size:25vw}.card{height:190px;padding:13px}.card h3{font-size:16px}.card p{font-size:8px}}
+@media(max-width:850px){.shell{padding:0 20px}header{height:65px}nav{gap:15px}nav a:not(.contact){display:none}.hero{height:650px;min-height:0;padding-top:48px}.hero-photo{background-position:58% center}.hero-copy{margin-top:45px}.hero-card{top:340px;right:1%;width:180px;height:112px}.giant{font-size:15vw;bottom:10px;letter-spacing:-.035em}.intro{padding:75px 0}.services{padding:75px 0}.section-head{display:block}.section-head p{margin-top:20px}.cards{grid-template-columns:1fr 1fr}.card{height:220px}.card:nth-child(even){margin-top:25px}.closing{padding:75px 0}.contact-block{display:block;padding:50px 25px}.contact-block p{margin-top:30px}footer{font-size:8px;gap:12px;flex-wrap:wrap}}
+@media(max-width:480px){.hero{height:600px}.hero-photo{background-position:59% center}.hero-copy{max-width:250px}.hero-card{top:350px;width:155px;height:100px}.giant{font-size:14vw;bottom:12px;letter-spacing:-.03em}.card{height:190px;padding:13px}.card h3{font-size:16px}.card p{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -68,7 +68,7 @@ footer{height:65px;display:flex;justify-content:space-between;align-items:center
 <div class="hero-photo"></div><div class="kicker">Личный бренд · Цифровое присутствие</div>
 <div class="hero-copy"><h1>Расскажите<br><span>свою историю</span></h1><p>Личный бренд помогает эксперту, предпринимателю или автору показать свою ценность, стать узнаваемым и выстроить доверие аудитории.</p><a class="pill-cta" href="#work"><i>↗</i> Смотреть пример</a></div>
 <a class="hero-card" href="#work"><small>ПРИМЕР ПРОЕКТА / 01</small><strong>Образ и стратегия</strong><em>Смотреть ↗</em></a>
-<div class="giant">личный бренд</div>
+<div class="giant">PERSONAL BRAND</div>
 </section>
 <section class="intro" id="about"><div class="intro-inner"><div class="eyebrow">ЗАЧЕМ НУЖЕН ЛИЧНЫЙ БРЕНД</div><p class="statement">Личный бренд помогает рассказать о вашей экспертизе и ценностях, показать <span>свою уникальность</span><i class="red-mark"></i>, стать узнаваемым и выстроить доверие аудитории. Это способ привлекать близких вам по духу клиентов и новые профессиональные возможности.</p><p class="note">Стратегия, визуальный стиль и содержание помогают сложить цельную историю о вас и вашей работе.</p></div></section>
 <section class="services" id="services"><div class="section-head"><h2>Из чего<br>складывается бренд.</h2><p>Соединяем позиционирование, визуальный стиль, контент и цифровые площадки в цельный образ, который помогает аудитории понять, кто вы и чем можете быть полезны.</p></div>
