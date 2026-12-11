@@ -215,12 +215,12 @@ header {
 
 .categories {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
 .category {
-  min-height: 175px;
+  min-height: 235px;
   padding: 24px;
   position: relative;
   overflow: hidden;
@@ -471,10 +471,10 @@ footer p {
 
   .section-heading h2 { font-size: 29px; }
 
-  .categories { gap: 10px; }
+  .categories { grid-template-columns: 1fr; gap: 12px; }
 
   .category {
-    min-height: 180px;
+    min-height: 165px;
     padding: 15px;
     border-radius: 15px;
   }
@@ -566,7 +566,7 @@ footer p {
 
 <header>
   <a href="index.html" class="logo">DIGIROOM<span>.</span></a>
-  <div class="top-links"><a href="index.html">Главная</a><a href="bots.html">Business</a><a href="creator.html">Creator</a><a href="#contact">Контакты</a></div>
+  <div class="top-links"><a href="index.html">Главная</a><a href="#services">Что создаём</a><a href="#contact">Контакты</a></div>
 </header>
 
 <main>
@@ -575,25 +575,31 @@ footer p {
   <div class="hero-content">
     <div class="eyebrow">DIGITAL SOLUTIONS STUDIO / 2026</div>
     <h1>DIGIROOM<span>.</span></h1>
-    <p class="hero-description">Два направления. Один подход — создавать удобные цифровые решения для бизнеса и авторов.</p>
-    <div class="hero-bottom"><a href="#categories" class="primary-link">ВЫБРАТЬ НАПРАВЛЕНИЕ <span>↗</span></a><span class="hero-number">01 / 02</span></div>
+    <p class="hero-description">Создаём цифровые инструменты для бизнеса: Telegram-боты, Mini Apps и современные сайты. Помогаем автоматизировать общение с клиентами и сделать ваш бизнес удобнее.</p>
+    <div class="hero-bottom"><a href="#services" class="primary-link">ПОСМОТРЕТЬ УСЛУГИ <span>↗</span></a><span class="hero-number">DIGITAL SOLUTIONS</span></div>
   </div>
 </section>
 
-<section class="section" id="categories">
-  <div class="section-heading"><h2>ВЫБЕРИ НАПРАВЛЕНИЕ</h2><span>01 — 02</span></div>
+<section class="section" id="services">
+  <div class="section-heading"><h2>ЧТО МЫ СОЗДАЁМ</h2><span>OUR SERVICES</span></div>
   <div class="categories">
-    <a href="bots.html" class="category business">
-      <span class="category-number">01 / BUSINESS</span>
-      <div><h3>Business</h3><p>Telegram-боты, Mini Apps и цифровые системы для бизнеса.</p></div>
+    <a href="telegram-bots/booking-assistant.html" class="category business">
+      <span class="category-number">01 / ОСНОВНОЕ НАПРАВЛЕНИЕ</span>
+      <div><h3>Telegram-боты</h3><p>Боты для записи, заявок, заказов и общения с клиентами. Автоматизируем рутинные процессы вашего бизнеса.</p></div>
       <span class="category-arrow">↗</span>
     </a>
-    <a href="creator.html" class="category creator">
-      <span class="category-number">02 / CREATOR</span>
-      <div><h3>Creator</h3><p>Social Starter и цифровые продукты для авторов и личных проектов.</p></div>
+    <a href="mini-apps/index.html" class="category creator">
+      <span class="category-number">02 / ВНУТРИ TELEGRAM</span>
+      <div><h3>Mini Apps</h3><p>Мини-приложения внутри Telegram: онлайн-запись, каталоги, витрины, заказы и личные кабинеты.</p></div>
+      <span class="category-arrow">↗</span>
+    </a>
+    <a href="website-design/index.html" class="category creator">
+      <span class="category-number">03 / ВЕБ-ДИЗАЙН</span>
+      <div><h3>Web-сайты</h3><p>Одностраничные сайты и лендинги — от лаконичных страниц до проектов с выразительной анимацией.</p></div>
       <span class="category-arrow">↗</span>
     </a>
   </div>
+  <p class="hero-description" style="max-width:680px;margin-top:24px">Дополнительно помогаем с запуском бизнеса в соцсетях: позиционирование, оформление профиля и стартовый визуальный стиль.</p>
 </section>
 
 <section class="contact-section" id="contact">
@@ -613,7 +619,7 @@ footer p {
   <div class="footer-title">DIGIROOM<span>.</span></div>
 
   <p>
-    DIGITAL GOODS & CREATIVE STUDIO<br>
+    DIGITAL SOLUTIONS FOR BUSINESS<br>
     © 2026 ALL RIGHTS RESERVED
   </p>
 </footer>
@@ -622,8 +628,7 @@ footer p {
 
 <nav class="bottom-nav" aria-label="Основная навигация">
   <a href="index.html" class="active"><i class="nav-dot"></i><span>Главная</span></a>
-  <a href="bots.html"><i class="nav-dot"></i><span>Business</span></a>
-  <a href="creator.html"><i class="nav-dot"></i><span>Creator</span></a>
+  <a href="#services"><i class="nav-dot"></i><span>Услуги</span></a>
   <a href="#contact"><i class="nav-dot"></i><span>Контакты</span></a>
 </nav>
 
