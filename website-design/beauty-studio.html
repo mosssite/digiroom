@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATELIER — Beauty Studio / Demo</title>
+<style>
+:root{--bg:#f4eee8;--ink:#33231f;--muted:#8a746b;--rose:#bd7569;--line:#ddc9bf;--white:#fffaf6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:#f4eee8dd;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font-family:Georgia,serif;font-size:23px;letter-spacing:.13em}.links{display:flex;gap:25px}.links a, .navbtn{font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.navbtn{border:1px solid var(--ink);border-radius:30px;padding:12px 17px}
+main{max-width:1280px;margin:auto;padding:0 5vw}.hero{min-height:690px;display:grid;grid-template-columns:1fr .9fr;gap:5vw;align-items:center;padding:70px 0}
+.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(64px,9vw,126px);line-height:.96;letter-spacing:-.045em;margin:28px 0}
+h1 em{color:var(--rose);font-weight:400}.lead{max-width:410px;font-size:14px;line-height:1.8;color:var(--muted)}
+.btn{display:inline-block;margin-top:27px;background:var(--ink);color:var(--white);text-decoration:none;padding:16px 23px;border-radius:30px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;transition:.25s}.btn:hover{background:var(--rose);transform:translateY(-3px)}
+.visual{height:530px;position:relative;background:linear-gradient(145deg,#d9b8aa,#b87b6d 55%,#7c5048);overflow:hidden;border-radius:48% 48% 8px 8px}
+.visual:before{content:"";position:absolute;width:72%;height:90%;left:14%;top:12%;border-radius:48% 48% 4px 4px;background:linear-gradient(130deg,#f3d9ca,#b77d70 60%,#633f3b);box-shadow:inset 18px 0 35px #fff5}
+.visual:after{content:"";position:absolute;width:65%;height:42%;left:18%;top:16%;border-radius:50%;background:#f8e6db66;filter:blur(34px)}
+.stamp{position:absolute;z-index:2;right:5%;bottom:8%;background:#f8f0e9e8;border:1px solid #fff9;border-radius:50%;width:125px;height:125px;display:grid;place-items:center;text-align:center;font-family:Georgia,serif;font-size:16px;line-height:1.2;transform:rotate(9deg)}
+.section{padding:95px 0;border-top:1px solid var(--line)}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,6vw,76px);line-height:1;margin:15px 0 0;letter-spacing:-.04em}
+.sectionhead p{max-width:290px;font-size:12px;line-height:1.7;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{padding:27px 24px;min-height:230px;background:var(--white);border:1px solid var(--line);transition:.3s}.service:hover{transform:translateY(-7px);box-shadow:0 18px 35px #5a332015}.num{font-size:10px;color:var(--rose);letter-spacing:.15em}.service h3{font-family:Georgia,serif;font-size:28px;font-weight:400;margin:55px 0 10px}.service p{font-size:12px;line-height:1.6;color:var(--muted)}
+.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:35px;background:#e8d8cf;min-height:250px}.panel.dark{background:var(--ink);color:var(--white)}.panel h3{font-family:Georgia,serif;font-weight:400;font-size:36px;margin:0 0 15px}.panel p{font-size:12px;line-height:1.7;max-width:400px;color:var(--muted)}.panel.dark p{color:#d8c6bd}
+.booking{background:#e5d2c8;padding:55px 6%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.booking p{font-size:13px;line-height:1.7;color:var(--muted);max-width:390px}
+footer{padding:35px 5vw;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}.reveal.show{opacity:1;transform:none}
+@media(max-width:720px){.links{display:none}.hero{grid-template-columns:1fr;padding:55px 0}.visual{height:390px}.section{padding:65px 0}.sectionhead{display:block}.services{grid-template-columns:1fr}.service{min-height:180px}.service h3{margin-top:35px}.aboutgrid,.booking{grid-template-columns:1fr}.panel{min-height:200px}footer{gap:15px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+<nav><div class="logo">ATELIER <span style="color:var(--rose)">.</span></div><div class="links"><a href="#services">Услуги</a><a href="#about">Студия</a><a href="#contact">Контакты</a></div><a class="navbtn" href="#contact">Записаться ↗</a></nav>
+<main>
+<section class="hero">
+<div><div class="kicker">Beauty studio · Krasnodar</div><h1>Красота<br>в своём<br><em>ритме.</em></h1><p class="lead">Пространство бережного ухода и внимания к себе. Продуманные процедуры, спокойная атмосфера и результат, который ощущается естественно.</p><a class="btn" href="#contact">Выбрать процедуру ↗</a></div>
+<div class="visual"><div class="stamp">a little<br>time for<br>yourself</div></div>
+</section>
+<section class="section reveal" id="services"><div class="sectionhead"><div><div class="kicker">01 / Услуги</div><h2>Время для себя</h2></div><p>Небольшая подборка основных направлений студии. Актуальные детали и запись — по запросу.</p></div>
+<div class="services">
+<article class="service"><div class="num">01 — FACE</div><h3>Уход за лицом</h3><p>Деликатные процедуры и программы ухода с учётом особенностей кожи.</p></article>
+<article class="service"><div class="num">02 — BODY</div><h3>Уход за телом</h3><p>Ритуалы расслабления и заботы о теле в комфортном темпе.</p></article>
+<article class="service"><div class="num">03 — BEAUTY</div><h3>Эстетика</h3><p>Аккуратные процедуры, которые подчёркивают естественную красоту.</p></article>
+</div></section>
+<section class="section reveal" id="about"><div class="sectionhead"><div><div class="kicker">02 / О студии</div><h2>Тихая роскошь<br>заботы.</h2></div><p>Не нужно спешить. Здесь всё устроено так, чтобы вы могли выдохнуть и уделить время себе.</p></div>
+<div class="aboutgrid"><div class="panel"><h3>Внимание<br>к деталям.</h3><p>Персональный подход, понятные рекомендации и комфорт на каждом этапе — от первого сообщения до завершения процедуры.</p></div><div class="panel dark"><h3>Без лишнего.<br>Только важное.</h3><p>Мы заранее рассказываем о процедуре, длительности и подготовке. Вы выбираете то, что подходит именно вам.</p></div></div></section>
+<section class="section reveal" id="contact"><div class="booking"><div><div class="kicker">03 / Запись</div><h2>Ваше время<br>начинается здесь.</h2></div><div><p>Расскажите, какая процедура вас интересует. Мы ответим на вопросы и поможем подобрать удобное время.</p><a class="btn" href="mailto:hello@atelier.example?subject=Запись%20в%20студию">Оставить заявку ↗</a></div></div></section>
+</main><footer><span>ATELIER BEAUTY STUDIO</span><span>DEMO CONCEPT BY DIGIROOM</span><span>© 2026</span></footer>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+</body></html>
