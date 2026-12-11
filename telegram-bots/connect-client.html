@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2efeb">
+<title>DIGIROOM — Подключение клиента</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--paper:#f2efeb;--ink:#090909;--red:#df172c;--muted:#77736f;--line:rgba(15,15,15,.14)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:Manrope,sans-serif}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 32% 28% at 73% 12%,rgba(225,15,39,.25),transparent 75%),radial-gradient(ellipse 25% 28% at 15% 92%,rgba(255,91,47,.16),transparent 75%);filter:blur(55px)}
+main{width:min(720px,calc(100% - 36px));margin:0 auto;padding:34px 0 70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1.6px}.logo span{color:var(--red)}
+.tag{font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--muted)}
+.back{display:inline-block;margin-top:24px;color:var(--muted);font-size:11px;font-weight:800;text-decoration:none}
+.eyebrow{margin:44px 0 15px;font-size:10px;font-weight:800;letter-spacing:1.7px}
+h1{margin:0;font-size:clamp(42px,8vw,72px);line-height:.95;letter-spacing:-4px}
+h1 span{color:var(--red)}.intro{max-width:570px;margin:20px 0 30px;color:#625c57;font-size:13px;line-height:1.75}
+.panel{padding:26px;border:1px solid rgba(255,255,255,.85);border-radius:20px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);box-shadow:0 18px 50px rgba(0,0,0,.04)}
+label{display:block;margin:17px 0 7px;font-size:10px;font-weight:800;letter-spacing:.5px}
+input{display:block;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.7);font:500 13px Manrope,sans-serif;color:var(--ink);outline:none}
+input:focus{border-color:var(--red)}input::placeholder{color:#aaa39e}
+small{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.5}
+button{width:100%;margin-top:24px;padding:15px 18px;border:0;border-radius:30px;background:var(--ink);color:#fff;font:800 11px Manrope,sans-serif;letter-spacing:.5px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.notice{margin-top:18px;padding:14px 15px;border-radius:12px;background:rgba(255,255,255,.45);color:#625c57;font-size:10px;line-height:1.65}
+.result{display:none;margin-top:18px;padding:16px;border:1px solid rgba(20,20,20,.12);border-radius:12px;background:rgba(255,255,255,.65);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.result.success strong{color:#247a49}.result.error strong{color:var(--red)}
+.result code{font-size:11px;user-select:all}
+footer{margin-top:30px;color:var(--muted);font-size:9px;line-height:1.8}
+@media(max-width:520px){.panel{padding:20px}h1{letter-spacing:-2.5px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">DIGIROOM<span>.</span></div><div class="tag">INTERNAL TOOL / 01</div></header>
+<a class="back" href="../bots.html">← НАЗАД В BUSINESS</a>
+<div class="eyebrow">CLIENT SETUP / TELEGRAM</div>
+<h1>ПОДКЛЮЧИТЬ<br><span>КЛИЕНТА.</span></h1>
+<p class="intro">Внутренняя форма Digiroom для подключения Telegram-бота клиента. После проверки токена система отправит тестовое сообщение в указанный чат и сохранит настройки.</p>
+<section class="panel">
+<form id="connectForm">
+<label for="businessName">НАЗВАНИЕ БИЗНЕСА</label>
+<input id="businessName" name="businessName" autocomplete="organization" maxlength="100" placeholder="Например, Studio Name" required>
+<label for="botToken">ТОКЕН TELEGRAM-БОТА</label>
+<input id="botToken" name="botToken" type="password" autocomplete="off" placeholder="Вставь токен от BotFather" required>
+<small>Токен передаётся напрямую в защищённый Worker и сохраняется в KV в зашифрованном виде. Не вставляй его в публичные документы или переписки.</small>
+<label for="chatId">TELEGRAM CHAT ID КЛИЕНТА</label>
+<input id="chatId" name="chatId" inputmode="numeric" autocomplete="off" placeholder="Например, 123456789" required>
+<small>Клиент должен сначала открыть своего бота и нажать Start, иначе Telegram не разрешит отправить ему тестовое сообщение.</small>
+<label for="registrationKey">КЛЮЧ ДОСТУПА DIGIROOM</label>
+<input id="registrationKey" name="registrationKey" type="password" autocomplete="off" placeholder="REGISTRATION_KEY из Cloudflare" required>
+<small>Это секрет администратора. Не передавай его клиентам и не сохраняй на этой странице.</small>
+<button id="submitButton" type="submit">ПРОВЕРИТЬ И ПОДКЛЮЧИТЬ ↗</button>
+</form>
+<div class="result" id="result" role="status" aria-live="polite"></div>
+<div class="notice">Важно: это внутренняя административная страница, а не публичная форма для клиентов. Не отправляй ссылку вместе с ключом доступа. После успешного подключения сохрани выданный Client ID — он понадобится для настройки страницы записи.</div>
+</section>
+<footer>DIGIROOM / DIGITAL SOLUTIONS STUDIO<br>Секреты не сохраняются в браузере.</footer>
+</main>
+<script>
+const ENDPOINT = "https://flat-dust-820d.anastasiia004400.workers.dev/register";
+const form = document.getElementById("connectForm");
+const button = document.getElementById("submitButton");
+const resultBox = document.getElementById("result");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const businessName = form.businessName.value.trim();
+  const botToken = form.botToken.value.trim();
+  const chatId = form.chatId.value.trim();
+  const registrationKey = form.registrationKey.value.trim();
+  if (!businessName || !botToken || !chatId || !registrationKey) return;
+  button.disabled = true;
+  button.textContent = "ПРОВЕРЯЕМ ПОДКЛЮЧЕНИЕ...";
+  resultBox.style.display = "none";
+  resultBox.className = "result";
+  try {
+    const response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Registration-Key": registrationKey
+      },
+      body: JSON.stringify({ businessName, botToken, chatId })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || "Не удалось подключить бота.");
+    }
+    resultBox.classList.add("success");
+    resultBox.innerHTML = "<strong>БОТ ПОДКЛЮЧЁН ✓</strong><br>Бот: @" +
+      String(data.botUsername || "без username").replace(/[&<>"]/g, "") +
+      "<br>Client ID: <code>" +
+      String(data.clientId || "").replace(/[&<>"]/g, "") +
+      "</code><br><br>Сохрани Client ID в карточке клиента Digiroom.";
+    form.reset();
+  } catch (error) {
+    resultBox.classList.add("error");
+    resultBox.innerHTML = "<strong>НЕ УДАЛОСЬ ПОДКЛЮЧИТЬ</strong><br>" +
+      String(error.message || "Проверь данные и попробуй ещё раз.").replace(/[&<>"]/g, "");
+  } finally {
+    resultBox.style.display = "block";
+    button.disabled = false;
+    button.textContent = "ПРОВЕРИТЬ И ПОДКЛЮЧИТЬ ↗";
+  }
+});
+</script>
+</body>
+</html>
