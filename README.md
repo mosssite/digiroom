@@ -16,14 +16,14 @@
 
 Все демонстрационные примеры — концепты Digiroom, а не реальные клиентские кейсы. Интерфейсы и тексты примеров ориентированы на русскоязычную аудиторию.
 
-- Website Design:
-  - Creative Studio
-  - Beauty Studio
-  - Personal Brand
-- Telegram Bots:
-  - Демонстрация записи на услугу
-- Mini Apps:
-  - Демонстрационный проект — в подготовке
+- **Website Design**
+  - [Creative Studio](website-design/creative-studio.html)
+  - [Beauty Studio](website-design/beauty-studio.html)
+  - [Personal Brand](website-design/personal-brand.html)
+- **Telegram Bots**
+  - [Booking Assistant](telegram-bots/booking-assistant.html) — выбор услуги, даты и времени, ввод контактов и подтверждение заявки. Демо не отправляет и не сохраняет данные.
+- **Mini Apps**
+  - [Digiroom Digital Goods](mini-apps/index.html) — каталог с BUSINESS/CREATOR-фильтрами, поиском и интерактивной корзиной. Оплата не подключена.
 
 ## Визуальная система
 
@@ -37,5 +37,3 @@ Editorial Brutalism × Liquid Geometry × Liquid Glass.
 - `telegram-bots/` — интерфейсы и демо Telegram-ботов.
 - `mini-apps/` — демонстрационные Telegram Mini Apps.
 - `assets/` — общие изображения, шрифты и ресурсы.
-
-Демо-файлы будут добавляться сюда по мере подготовки и проверки.
