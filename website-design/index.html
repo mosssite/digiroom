@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2efeb">
+<title>DIGIROOM — Website Design</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--paper:#f2efeb;--ink:#090909;--red:#df172c;--muted:#77736f;--line:rgba(15,15,15,.14)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,sans-serif}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 32% 28% at 75% 12%,rgba(225,15,39,.25),transparent 75%),radial-gradient(ellipse 30% 22% at 12% 90%,rgba(255,91,47,.15),transparent 75%);filter:blur(55px)}
+.page{max-width:1120px;margin:auto;padding:0 40px 90px}
+header{height:82px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1.5px;text-decoration:none;color:inherit}.logo span{color:var(--red)}
+.meta{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--muted)}
+.back{display:inline-block;margin:24px 0;color:var(--muted);font-size:11px;font-weight:800;text-decoration:none}
+.hero{padding:42px 0 46px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;margin-bottom:18px}
+h1{font-size:clamp(54px,9vw,100px);line-height:.88;letter-spacing:-.07em;margin:0;font-weight:800}
+h1 span{color:var(--red)}
+.intro{max-width:540px;color:#5e5955;font-size:13px;line-height:1.75;margin-top:22px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:35px 0}
+.project{min-height:270px;padding:23px;border:1px solid rgba(255,255,255,.85);border-radius:18px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;transition:.25s}
+.project:hover{transform:translateY(-4px);border-color:rgba(223,23,44,.4)}
+.project.dark{background:radial-gradient(ellipse at 85% 12%,rgba(223,23,44,.65),transparent 50%),linear-gradient(145deg,#111,#2a1116);color:white;border-color:rgba(255,255,255,.2)}
+.project .top{font-size:10px;letter-spacing:1.5px;opacity:.7;font-weight:800}
+.project h2{font-size:clamp(28px,4vw,43px);line-height:.95;letter-spacing:-.06em;margin:0}
+.project p{font-size:12px;line-height:1.6;max-width:330px;opacity:.75;margin:12px 0 0}
+.project .bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid currentColor;padding-top:14px;margin-top:22px;font-size:10px;font-weight:800;letter-spacing:.8px}
+.project .bottom b{font-size:20px;color:var(--red)}
+.project.dark .bottom b{color:#ff6672}
+.pending{opacity:.68;cursor:default}
+.note{padding:18px 0;border-top:1px solid var(--line);font-size:11px;color:#625c57;line-height:1.7}
+footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:1.2px}
+@media(max-width:650px){.page{padding:0 20px 90px}.projects{grid-template-columns:1fr}.project{min-height:230px}header{height:70px}h1{letter-spacing:-.06em}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><a class="logo" href="../index.html">DIGIROOM<span>.</span></a><div class="meta">BUSINESS / WEBSITE DESIGN</div></header>
+<a class="back" href="../bots.html">← НАЗАД В BUSINESS</a>
+<main>
+<section class="hero">
+<div class="eyebrow">03 / LANDING PAGES</div>
+<h1>WEBSITE<br><span>DESIGN.</span></h1>
+<p class="intro">Дизайн одностраничных сайтов: от структуры и визуальной концепции до макетов для desktop и mobile и кликабельного прототипа в Figma. Ниже — демонстрационные концепты Digiroom.</p>
+</section>
+<section class="projects">
+<a class="project dark" href="creative-studio.html">
+<div class="top">DEMO CONCEPT / 01</div>
+<div><h2>Creative<br>Studio.</h2><p>Лендинг креативной студии с выразительной типографикой и editorial-композицией.</p></div>
+<div class="bottom"><span>ОТКРЫТЬ ДЕМО</span><b>↗</b></div>
+</a>
+<a class="project" href="beauty-studio.html">
+<div class="top">DEMO CONCEPT / 02</div>
+<div><h2>Beauty<br>Studio.</h2><p>Концепт сайта студии красоты с акцентом на услугах, атмосфере и записи.</p></div>
+<div class="bottom"><span>ОТКРЫТЬ ДЕМО</span><b>↗</b></div>
+</a>
+<div class="project dark pending">
+<div class="top">DEMO CONCEPT / 03</div>
+<div><h2>Personal<br>Brand.</h2><p>Редакционный лендинг личного бренда. Финальная версия готовится к публикации.</p></div>
+<div class="bottom"><span>СКОРО</span><b>↗</b></div>
+</div>
+</section>
+<div class="note">Все примеры — демонстрационные концепты, а не реальные клиентские проекты. Разработка и публикация сайта не входят в услугу Website Design.</div>
+</main>
+<footer><span>DIGIROOM © 2026</span><span>WEBSITE DESIGN / 03</span></footer>
+</div>
+</body>
+</html>
