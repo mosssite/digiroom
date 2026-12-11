@@ -132,7 +132,7 @@ function chooseService(button){
  state.service=button.dataset.service;state.price=button.dataset.price;
  bubble(button.textContent.replace('↗','').trim(),'user');
  bubble(`Отлично! Вы выбрали: ${state.service}.\nСтоимость: ${state.price}.\n\nТеперь выберите удобную дату.`);
- setControls(`<button class="choice" data-date="Завтра, 10 декабря">Завтра, 10 декабря <span>↗</span></button><button class="choice" data-date="11 декабря">11 декабря <span>↗</span></button><button class="choice" data-date="12 декабря">12 декабря <span>↗</span></button><button class="action secondary" data-back="service">← Изменить услугу</button>`);
+ setControls(`<button class="choice" data-date="Завтра, 12 декабря">Завтра, 12 декабря <span>↗</span></button><button class="choice" data-date="13 декабря">13 декабря <span>↗</span></button><button class="choice" data-date="14 декабря">14 декабря <span>↗</span></button><button class="action secondary" data-back="service">← Изменить услугу</button>`);
 }
 function chooseDate(button){
  state.date=button.dataset.date;bubble(state.date,'user');bubble('Выберите свободное время:');
@@ -168,7 +168,7 @@ async function confirmRequest(){
 function reset(){Object.assign(state,{service:'',price:'',date:'',time:'',name:'',phone:''});chat.innerHTML='';bubble('Здравствуйте! 👋\nЯ помогу записаться на услугу.\n\nСначала выберите, что вас интересует.');setControls(`<button class="choice" data-service="Консультация" data-price="Бесплатно">Консультация <span>↗</span></button><button class="choice" data-service="Услуга / процедура" data-price="от 2 500 ₽">Услуга / процедура <span>↗</span></button><button class="choice" data-service="Комплексный пакет" data-price="от 6 000 ₽">Комплексный пакет <span>↗</span></button>`)}
 function backTo(step){
  if(step==='service'){reset();return}
- if(step==='date'){state.date='';state.time='';state.name='';state.phone='';bubble('Выберите дату ещё раз.');setControls(`<button class="choice" data-date="Завтра, 10 декабря">Завтра, 10 декабря <span>↗</span></button><button class="choice" data-date="11 декабря">11 декабря <span>↗</span></button><button class="choice" data-date="12 декабря">12 декабря <span>↗</span></button>`)}
+ if(step==='date'){state.date='';state.time='';state.name='';state.phone='';bubble('Выберите дату ещё раз.');setControls(`<button class="choice" data-date="Завтра, 12 декабря">Завтра, 12 декабря <span>↗</span></button><button class="choice" data-date="13 декабря">13 декабря <span>↗</span></button><button class="choice" data-date="14 декабря">14 декабря <span>↗</span></button>`)}
  if(step==='time'){state.time='';state.name='';state.phone='';bubble('Выберите время ещё раз.');setControls(`<button class="choice" data-time="10:00">10:00 <span>↗</span></button><button class="choice" data-time="13:30">13:30 <span>↗</span></button><button class="choice" data-time="16:00">16:00 <span>↗</span></button>`)}
  if(step==='name'){state.name='';state.phone='';bubble('Введите имя ещё раз.');setControls(`<form id="nameForm" class="input-row"><input name="name" type="text" autocomplete="name" placeholder="Ваше имя" required maxlength="50"><button class="action primary" type="submit">Далее ↗</button></form>`)}
  if(step==='phone'){bubble('Введите номер телефона ещё раз.');setControls(`<form id="phoneForm" class="input-row" novalidate><input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="25"><button class="action primary" type="submit">Готово ↗</button></form>`)}
