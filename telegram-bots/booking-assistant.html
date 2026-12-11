@@ -2,191 +2,134 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f2efeb">
-<title>DIGIROOM — Telegram Bot Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f1f0eb">
+<title>BEAUTY DEMO — Digiroom</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--paper:#f2efeb;--black:#090909;--red:#df172c;--gray:#77736f;--line:rgba(15,15,15,.14)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{min-height:100vh;overflow-x:hidden;background:var(--paper);color:var(--black);font-family:Manrope,sans-serif}
-a{color:inherit;text-decoration:none}
-body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 32% 28% at 73% 12%,rgba(225,15,39,.32),transparent 75%),radial-gradient(ellipse 25% 28% at 77% 66%,rgba(230,28,48,.22),transparent 75%),radial-gradient(ellipse 30% 22% at 15% 92%,rgba(255,91,47,.18),transparent 75%);filter:blur(55px)}
-.page{max-width:1200px;margin:auto;padding:0 48px 110px}
-header{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo{font-size:24px;font-weight:800;letter-spacing:-1.7px}.logo span,.accent{color:var(--red)}
-.edition{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--gray)}
-.back{display:inline-block;margin-top:24px;font-size:11px;font-weight:800;color:var(--gray)}
-.hero{padding:60px 0 42px;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;margin-bottom:20px}
-h1{font-size:clamp(54px,8vw,100px);line-height:.9;letter-spacing:-6px;font-weight:800}
-.intro{max-width:520px;margin-top:24px;font-size:14px;line-height:1.7;color:#5e5955}
-.demo-wrap{display:grid;grid-template-columns:1fr 390px;gap:60px;align-items:center;padding:55px 0;border-bottom:1px solid var(--line)}
-.copy h2{font-size:clamp(36px,5vw,58px);line-height:.96;letter-spacing:-3px}
-.copy p{max-width:430px;margin-top:18px;color:#5e5955;font-size:13px;line-height:1.75}
-.steps{display:grid;gap:13px;margin-top:28px;max-width:440px}
-.step{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border:1px solid rgba(255,255,255,.75);border-radius:14px;background:rgba(255,255,255,.38);backdrop-filter:blur(16px)}
-.step b{font-size:10px;color:var(--red);letter-spacing:1px}
-.step span{font-size:11px;line-height:1.55;color:#55514e}
-.phone{width:100%;padding:11px;border-radius:32px;background:linear-gradient(145deg,#383333,#080808 70%);box-shadow:inset 0 1px 2px rgba(255,255,255,.25),0 25px 65px rgba(0,0,0,.2)}
-.screen{min-height:650px;display:flex;flex-direction:column;padding:17px 14px 14px;border-radius:23px;background:radial-gradient(ellipse at 90% 10%,rgba(213,0,40,.25),transparent 45%),#111;color:#fff}
-.phone-head{text-align:center;padding:3px 0 14px;border-bottom:1px solid rgba(255,255,255,.12);color:#aaa;font-size:9px;letter-spacing:1px}
-.dot{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#e72b3d}
-.bot-name{margin-top:7px;color:#fff;font-size:13px;font-weight:800;letter-spacing:0}
-.chat{flex:1;overflow-y:auto;padding:17px 2px 12px;display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:94%;padding:12px 13px;border:1px solid rgba(255,255,255,.08);border-radius:14px 14px 14px 4px;background:#252525;color:#f3efe7;font-size:11px;line-height:1.6;white-space:pre-line;animation:pop .25s ease both}
-.bubble.user{align-self:flex-end;max-width:86%;border-radius:14px 14px 4px 14px;background:#65212b}
-@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.controls{display:grid;gap:8px}
-.choice,.action{width:100%;padding:12px 13px;border:1px solid rgba(255,255,255,.17);border-radius:11px;background:rgba(255,255,255,.06);color:#fff;text-align:left;font:600 10px Manrope,sans-serif;cursor:pointer;transition:.2s}
-.choice:hover,.action:hover{border-color:var(--red);background:rgba(223,23,44,.2)}
-.choice span{float:right;color:#ff5365;font-size:15px}
-.action.primary{background:#df172c;border-color:#df172c;text-align:center}
-.input-row .action{width:auto;flex:0 0 auto;white-space:nowrap;padding-left:15px;padding-right:15px}
-.action.secondary{text-align:center;color:#bbb}
-.input-row{display:flex;gap:7px;align-items:stretch}
-.input-row input{display:block;min-width:0;flex:1 1 0;width:0;padding:12px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:#202020;color:#fff;-webkit-text-fill-color:#fff;caret-color:#ff5365;opacity:1;font:500 16px Manrope,sans-serif;outline:none;appearance:none;-webkit-appearance:none}
-.input-row input:focus{border-color:#df172c}
-.input-row input::placeholder{color:#aaa;-webkit-text-fill-color:#aaa;opacity:1}
-.hint{font-size:9px;color:#aaa;text-align:center;line-height:1.5;margin-top:4px}
-.status{margin-top:18px;padding:13px 15px;border:1px solid rgba(20,20,20,.12);border-radius:13px;background:rgba(255,255,255,.38);font-size:10px;line-height:1.6;color:#625c57}
-.status strong{color:var(--red)}
-.cta{margin-top:45px;padding:30px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px)}
-.cta h2{font-size:clamp(30px,4vw,45px);letter-spacing:-2px;line-height:1}
-.cta p{margin:12px 0 20px;max-width:480px;color:#5e5955;font-size:12px;line-height:1.7}
-.cta a{display:inline-flex;gap:22px;align-items:center;padding:14px 19px;border-radius:30px;background:#090909;color:#fff;font-size:10px;font-weight:800}
-footer{padding:40px 0 5px;display:flex;justify-content:space-between;align-items:end;gap:15px}
-.footer-title{font-size:32px;font-weight:800;letter-spacing:-2px}.footer-title span{color:var(--red)}
-footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
-.bottom-nav{position:fixed;z-index:5;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 28px));padding:9px 10px;display:flex;gap:2px;border:1px solid rgba(255,255,255,.8);border-radius:22px;background:rgba(248,246,242,.78);backdrop-filter:blur(24px);box-shadow:0 10px 40px rgba(0,0,0,.09)}
-.bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;color:#88817e;font-size:10px;font-weight:500;white-space:nowrap}
-.nav-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#c9c4c0,#918b88)}
-.bottom-nav a.active{color:var(--red)}.bottom-nav a.active .nav-dot{background:linear-gradient(135deg,#ff684d,#df172c);box-shadow:0 0 9px rgba(223,23,44,.3)}
-@media(max-width:850px){.page{padding:0 28px 110px}.demo-wrap{grid-template-columns:1fr 360px;gap:28px}}
-@media(max-width:700px){.page{padding:0 20px 110px}header{height:72px}.hero{padding:48px 0 35px}h1{letter-spacing:-4px}.intro{font-size:12px}.demo-wrap{grid-template-columns:1fr;gap:30px;padding:40px 0}.copy h2{font-size:42px}.phone{max-width:370px}.screen{min-height:630px}.cta{padding:24px}footer .footer-title{font-size:27px}}
-@media(max-width:360px){h1{font-size:49px}.bottom-nav{padding:8px 5px}.bottom-nav a{font-size:9px}}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+:root{--paper:#f1f0eb;--ink:#111;--red:#df172c;--muted:#77736f;--line:rgba(17,17,17,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Manrope,sans-serif}
+body{min-height:100svh;display:grid;place-items:center;padding:22px;background:var(--paper);color:var(--ink);overflow:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 25% 24% at 75% 15%,rgba(223,23,44,.22),transparent 72%),radial-gradient(ellipse 22% 25% at 18% 82%,rgba(20,20,20,.10),transparent 72%);filter:blur(55px)}
+.demo{width:min(390px,100%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.demo-label{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:800;letter-spacing:1.8px;color:#77736f}
+.demo-label strong{color:#111;font-size:12px;letter-spacing:1px}
+.phone{width:100%;height:min(790px,calc(100svh - 68px));min-height:590px;padding:9px;border-radius:43px;background:linear-gradient(145deg,#454545,#080808 68%);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 28px 75px rgba(0,0,0,.24);position:relative}
+.screen{height:100%;overflow:hidden;position:relative;border-radius:35px;background:#f1f0eb;display:flex;flex-direction:column}
+.statusbar{height:28px;flex:0 0 28px;padding:0 19px;display:flex;align-items:center;justify-content:space-between;background:#f1f0eb;font-size:10px;font-weight:800}
+.status-icons{letter-spacing:2px;font-size:9px}
+.telegram-head{height:48px;flex:0 0 48px;display:flex;align-items:center;gap:10px;padding:0 15px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.55)}
+.back{font-size:23px;line-height:1;color:var(--red)}
+.avatar{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-size:10px;font-weight:800}
+.tg-title{font-size:11px;font-weight:800;line-height:1.2}
+.tg-sub{font-size:9px;color:var(--muted);margin-top:2px}
+.webapp{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.webapp::-webkit-scrollbar{display:none}
+.brandbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px}
+.brandname{font-size:10px;font-weight:800;letter-spacing:1.5px}
+.brandtag{font-size:8px;letter-spacing:1px;color:var(--muted)}
+.hero{padding:0 14px}
+.hero-image{height:185px;position:relative;overflow:hidden;background:#d1ceca}
+.hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 34%;filter:grayscale(1)}
+.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(223,23,44,.20),transparent 55%)}
+.hero-copy{position:absolute;z-index:1;left:14px;bottom:13px;color:white}
+.hero-kicker{font-size:8px;letter-spacing:1.7px;font-weight:800}
+.hero-copy h1{font-family:Oswald,sans-serif;font-size:36px;line-height:.9;margin:6px 0 0;letter-spacing:-.4px}
+.intro{padding:12px 1px 15px;font-size:10px;line-height:1.55;color:#55514e}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px 10px}
+.section-title h2{margin:0;font:600 24px/1 Oswald,sans-serif}
+.section-title span{font-size:8px;font-weight:800;letter-spacing:1px;color:var(--red)}
+.services{display:grid;gap:8px;padding:0 14px 18px}
+.service{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.75);text-align:left;color:var(--ink);cursor:pointer}
+.service:active{border-color:var(--red);background:#fff}
+.service-name{font-size:10px;font-weight:800}
+.service-meta{font-size:8px;color:var(--muted);margin-top:4px}
+.service-price{font-size:10px;font-weight:800;color:var(--red);white-space:nowrap}
+.redline{height:5px;background:var(--red);margin:0 14px 14px}
+.view{padding:4px 15px 20px}
+.backlink{border:0;background:none;color:var(--red);font:800 9px Manrope,sans-serif;padding:0 0 14px;cursor:pointer}
+.view h2{font:600 27px/1 Oswald,sans-serif;margin:0 0 8px}
+.view-intro{font-size:9px;color:var(--muted);line-height:1.5;margin:0 0 15px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.option{border:1px solid var(--line);background:rgba(255,255,255,.8);padding:12px 8px;text-align:center;font:800 10px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.option.selected,.option:active{background:var(--red);border-color:var(--red);color:white}
+.primary{width:100%;border:0;background:var(--red);color:#fff;padding:14px 12px;margin-top:14px;font:800 10px Manrope,sans-serif;letter-spacing:.5px;cursor:pointer}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:9px;font-weight:800}
+.field input{width:100%;border:1px solid var(--line);background:#fff;padding:12px;font:500 13px Manrope,sans-serif;color:var(--ink);outline:none}
+.field input:focus{border-color:var(--red)}
+.summary{padding:13px;background:#fff;border-left:3px solid var(--red);font-size:10px;line-height:1.8}
+.success{text-align:center;padding:28px 12px}
+.success-mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:white;font-size:23px;margin:0 auto 15px}
+.success h2{font:600 29px/1 Oswald,sans-serif;margin:0 0 10px}
+.success p{font-size:10px;line-height:1.6;color:var(--muted)}
+.demo-foot{padding:9px 14px 12px;text-align:center;font-size:7px;letter-spacing:1px;color:#8a8580}
+.home-indicator{height:5px;width:95px;border-radius:5px;background:#111;margin:0 auto 7px;flex:0 0 auto}
+@media(max-width:480px){body{padding:8px}.demo{width:min(390px,100%);gap:7px}.demo-label{padding:0 4px}.phone{height:calc(100svh - 43px);min-height:520px;padding:7px;border-radius:37px}.screen{border-radius:30px}.statusbar{height:24px;flex-basis:24px}.telegram-head{height:43px;flex-basis:43px}.hero-image{height:165px}}
 </style>
 </head>
 <body>
-<div class="page">
-<header><a href="../index.html" class="logo">DIGIROOM<span>.</span></a><div class="edition">BUSINESS / TELEGRAM DEMO</div></header>
-<a class="back" href="../bots.html">← НАЗАД В BUSINESS</a>
-<main>
-<section class="hero">
-<div class="eyebrow">01 / TELEGRAM BOTS & MINI APPS</div>
-<h1>BOOKING<br><span class="accent">ASSISTANT.</span></h1>
-<p class="intro">Демонстрация бота для бизнеса услуг. Клиент выбирает услугу, удобное время и оставляет контакты — бот собирает заявку в понятный сценарий.</p>
-</section>
-<section class="demo-wrap">
-<div class="copy">
-<div class="eyebrow">INTERACTIVE CASE / 01</div>
-<h2>ЗАПИСЬ<br>БЕЗ ЛИШНИХ<br><span class="accent">СООБЩЕНИЙ.</span></h2>
-<p>Попробуй пройти путь клиента. После подтверждения тестовая заявка отправится в Telegram Digiroom — так можно проверить работу сценария целиком.</p>
-<div class="steps">
-<div class="step"><b>01</b><span><strong>Выбор услуги.</strong> Бот показывает направления и короткое описание.</span></div>
-<div class="step"><b>02</b><span><strong>Дата и время.</strong> Клиент выбирает удобный слот из предложенных.</span></div>
-<div class="step"><b>03</b><span><strong>Контакты.</strong> Имя и телефон для обратной связи.</span></div>
-<div class="step"><b>04</b><span><strong>Подтверждение.</strong> Бот собирает всё в одну заявку.</span></div>
-</div>
-<div class="status"><strong>Тестовый режим:</strong> заявки из этого демо приходят в Telegram Digiroom. Для запуска у бизнеса подключается отдельный бот и канал уведомлений владельца.</div>
-</div>
-<div class="phone">
-<div class="screen">
-<div class="phone-head"><span class="dot"></span> LIVE PREVIEW<div class="bot-name">Studio Booking</div></div>
-<div class="chat" id="chat" aria-live="polite">
-<div class="bubble">Здравствуйте! 👋
-Я помогу записаться на услугу.
-
-Сначала выберите, что вас интересует.</div>
-</div>
-<div class="controls" id="controls">
-<button class="choice" data-service="Консультация" data-price="Бесплатно">Консультация <span>↗</span></button>
-<button class="choice" data-service="Услуга / процедура" data-price="от 2 500 ₽">Услуга / процедура <span>↗</span></button>
-<button class="choice" data-service="Комплексный пакет" data-price="от 6 000 ₽">Комплексный пакет <span>↗</span></button>
-</div>
-</div>
-</div>
-</section>
-<section class="cta">
-<h2>НУЖЕН ТАКОЙ БОТ<br>ДЛЯ ТВОЕГО БИЗНЕСА?</h2>
-<p>Разработаем сценарий под твои услуги, добавим нужные функции и настроим получение заявок.</p>
-<a href="https://t.me/Di_room_bot">ОБСУДИТЬ ПРОЕКТ <span>↗</span></a>
-</section>
+<main class="demo">
+  <div class="demo-label"><strong>DIGIROOM / BEAUTY</strong><span>INTERACTIVE PREVIEW</span></div>
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="status-icons">● ▰ ▴</span></div>
+      <div class="telegram-head">
+        <span class="back">‹</span>
+        <div class="avatar">B</div>
+        <div><div class="tg-title">Beauty Studio</div><div class="tg-sub">бот · онлайн</div></div>
+      </div>
+      <div class="webapp" id="app">
+        <div class="brandbar"><span class="brandname">BEAUTY STUDIO</span><span class="brandtag">SELF CARE / 2026</span></div>
+        <section class="hero">
+          <div class="hero-image"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Beauty editorial portrait"><div class="hero-copy"><div class="hero-kicker">BEAUTY / SELF CARE / YOU</div><h1>BEAUTY.<br>YOUR WAY.</h1></div></div>
+          <p class="intro">Пространство красоты и заботы о себе. Выберите процедуру и удобное время — остальное мы сделаем за вас.</p>
+        </section>
+        <div class="section-title"><h2>УСЛУГИ</h2><span>ВЫБЕРИ СВОЮ ↗</span></div>
+        <div class="services">
+          <button class="service" data-service="Уход за лицом" data-price="3 300 ₽" data-duration="60 минут"><span><span class="service-name">Уход за лицом</span><span class="service-meta">60 минут · комплексный уход</span></span><span class="service-price">3 300 ₽ ↗</span></button>
+          <button class="service" data-service="Чистка лица" data-price="4 500 ₽" data-duration="90 минут"><span><span class="service-name">Чистка лица</span><span class="service-meta">90 минут · профессиональная процедура</span></span><span class="service-price">4 500 ₽ ↗</span></button>
+          <button class="service" data-service="Массаж лица" data-price="2 800 ₽" data-duration="45 минут"><span><span class="service-name">Массаж лица</span><span class="service-meta">45 минут · расслабление и уход</span></span><span class="service-price">2 800 ₽ ↗</span></button>
+        </div>
+        <div class="redline"></div>
+        <div class="demo-foot">DEMO MODE · ЗАЯВКИ НЕ ОТПРАВЛЯЮТСЯ</div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
 </main>
-<footer><div class="footer-title">DIGIROOM<span>.</span></div><p>DIGITAL SOLUTIONS STUDIO<br>© 2026 ALL RIGHTS RESERVED</p></footer>
-</div>
-<nav class="bottom-nav" aria-label="Основная навигация">
-<a href="../index.html"><i class="nav-dot"></i><span>Главная</span></a>
-<a href="../bots.html" class="active"><i class="nav-dot"></i><span>Business</span></a>
-<a href="../creator.html"><i class="nav-dot"></i><span>Creator</span></a>
-<a href="../index.html#contact"><i class="nav-dot"></i><span>Контакты</span></a>
-</nav>
 <script>
-const chat=document.getElementById('chat');
-const controls=document.getElementById('controls');
-const state={service:'',price:'',date:'',time:'',name:'',phone:''};
-function bubble(text,who='bot'){const el=document.createElement('div');el.className='bubble'+(who==='user'?' user':'');el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
-function setControls(html){controls.innerHTML=html}
-function chooseService(button){
- state.service=button.dataset.service;state.price=button.dataset.price;
- bubble(button.textContent.replace('↗','').trim(),'user');
- bubble(`Отлично! Вы выбрали: ${state.service}.\nСтоимость: ${state.price}.\n\nТеперь выберите удобную дату.`);
- setControls(`<button class="choice" data-date="Завтра, 12 декабря">Завтра, 12 декабря <span>↗</span></button><button class="choice" data-date="13 декабря">13 декабря <span>↗</span></button><button class="choice" data-date="14 декабря">14 декабря <span>↗</span></button><button class="action secondary" data-back="service">← Изменить услугу</button>`);
-}
-function chooseDate(button){
- state.date=button.dataset.date;bubble(state.date,'user');bubble('Выберите свободное время:');
- setControls(`<button class="choice" data-time="10:00">10:00 <span>↗</span></button><button class="choice" data-time="13:30">13:30 <span>↗</span></button><button class="choice" data-time="16:00">16:00 <span>↗</span></button><button class="action secondary" data-back="date">← Изменить дату</button>`);
-}
-function chooseTime(button){
- state.time=button.dataset.time;bubble(state.time,'user');bubble('Остался последний шаг. Как вас зовут?');
- setControls(`<form id="nameForm" class="input-row"><input name="name" autocomplete="name" placeholder="Ваше имя" required maxlength="50"><button class="action primary" type="submit">Далее ↗</button></form><div class="hint">Имя нужно, чтобы обратиться к вам при подтверждении.</div><button class="action secondary" data-back="time">← Изменить время</button>`);
-
-}
-function submitPhone(e){e.preventDefault();const form=e.target;const field=form.elements.namedItem('phone');const value=field.value.trim();const digits=value.replace(/\\D/g,'');field.setCustomValidity('');if(digits.length<10||digits.length>15){field.setCustomValidity('Введите номер от 10 до 15 цифр');form.reportValidity();return}state.phone=value;bubble(value,'user');bubble(`Проверьте заявку:\n\nУслуга: ${state.service}\nСтоимость: ${state.price}\nДата: ${state.date}\nВремя: ${state.time}\nИмя: ${state.name}\nТелефон: ${state.phone}`);setControls(`<button class="action primary" data-confirm="yes">Подтвердить заявку ↗</button><button class="action secondary" data-back="phone">Изменить телефон</button><button class="action secondary" data-reset="yes">Начать заново</button>`)}
-async function confirmRequest(){
- const button=controls.querySelector('[data-confirm]');
- if(!button)return;
- button.disabled=true;
- button.textContent='Отправляем...';
- try{
-  const response=await fetch('https://flat-dust-820d.anastasiia004400.workers.dev/',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify(state)
-  });
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok||!result.ok)throw new Error('Delivery failed');
-  bubble('Заявка отправлена! ✓\\n\\nСпасибо! Мы получили ваши данные и скоро свяжемся с вами.');
-  setControls(`<button class="action primary" data-reset="yes">Создать новую заявку ↗</button>`);
- }catch(error){
-  bubble('Не получилось отправить заявку. Попробуйте ещё раз чуть позже.');
-  button.disabled=false;
-  button.textContent='Повторить отправку ↗';
- }
-}
-function reset(){Object.assign(state,{service:'',price:'',date:'',time:'',name:'',phone:''});chat.innerHTML='';bubble('Здравствуйте! 👋\nЯ помогу записаться на услугу.\n\nСначала выберите, что вас интересует.');setControls(`<button class="choice" data-service="Консультация" data-price="Бесплатно">Консультация <span>↗</span></button><button class="choice" data-service="Услуга / процедура" data-price="от 2 500 ₽">Услуга / процедура <span>↗</span></button><button class="choice" data-service="Комплексный пакет" data-price="от 6 000 ₽">Комплексный пакет <span>↗</span></button>`)}
-function backTo(step){
- if(step==='service'){reset();return}
- if(step==='date'){state.date='';state.time='';state.name='';state.phone='';bubble('Выберите дату ещё раз.');setControls(`<button class="choice" data-date="Завтра, 12 декабря">Завтра, 12 декабря <span>↗</span></button><button class="choice" data-date="13 декабря">13 декабря <span>↗</span></button><button class="choice" data-date="14 декабря">14 декабря <span>↗</span></button>`)}
- if(step==='time'){state.time='';state.name='';state.phone='';bubble('Выберите время ещё раз.');setControls(`<button class="choice" data-time="10:00">10:00 <span>↗</span></button><button class="choice" data-time="13:30">13:30 <span>↗</span></button><button class="choice" data-time="16:00">16:00 <span>↗</span></button>`)}
- if(step==='name'){state.name='';state.phone='';bubble('Введите имя ещё раз.');setControls(`<form id="nameForm" class="input-row"><input name="name" type="text" autocomplete="name" placeholder="Ваше имя" required maxlength="50"><button class="action primary" type="submit">Далее ↗</button></form>`)}
- if(step==='phone'){bubble('Введите номер телефона ещё раз.');setControls(`<form id="phoneForm" class="input-row" novalidate><input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="25"><button class="action primary" type="submit">Готово ↗</button></form>`)}
-}
-controls.addEventListener('submit',e=>{
- e.preventDefault();
- const form=e.target;
- if(form.id==='nameForm'){
-  const field=form.elements.namedItem('name');
-  const value=field.value.trim();
-  if(!value){field.focus();return}
-  state.name=value;
-  bubble(value,'user');
-  bubble(`Спасибо, ${state.name}! Теперь оставьте номер телефона для связи.`);
-  setControls(`<form id="phoneForm" class="input-row" novalidate><input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="25"><button class="action primary" type="submit">Готово ↗</button></form><div class="hint">После подтверждения заявка отправится в тестовый Telegram-чат Digiroom.</div><button class="action secondary" data-back="name">← Изменить имя</button>`);
- }else if(form.id==='phoneForm'){submitPhone(e)}
+const app=document.getElementById('app');
+const state={service:'',price:'',duration:'',date:'',time:'',name:'',phone:''};
+const dates=['Пн, 14 декабря','Вт, 15 декабря','Ср, 16 декабря','Чт, 17 декабря'];
+const times=['10:00','12:30','14:00','16:30'];
+function render(html){app.innerHTML=html;app.scrollTop=0}
+function home(){state.service=state.price=state.duration=state.date=state.time=state.name=state.phone='';render(`
+<div class="brandbar"><span class="brandname">BEAUTY STUDIO</span><span class="brandtag">SELF CARE / 2026</span></div>
+<section class="hero"><div class="hero-image"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Beauty editorial portrait"><div class="hero-copy"><div class="hero-kicker">BEAUTY / SELF CARE / YOU</div><h1>BEAUTY.<br>YOUR WAY.</h1></div></div><p class="intro">Пространство красоты и заботы о себе. Выберите процедуру и удобное время — остальное мы сделаем за вас.</p></section>
+<div class="section-title"><h2>УСЛУГИ</h2><span>ВЫБЕРИ СВОЮ ↗</span></div>
+<div class="services">
+<button class="service" data-service="Уход за лицом" data-price="3 300 ₽" data-duration="60 минут"><span><span class="service-name">Уход за лицом</span><span class="service-meta">60 минут · комплексный уход</span></span><span class="service-price">3 300 ₽ ↗</span></button>
+<button class="service" data-service="Чистка лица" data-price="4 500 ₽" data-duration="90 минут"><span><span class="service-name">Чистка лица</span><span class="service-meta">90 минут · профессиональная процедура</span></span><span class="service-price">4 500 ₽ ↗</span></button>
+<button class="service" data-service="Массаж лица" data-price="2 800 ₽" data-duration="45 минут"><span><span class="service-name">Массаж лица</span><span class="service-meta">45 минут · расслабление и уход</span></span><span class="service-price">2 800 ₽ ↗</span></button>
+</div><div class="redline"></div><div class="demo-foot">DEMO MODE · ЗАЯВКИ НЕ ОТПРАВЛЯЮТСЯ</div>`)}
+function datesView(){render(`<div class="view"><button class="backlink" data-home>← НАЗАД К УСЛУГАМ</button><h2>ВЫБЕРИТЕ ДАТУ</h2><p class="view-intro">${state.service} · ${state.duration} · ${state.price}</p><div class="options">${dates.map(d=>`<button class="option" data-date="${d}">${d}</button>`).join('')}</div></div>`)}
+function timesView(){render(`<div class="view"><button class="backlink" data-dates>← ИЗМЕНИТЬ ДАТУ</button><h2>СВОБОДНОЕ ВРЕМЯ</h2><p class="view-intro">${state.date}. Выберите удобное время.</p><div class="options">${times.map(t=>`<button class="option" data-time="${t}">${t}</button>`).join('')}</div></div>`)}
+function detailsView(){render(`<div class="view"><button class="backlink" data-times>← ИЗМЕНИТЬ ВРЕМЯ</button><h2>ВАШИ ДАННЫЕ</h2><p class="view-intro">Остался последний шаг — заполните форму для демонстрации.</p><div class="summary">${state.service}<br>${state.date} · ${state.time}<br>${state.price}</div><form id="details"><div class="field"><label>ИМЯ</label><input name="name" placeholder="Как к вам обращаться?" required maxlength="50"></div><div class="field"><label>ТЕЛЕФОН</label><input name="phone" type="tel" placeholder="+7 900 000-00-00" required maxlength="25"></div><button class="primary">ПОСМОТРЕТЬ ПОДТВЕРЖДЕНИЕ ↗</button></form></div>`)}
+function confirmView(){render(`<div class="view"><button class="backlink" data-times>← НАЗАД</button><h2>ПРОВЕРЬТЕ ДАННЫЕ</h2><div class="summary">${state.service}<br>${state.date} · ${state.time}<br>${state.name}<br>${state.phone}<br>${state.price}</div><button class="primary" data-finish>ЗАВЕРШИТЬ ДЕМО ↗</button></div>`)}
+function finish(){render(`<div class="success"><div class="success-mark">✓</div><h2>ВОТ ТАК ВЫГЛЯДИТ ЗАПИСЬ</h2><p>Это демонстрация Digiroom. Настоящая заявка никуда не отправлена. В реальном подключённом боте данные поступят владельцу бизнеса в Telegram.</p><button class="primary" data-home>ПОСМОТРЕТЬ ЕЩЁ РАЗ ↗</button></div>`)}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.service!==undefined){state.service=b.dataset.service;state.price=b.dataset.price;state.duration=b.dataset.duration;datesView()}
+else if(b.dataset.date){state.date=b.dataset.date;timesView()}
+else if(b.dataset.time){state.time=b.dataset.time;detailsView()}
+else if(b.hasAttribute('data-home'))home()
+else if(b.hasAttribute('data-dates'))datesView()
+else if(b.hasAttribute('data-times'))timesView()
+else if(b.hasAttribute('data-finish'))finish()
 });
-controls.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.service)chooseService(b);else if(b.dataset.date)chooseDate(b);else if(b.dataset.time)chooseTime(b);else if(b.dataset.confirm)confirmRequest();else if(b.dataset.reset)reset();else if(b.dataset.back)backTo(b.dataset.back)});
+app.addEventListener('submit',e=>{if(e.target.id!=='details')return;e.preventDefault();const f=e.target;state.name=f.elements.name.value.trim();state.phone=f.elements.phone.value.trim();if(!state.name||!state.phone)return;confirmView()});
+home();
 </script>
 </body>
 </html>
