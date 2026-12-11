@@ -141,7 +141,7 @@ function chooseDate(button){
 function chooseTime(button){
  state.time=button.dataset.time;bubble(state.time,'user');bubble('Остался последний шаг. Как вас зовут?');
  setControls(`<form id="nameForm" class="input-row"><input name="name" autocomplete="name" placeholder="Ваше имя" required maxlength="50"><button class="action primary" type="submit">Далее ↗</button></form><div class="hint">Имя нужно, чтобы обратиться к вам при подтверждении.</div><button class="action secondary" data-back="time">← Изменить время</button>`);
- document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const value=new FormData(e.currentTarget).get('name').trim();if(!value)return;state.name=value;bubble(`Спасибо, ${state.name}! Теперь оставьте номер телефона для связи.`);setControls(`<form id="phoneForm" class="input-row"><input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="25"><button class="action primary" type="submit">Готово ↗</button></form><div class="hint">В демо номер не отправляется и нигде не сохраняется.</div><button class="action secondary" data-back="name">← Изменить имя</button>`);document.getElementById('phoneForm').addEventListener('submit',submitPhone)});
+
 }
 function submitPhone(e){e.preventDefault();const value=new FormData(e.currentTarget).get('phone').trim();if(value.length<6){e.currentTarget.elements.phone.setCustomValidity('Введите корректный номер');e.currentTarget.reportValidity();return}state.phone=value;bubble(value,'user');bubble(`Проверьте заявку:\n\nУслуга: ${state.service}\nСтоимость: ${state.price}\nДата: ${state.date}\nВремя: ${state.time}\nИмя: ${state.name}\nТелефон: ${state.phone}`);setControls(`<button class="action primary" data-confirm="yes">Подтвердить заявку ↗</button><button class="action secondary" data-back="phone">Изменить телефон</button><button class="action secondary" data-reset="yes">Начать заново</button>`)}
 function confirmRequest(){bubble('Заявка сформирована! ✓\n\nВ реальном боте она поступила бы владельцу бизнеса, а клиент получил бы подтверждение записи. Здесь отправка отключена — это демонстрация сценария.');setControls(`<button class="action primary" data-reset="yes">Создать новую заявку ↗</button>`)}
@@ -150,9 +150,22 @@ function backTo(step){
  if(step==='service'){reset();return}
  if(step==='date'){state.date='';state.time='';state.name='';state.phone='';bubble('Выберите дату ещё раз.');setControls(`<button class="choice" data-date="Завтра, 10 декабря">Завтра, 10 декабря <span>↗</span></button><button class="choice" data-date="11 декабря">11 декабря <span>↗</span></button><button class="choice" data-date="12 декабря">12 декабря <span>↗</span></button>`)}
  if(step==='time'){state.time='';state.name='';state.phone='';bubble('Выберите время ещё раз.');setControls(`<button class="choice" data-time="10:00">10:00 <span>↗</span></button><button class="choice" data-time="13:30">13:30 <span>↗</span></button><button class="choice" data-time="16:00">16:00 <span>↗</span></button>`)}
- if(step==='name'){state.name='';state.phone='';bubble('Введите имя ещё раз.');setControls(`<form id="nameForm" class="input-row"><input name="name" placeholder="Ваше имя" required maxlength="50"><button class="action primary" type="submit">Далее ↗</button></form>`);document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const v=new FormData(e.currentTarget).get('name').trim();if(v){state.name=v;bubble(`Спасибо, ${state.name}! Теперь оставьте номер телефона.`);setControls(`<form id="phoneForm" class="input-row"><input name="phone" type="tel" placeholder="+7 900 000-00-00" required maxlength="25"><button class="action primary" type="submit">Готово ↗</button></form>`);document.getElementById('phoneForm').addEventListener('submit',submitPhone)}})}
+ if(step==='name'){state.name='';state.phone='';bubble('Введите имя ещё раз.');setControls(`<form id="nameForm" class="input-row"><input name="name" type="text" autocomplete="name" placeholder="Ваше имя" required maxlength="50"><button class="action primary" type="submit">Далее ↗</button></form>`)}
  if(step==='phone'){bubble('Введите номер телефона ещё раз.');setControls(`<form id="phoneForm" class="input-row"><input name="phone" type="tel" placeholder="+7 900 000-00-00" required maxlength="25"><button class="action primary" type="submit">Готово ↗</button></form>`);document.getElementById('phoneForm').addEventListener('submit',submitPhone)}
 }
+controls.addEventListener('submit',e=>{
+ e.preventDefault();
+ const form=e.target;
+ if(form.id==='nameForm'){
+  const field=form.elements.namedItem('name');
+  const value=field.value.trim();
+  if(!value){field.focus();return}
+  state.name=value;
+  bubble(value,'user');
+  bubble(`Спасибо, ${state.name}! Теперь оставьте номер телефона для связи.`);
+  setControls(`<form id="phoneForm" class="input-row"><input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="25"><button class="action primary" type="submit">Готово ↗</button></form><div class="hint">В демо номер не отправляется и нигде не сохраняется.</div><button class="action secondary" data-back="name">← Изменить имя</button>`);
+ }else if(form.id==='phoneForm'){submitPhone(e)}
+});
 controls.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.service)chooseService(b);else if(b.dataset.date)chooseDate(b);else if(b.dataset.time)chooseTime(b);else if(b.dataset.confirm)confirmRequest();else if(b.dataset.reset)reset();else if(b.dataset.back)backTo(b.dataset.back)});
 </script>
 </body>
