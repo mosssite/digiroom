@@ -411,5 +411,23 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
  document.querySelectorAll('.benefit-icon').forEach((el,i)=>{el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+benefitIcons[i]+'</svg>';});
 })();
 </script>
+
+<style>
+.cover-phone .bottomnav{display:none!important}
+.cover-phone .screen{padding-bottom:54px!important}
+.cover-phone .app-tabbar{background:rgba(46,20,20,.78);border-color:rgba(255,255,255,.2);color:#fff5ee}
+.cover-phone .app-tab.active{background:rgba(255,174,132,.2);color:#ffd0ad}
+.section-kicker,.example-num{letter-spacing:1.35px}
+</style>
+<script>
+(function(){
+ const screen=document.querySelector('.cover-phone .screen');
+ if(!screen||screen.querySelector('.app-tabbar'))return;
+ const items=[['Главная','<path d="m3 10 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9 20v-6h6v6"/>'],['Практики','<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/>'],['Избранное','<path d="M20.5 8.8c0 5-8.5 11-8.5 11s-8.5-6-8.5-11A4.6 4.6 0 0 1 12 6.1a4.6 4.6 0 0 1 8.5 2.7Z"/>'],['Профиль','<circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/>']];
+ const nav=document.createElement('nav');nav.className='app-tabbar';nav.setAttribute('aria-label','Навигация приложения');
+ items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='app-tab'+(!i?' active':'');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+it[1]+'</svg><span>'+it[0]+'</span>';b.addEventListener('click',()=>{nav.querySelectorAll('.app-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');nav.classList.remove('pressed');void nav.offsetWidth;nav.classList.add('pressed')});nav.appendChild(b)});
+ screen.appendChild(nav);
+})();
+</script>
 </body>
 </html>
