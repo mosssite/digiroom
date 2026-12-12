@@ -120,7 +120,87 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 .step{display:grid;grid-template-columns:48px minmax(170px,.7fr) 1.3fr;align-items:center;gap:18px;padding:19px 0;border-top:1px solid var(--line)}
 .step span{font-size:12px}.step h3{margin:0;font-size:15px}.step p{margin:0;font-size:11px;max-width:650px}
 @media(max-width:560px){.cover-visual{min-height:320px;justify-content:flex-end;padding:16px}.cover-copy{left:18px;top:26px;max-width:145px;gap:9px}.cover-copy strong{font-size:25px}.cover-copy small{font-size:8px;max-width:135px}.hand-scene{right:1%;width:180px;height:300px;bottom:-15px}.hand-shape{width:130px;height:175px}.cover-phone{width:145px!important}.hero-note{left:15px;bottom:13px;font-size:7px;max-width:150px}.prototype-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.proto-screen{padding:6px 5px 8px;border-radius:11px}.proto-screen>span{font-size:5.5px;letter-spacing:0}.proto-wire{height:170px;padding:8px 5px;gap:5px;border-radius:8px}.proto-wire strong{font-size:6px}.proto-wire small{font-size:5px}.wire-button{height:15px;min-height:15px;font-size:5px}.wire-search,.wire-field{height:17px;min-height:17px;font-size:5px}.proto-screen>span{font-size:6px}.wire-logo{width:17px;height:17px}.wire-logo:after{width:5px;height:5px;margin:4px}.wire-image{height:38px}.proto-wire b{height:4px}.wire-button{height:13px}.wire-search,.wire-field{height:14px}.wire-cards i{height:30px}.steps{display:flex}.step{grid-template-columns:30px 1fr;gap:6px 10px;padding:15px 0}.step p{grid-column:2;font-size:10px}.step h3{font-size:13px}.price-icon{width:32px;height:32px;margin-bottom:12px}}
-.search-icon{display:inline-block;width:8px;height:8px;border:1.2px solid currentColor;border-radius:50%;position:relative;margin-right:3px;vertical-align:-1px}.search-icon:after{content:"";position:absolute;width:4px;height:1.2px;background:currentColor;right:-3px;bottom:-1px;transform:rotate(45deg);border-radius:2px}</style>
+.search-icon{display:inline-block;width:8px;height:8px;border:1.2px solid currentColor;border-radius:50%;position:relative;margin-right:3px;vertical-align:-1px}.search-icon:after{content:"";position:absolute;width:4px;height:1.2px;background:currentColor;right:-3px;bottom:-1px;transform:rotate(45deg);border-radius:2px}
+/* Four genuinely different Mini App art directions */
+.concept-examples{grid-template-columns:1fr 1fr;gap:18px}
+.concept{padding:22px;border-radius:26px}
+.concept .phone-pair{gap:clamp(12px,2.4vw,25px);padding:24px 0 12px}
+.concept .phone{width:clamp(132px,14vw,174px);padding:5px;border-radius:29px}
+.concept .screen{border-radius:24px;padding:22px 10px 12px;position:relative;overflow:hidden}
+.concept .pair-caption{font-size:8px;gap:clamp(35px,6vw,82px)}
+.concept .status{font-size:6px;margin-bottom:12px}
+.concept .phone:before{top:9px;height:12px}
+.fitness .phone{background:linear-gradient(145deg,#334d72,#050d1c 60%,#1d4e85)}
+.fitness .screen{background:radial-gradient(ellipse at 70% 40%,rgba(43,133,224,.35),transparent 50%),linear-gradient(155deg,#071326,#0b1c34 58%,#102b4b);color:#f5f8ff}
+.fit-head,.prod-head,.calm-head,.estate-top{display:flex;align-items:center;justify-content:space-between;font-size:8px;letter-spacing:.5px}
+.fit-head b{font-size:12px;letter-spacing:-.4px}.fit-avatar{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45)}
+.fit-greeting{font-size:18px;font-weight:700;letter-spacing:-.8px;margin:17px 0 4px}.fit-sub{font-size:5px;letter-spacing:1.2px;opacity:.65;margin-bottom:8px}
+.fit-hero{height:132px;border-radius:13px;overflow:hidden;position:relative;background:#173c65}
+.fit-photo{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=85') center/cover}
+.fit-overlay{position:absolute;inset:0;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent,rgba(2,12,25,.9))}
+.fit-overlay small{font-size:5px;letter-spacing:1px;color:#b8d7ff}.fit-overlay strong{font-size:13px;line-height:1.05;margin:5px 0}.fit-overlay span{font-size:6px;color:#d0def0}
+.fit-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.fit-stats div{padding:9px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1)}.fit-stats small,.fit-metrics small{display:block;font-size:5px;letter-spacing:.7px;opacity:.65}.fit-stats b{font-size:13px;display:block;margin-top:3px}
+.fit-progress{height:4px;border-radius:5px;background:rgba(255,255,255,.17)}.fit-progress span{display:block;width:72%;height:100%;border-radius:5px;background:#58b7ff}
+.fit-bottom,.prod-bottom,.calm-footer,.estate-nav{position:absolute;bottom:8px;left:9px;right:9px;display:flex;justify-content:space-between;font-size:5px;letter-spacing:.2px;opacity:.8;border-top:1px solid rgba(255,255,255,.16);padding-top:8px}
+.fit-inner-head{display:flex;justify-content:space-between;font-size:7px;letter-spacing:.5px;margin:6px 0 20px}.fit-date{font-size:6px;letter-spacing:1px;opacity:.65;text-align:center}
+.fit-ring{width:116px;height:116px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:radial-gradient(circle,#0c1e37 57%,transparent 59%),conic-gradient(#57b8ff 0 72%,rgba(255,255,255,.13) 72% 100%);box-shadow:0 0 25px rgba(49,151,255,.18)}
+.fit-ring div{text-align:center}.fit-ring b{display:block;font-size:24px}.fit-ring small{font-size:5px;letter-spacing:.6px}
+.fit-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px}.fit-metrics div{padding:8px;background:rgba(255,255,255,.1);border-radius:8px}.fit-metrics b{font-size:12px;display:block;margin-top:3px}
+.fit-chart{height:80px;display:flex;align-items:end;justify-content:space-around;gap:5px;margin-top:15px;border-bottom:1px solid rgba(255,255,255,.2)}.fit-chart i{display:block;width:9px;border-radius:5px 5px 1px 1px;background:linear-gradient(#65c6ff,#236db4)}
+.fit-chart-labels{display:flex;justify-content:space-around;font-size:5px;opacity:.55;margin-top:5px}.fit-task{margin-top:13px;padding:9px;border-radius:9px;background:rgba(255,255,255,.1)}.fit-task small,.fit-task span{display:block;font-size:5px;opacity:.65}.fit-task b{display:block;font-size:10px;margin:4px 0}
+.product .phone{background:linear-gradient(140deg,#9f4b39,#401b19 65%,#21100f)}
+.product .screen{background:linear-gradient(155deg,#a95642,#803426 58%,#4a1b18);color:#fff4e9}
+.prod-head{font-size:6px;letter-spacing:1px}.prod-head b{font-size:14px;letter-spacing:-.8px}.prod-head b span,.estate-top b span{color:#f4b59b}
+.prod-intro{font-family:Georgia,serif;font-size:21px;line-height:1.03;letter-spacing:-.8px;margin:20px 0 8px}.prod-caption,.prod-tag{font-size:5px;letter-spacing:1.2px;opacity:.7}
+.prod-main-photo{height:135px;margin:10px -10px 0;background:url('https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=85') center/cover;position:relative}
+.prod-feature{padding:9px 0 8px;display:grid;gap:5px}.prod-feature span{font-size:5px;letter-spacing:1px;opacity:.7}.prod-feature b{font-family:Georgia,serif;font-size:14px;line-height:1.05;font-weight:400}
+.prod-tabs{display:flex;gap:8px;font-size:5px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;padding:7px 0;border-top:1px solid rgba(255,255,255,.25)}
+.prod-bottom{border-color:rgba(255,255,255,.25)}
+.prod-detail-top{display:flex;justify-content:space-between;font-size:6px;letter-spacing:.7px;margin:5px 0 12px}
+.prod-detail-photo{height:160px;margin:0 -10px 13px;background:url('https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=85') center/cover}
+.prod-name{font-family:Georgia,serif;font-size:23px;line-height:1.02;margin:8px 0}.prod-description{font-size:7px;line-height:1.5;opacity:.75;margin:8px 0 14px}
+.prod-colors{display:flex;align-items:center;gap:7px;margin:13px 0}.prod-colors span{width:14px;height:14px;border-radius:50%;background:#d79a79;border:1px solid rgba(255,255,255,.45)}.prod-colors span:nth-child(2){background:#d8c8a9}.prod-colors span:nth-child(3){background:#38302a}.prod-colors small{font-size:5px;letter-spacing:.7px;opacity:.7;margin-left:4px}
+.prod-buy{display:grid;gap:8px;margin-top:15px}.prod-buy b{font-size:15px}.prod-buy button{border:0;border-radius:20px;background:#f4b69c;color:#4b211b;padding:9px;font:700 7px Manrope;letter-spacing:.7px}
+.product .prod-bottom{color:#fff}
+.calm .phone{background:linear-gradient(140deg,#f36b36,#9c2c24 70%,#521b20)}
+.calm .screen{background:linear-gradient(160deg,#d94b2d,#a92f25 55%,#5c252b);color:#fff5ee}
+.calm-head{font-size:5px;letter-spacing:1px}.calm-mark{font-family:Georgia,serif;font-size:19px;border:1px solid rgba(255,255,255,.7);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.calm-greeting{font-family:Georgia,serif;font-size:23px;line-height:1.02;margin:24px 0 8px}.calm-note{font-size:5px;letter-spacing:.8px;opacity:.7}
+.calm-image{height:164px;margin:12px -10px 13px;position:relative;background:url('https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600&q=85') center/cover}
+.calm-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(76,20,19,.85),transparent 75%)}
+.calm-image div{position:absolute;z-index:1;bottom:10px;left:10px;display:grid;gap:5px}.calm-image small{font-size:5px;letter-spacing:1px}.calm-image b{font-size:16px;line-height:1.02}.calm-image span{font-size:6px}
+.calm-row-title{display:flex;justify-content:space-between;font-size:8px;font-weight:700}.calm-row-title span{font-size:5px;opacity:.65}
+.calm-pills{display:flex;gap:5px;margin-top:9px}.calm-pills span{padding:6px 8px;border:1px solid rgba(255,255,255,.35);border-radius:20px;font-size:5px}
+.calm-footer{border-color:rgba(255,255,255,.3)}
+.calm-player-top{display:flex;justify-content:space-between;font-size:5px;letter-spacing:.6px;margin:5px 0 12px}
+.calm-player-art{height:205px;margin:0 -10px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#ffb17a,#ec5c38 42%,#9f2d2b 78%)}
+.calm-orb{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,230,196,.95),rgba(255,154,101,.65) 35%,rgba(155,35,38,.2) 70%);box-shadow:0 0 35px rgba(255,184,122,.35);animation:slowPulse 5s ease-in-out infinite}
+.calm-player-art span{position:absolute;bottom:12px;font-size:6px;letter-spacing:1.5px}
+.calm-track{display:grid;gap:4px;margin-top:13px}.calm-track b{font-family:Georgia,serif;font-size:14px;font-weight:400}.calm-track small{font-size:6px;opacity:.7}
+.calm-wave{height:33px;display:flex;align-items:center;justify-content:center;gap:3px;margin-top:12px}.calm-wave i{width:2px;height:var(--h,12px);height:calc(5px + (var(--i, 1) * 1px));background:#ffd0ad;border-radius:4px}.calm-wave i:nth-child(3n){height:24px}.calm-wave i:nth-child(2n){height:16px}.calm-wave i:nth-child(5n){height:28px}
+.calm-time{display:flex;justify-content:space-between;font-size:5px;opacity:.7}.calm-controls{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:12px}.calm-controls span{font-size:13px}.calm-controls b{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#9e332b;font-size:13px}
+.calm-player-foot{display:flex;justify-content:space-between;font-size:5px;letter-spacing:.7px;margin-top:15px}
+.estate .phone{background:linear-gradient(140deg,#77756f,#151513 70%)}
+.estate .screen{background:#f5f4ef;color:#24231f}
+.estate-top b{font-size:14px;letter-spacing:-.7px}.estate-top i{font-style:normal;font-size:20px}
+.estate-title{font-size:19px;font-weight:700;line-height:1.02;letter-spacing:-.8px;margin:18px 0 10px}
+.estate-location{font-size:5px;letter-spacing:1px;color:#777;margin-bottom:8px}
+.estate-hero{height:140px;margin:0 -10px;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=85') center/cover}
+.estate-label{font-size:5px;letter-spacing:1px;color:#777;margin:11px 0 6px}
+.estate-card{display:grid;gap:4px;padding:9px;border:1px solid #deddd6;border-radius:9px;background:#fff}.estate-card b{font-size:9px}.estate-card span{font-size:6px;color:#777}.estate-card strong{font-size:11px;margin-top:4px}
+.estate-nav{color:#444;border-color:#ddd}
+.estate-back{font-size:6px;letter-spacing:.7px;margin:6px 0 11px}
+.estate-detail-photo{height:168px;margin:0 -10px;background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=85') center/cover}
+.estate-detail-title{font-size:17px;font-weight:800;letter-spacing:-.6px;margin-top:13px}.estate-detail-sub{font-size:5px;letter-spacing:1px;color:#777;margin:5px 0 10px}.estate-price{font-size:17px;font-weight:800;margin:8px 0}
+.estate-specs{display:flex;gap:4px;flex-wrap:wrap}.estate-specs span{padding:5px 6px;border-radius:20px;background:#e8e7e1;font-size:5px}
+.estate-description{font-size:6px;line-height:1.5;color:#777;margin:10px 0}
+.estate-action{padding:10px 6px;background:#20201d;color:white;border-radius:20px;text-align:center;font-size:6px;letter-spacing:.5px;margin-top:12px}
+@keyframes slowPulse{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.05);opacity:1}}
+@media(max-width:850px){.concept-examples{grid-template-columns:1fr 1fr}.concept .phone{width:clamp(128px,19vw,158px)}}
+@media(max-width:560px){.concept-examples{grid-template-columns:1fr}.concept{padding:17px}.concept .phone-pair{gap:clamp(14px,7vw,34px)}.concept .phone{width:clamp(132px,41vw,164px);max-width:calc((100vw - 76px)/2)}.concept .screen{padding-left:8px;padding-right:8px}.concept .pair-caption{gap:clamp(50px,18vw,82px)}}
+@media(max-width:370px){.concept .phone-pair{gap:10px}.concept .phone{width:calc((100vw - 58px)/2)}}
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -135,20 +215,97 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
 </div>
 </section>
 <section class="section" id="examples">
-<div class="section-head"><div><div class="section-kicker">01 / SELECTED CONCEPTS</div><h2>ПРИМЕРЫ<br>MINI APPS.</h2></div><p class="section-desc">Четыре разных направления — четыре самостоятельных визуальных языка. Каждый пример показывает главную страницу и один из внутренних экранов приложения.</p></div>
-<div class="examples">
-<article class="example"><div class="example-top"><span class="example-num">01 / НЕДВИЖИМОСТЬ</span><span class="example-type">КАТАЛОГ И ЗАПИСЬ НА ПРОСМОТР</span></div><h3>ДОМ РЯДОМ</h3><p>Каталог объектов, подборки и подробные карточки недвижимости.</p><div class="phone-pair">
-<div class="phone realestate"><div class="screen"><div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div><div class="appbar"><span class="appbrand"><i class="appmark"></i> ДОМ РЯДОМ</span><i class="avatar"></i></div><div class="mini-title">Найди своё<br>новое место.</div><div class="searchbar">⌕ Поиск по адресу</div><div class="chips"><span>Дома</span><span>Лофты</span><span>Виллы</span></div><div class="listing"><div class="photo house"><span class="photo-label">Дом у сосен</span></div><div class="photo interior"><span class="photo-label">Светлая квартира</span></div></div><div class="mini-card"><strong>Подборка для вас</strong><small>Новые места для жизни</small></div><div class="bottomnav"><i class="nav-icon home"></i><i class="nav-icon heart"></i><i class="nav-icon play"></i><i class="nav-icon user"></i></div></div></div>
-<div class="phone realestate"><div class="screen"><div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div><div class="appbar"><span>←　ОБ ОБЪЕКТЕ</span><i class="avatar"></i></div><div class="photo detail"><span class="photo-label">Дом у сосен / 04</span></div><div class="mini-title">Дом у сосен</div><div class="mini-sub">Спокойная архитектура, естественный свет и простор.</div><div class="mini-card"><strong>28 500 000 ₽</strong><small>3 спальни · 124 м² · Участок</small></div><div class="mini-card"><strong>Записаться на просмотр ↗︎</strong><small>Выберите удобное время</small></div><div class="bottomnav"><i class="nav-icon home"></i><i class="nav-icon heart"></i><i class="nav-icon play"></i><i class="nav-icon user"></i></div></div></div></div><div class="pair-caption"><span>01 / ГЛАВНАЯ</span><span>02 / ОБЪЕКТ</span></div></article>
-<article class="example"><div class="example-top"><span class="example-num">02 / WELLNESS</span><span class="example-type">МЕДИТАЦИИ И ПРАКТИКИ</span></div><h3>ТИШИНА</h3><p>Медитации, аудиоистории, подборки и персональные программы.</p><div class="phone-pair">
-<div class="phone wellness"><div class="screen"><div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div><div class="appbar"><span class="appbrand"><i class="appmark"></i> ТИШИНА</span><i class="avatar"></i></div><div class="searchbar">⌕ Поиск по практикам</div><div class="mini-title">Оставь время<br>для себя.</div><div class="photo story"><span class="photo-label">Истории to slow down</span></div><div class="chips"><span>Всё</span><span>Сон</span><span>Осознанность</span></div><div class="mini-card"><strong>Выбор дня</strong><small>Ритуалы для спокойного дня</small></div><div class="bottomnav"><i class="nav-icon home"></i><i class="nav-icon heart"></i><i class="nav-icon play"></i><i class="nav-icon user"></i></div></div></div>
-<div class="phone wellness"><div class="screen"><div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div><div class="appbar"><span>←　АУДИОИСТОРИИ</span><i class="avatar"></i></div><div class="photo meditate"><span class="photo-label">Синий час</span></div><div class="mini-title">Погрузись<br>в тишину.</div><div class="mini-sub">Мягкая аудиопрактика для завершения дня.</div><div class="mini-card"><strong>▶　Начать прослушивание</strong><small>18 минут · С аудиосопровождением</small></div><div class="mini-card"><strong>Твой вечерний ритуал</strong><small>Продолжить с того места, где остановился</small></div><div class="bottomnav"><i class="nav-icon home"></i><i class="nav-icon heart"></i><i class="nav-icon play"></i><i class="nav-icon user"></i></div></div></div></div><div class="pair-caption"><span>01 / ОБЗОР</span><span>02 / КОНТЕНТ</span></div></article>
-<article class="example"><div class="example-top"><span class="example-num">03 / BEAUTY</span><span class="example-type">УСЛУГИ И ОНЛАЙН-ЗАПИСЬ</span></div><h3>ЛИНИЯ</h3><p>Услуги, специалисты, выбор времени и запись на процедуру.</p><div class="phone-pair">
-<div class="phone beauty"><div class="screen"><div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div><div class="appbar"><span class="appbrand"><i class="appmark"></i> ЛИНИЯ</span><i class="avatar"></i></div><div class="mini-title">Время<br>для себя.</div><div class="photo face"><span class="photo-label">Красота в твоём ритме</span></div><div class="chips"><span>Уход</span><span>Волосы</span><span>Ногти</span></div><div class="mini-card"><strong>Выбрать процедуру</strong><small>Уход, подобранный для тебя</small></div><div class="bottomnav"><i class="nav-icon home"></i><i class="nav-icon heart"></i><i class="nav-icon play"></i><i class="nav-icon user"></i></div></div></div>
-<div class="phone beauty"><div class="screen"><div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div><div class="appbar"><span>←　ЗАПИСЬ</span><i class="avatar"></i></div><div class="mini-title">Выбери<br>процедуру.</div><div class="photo room"><span class="photo-label">Пространство красоты</span></div><div class="mini-card"><strong>Уход за лицом</strong><small>60 минут · 5 500 ₽</small></div><div class="mini-card"><strong>Выбрать специалиста ↗︎</strong><small>Посмотреть свободное время</small></div><div class="bottomnav"><i class="nav-icon home"></i><i class="nav-icon heart"></i><i class="nav-icon play"></i><i class="nav-icon user"></i></div></div></div></div><div class="pair-caption"><span>01 / ГЛАВНАЯ</span><span>02 / ЗАПИСЬ</span></div></article>
-<article class="example"><div class="example-top"><span class="example-num">04 / МАГАЗИН</span><span class="example-type">КАТАЛОГ И ЗАКАЗЫ</span></div><h3>ПРЕДМЕТ</h3><p>Витрина товаров, подборки, карточки продуктов и корзина.</p><div class="phone-pair">
-<div class="phone shop"><div class="screen"><div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div><div class="appbar"><span class="appbrand"><i class="appmark"></i> ПРЕДМЕТ</span><i class="avatar"></i></div><div class="mini-title">Вещи для жизни.<br>Продуманные детали.</div><div class="chips"><span>Новинки</span><span>Для дома</span><span>Аксессуары</span></div><div class="photo product-a"><span class="photo-label">Форма / 01</span></div><div class="mini-card"><strong>Для каждого дня</strong><small>Смотреть новую коллекцию</small></div><div class="bottomnav"><i class="nav-icon home"></i><i class="nav-icon heart"></i><i class="nav-icon play"></i><i class="nav-icon user"></i></div></div></div>
-<div class="phone shop"><div class="screen"><div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div><div class="appbar"><span>←　О ТОВАРЕ</span><i class="avatar"></i></div><div class="photo product-b"><span class="photo-label">Предмет / 02</span></div><div class="mini-title">Вещь<br>на каждый день.</div><div class="mini-sub">Продуманная деталь для повседневной жизни.</div><div class="mini-card"><strong>4 800 ₽</strong><small>В наличии · Доставка 2–3 дня</small></div><div class="mini-card"><strong>ДОБАВИТЬ В КОРЗИНУ ↗︎</strong></div><div class="bottomnav"><i class="nav-icon home"></i><i class="nav-icon heart"></i><i class="nav-icon play"></i><i class="nav-icon user"></i></div></div></div></div><div class="pair-caption"><span>01 / КАТАЛОГ</span><span>02 / ТОВАР</span></div></article>
+<div class="section-head"><div><div class="section-kicker">01 / SELECTED CONCEPTS</div><h2>ЧЕТЫРЕ ИДЕИ.<br>ЧЕТЫРЕ ХАРАКТЕРА.</h2></div><p class="section-desc">Показываем, насколько разным может быть Telegram Mini App: от спортивного кабинета до продуктового каталога и цифрового сервиса.</p></div>
+<div class="examples concept-examples">
+<article class="example concept fitness">
+  <div class="example-top"><span class="example-num">01 / FITNESS</span><span class="example-type">СПОРТ И АКТИВНОСТЬ</span></div><h3>РИТМ</h3><p>Тренировки, личная статистика и прогресс — в одном пространстве.</p>
+  <div class="phone-pair">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+      <div class="fit-head"><b>РИТМ</b><span class="fit-avatar">А</span></div>
+      <div class="fit-greeting">Привет, Аня</div><div class="fit-sub">ТВОЙ ПЛАН НА СЕГОДНЯ</div>
+      <div class="fit-hero"><div class="fit-photo"></div><div class="fit-overlay"><small>СЕГОДНЯ · 18:30</small><strong>СИЛОВАЯ<br>ТРЕНИРОВКА</strong><span>45 минут · Средний уровень</span></div></div>
+      <div class="fit-stats"><div><small>АКТИВНОСТЬ</small><b>72%</b></div><div><small>СЕРИЯ</small><b>06 дней</b></div></div>
+      <div class="fit-progress"><span></span></div><div class="fit-bottom"><span>Обзор</span><span>План</span><span>Прогресс</span><span>Профиль</span></div>
+    </div></div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+      <div class="fit-inner-head"><span>←</span><b>МОЯ АКТИВНОСТЬ</b><span>•••</span></div>
+      <div class="fit-date">ЭТА НЕДЕЛЯ</div><div class="fit-ring"><div><b>72%</b><small>ЦЕЛЬ ВЫПОЛНЕНА</small></div></div>
+      <div class="fit-metrics"><div><small>ШАГИ</small><b>8 420</b></div><div><small>КАЛОРИИ</small><b>460</b></div></div>
+      <div class="fit-chart"><i style="height:35%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:96%"></i><i style="height:72%"></i></div>
+      <div class="fit-chart-labels"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
+      <div class="fit-task"><small>СЛЕДУЮЩАЯ ЦЕЛЬ</small><b>10 000 шагов</b><span>Осталось 1 580 шагов</span></div>
+    </div></div>
+  </div><div class="pair-caption"><span>01 / МОЙ ДЕНЬ</span><span>02 / СТАТИСТИКА</span></div>
+</article>
+
+<article class="example concept product">
+  <div class="example-top"><span class="example-num">02 / E-COMMERCE</span><span class="example-type">КАТАЛОГ И ПОКУПКИ</span></div><h3>ФОРМА</h3><p>Авторские предметы, подробные карточки товаров и оформление заказа.</p>
+  <div class="phone-pair">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+      <div class="prod-head"><b>ФОРМА<span>.</span></b><span>КОРЗИНА (0)</span></div>
+      <div class="prod-intro">Вещи, которые<br>остаются с вами.</div><div class="prod-caption">КОЛЛЕКЦИЯ  /  2026</div>
+      <div class="prod-main-photo"></div><div class="prod-feature"><span>01 / НОВАЯ КОЛЛЕКЦИЯ</span><b>Тихая эстетика<br>каждого дня</b><span>СМОТРЕТЬ ПОДБОРКУ →</span></div>
+      <div class="prod-tabs"><span>НОВОЕ</span><span>ДЛЯ ДОМА</span><span>СВЕТ</span><span>ДЕТАЛИ</span></div>
+      <div class="prod-bottom"><span>КАТАЛОГ</span><span>ИЗБРАННОЕ</span><span>ЗАКАЗЫ</span></div>
+    </div></div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+      <div class="prod-detail-top"><span>← НАЗАД</span><span>♡</span></div><div class="prod-detail-photo"></div>
+      <div class="prod-tag">КОЛЛЕКЦИЯ / СВЕТ</div><div class="prod-name">Светильник<br>«Терра»</div>
+      <div class="prod-description">Мягкий рассеянный свет и выразительная фактура. Создан для спокойных интерьеров.</div>
+      <div class="prod-colors"><span></span><span></span><span></span><small>3 ОТТЕНКА</small></div>
+      <div class="prod-buy"><b>18 900 ₽</b><button>В КОРЗИНУ →</button></div>
+      <div class="prod-bottom"><span>КАТАЛОГ</span><span>ИЗБРАННОЕ</span><span>ЗАКАЗЫ</span></div>
+    </div></div>
+  </div><div class="pair-caption"><span>01 / КОЛЛЕКЦИЯ</span><span>02 / КАРТОЧКА ТОВАРА</span></div>
+</article>
+
+<article class="example concept calm">
+  <div class="example-top"><span class="example-num">03 / WELLNESS</span><span class="example-type">МЕДИТАЦИИ И ПРАКТИКИ</span></div><h3>ПАУЗА</h3><p>Аудиопрактики, дыхательные упражнения и персональные программы.</p>
+  <div class="phone-pair">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+      <div class="calm-head"><span class="calm-mark">п.</span><span>ТВОЁ ПРОСТРАНСТВО</span><span>☰</span></div>
+      <div class="calm-greeting">Найди время<br>для себя.</div><div class="calm-note">МАЛЕНЬКАЯ ПАУЗА — БОЛЬШАЯ ПОДДЕРЖКА</div>
+      <div class="calm-image"><div><small>ПРАКТИКА ДНЯ</small><b>ДЫШИ<br>СВОБОДНО</b><span>7 минут · Начать →</span></div></div>
+      <div class="calm-row-title">Выбери состояние <span>ВСЕ →</span></div><div class="calm-pills"><span>Сон</span><span>Фокус</span><span>Спокойствие</span></div>
+      <div class="calm-footer"><span>ГЛАВНАЯ</span><span>ПРАКТИКИ</span><span>МОЁ</span></div>
+    </div></div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+      <div class="calm-player-top"><span>←</span><span>ДЫХАТЕЛЬНАЯ ПРАКТИКА</span><span>•••</span></div>
+      <div class="calm-player-art"><div class="calm-orb"></div><span>ВЕРНИСЬ К СЕБЕ</span></div>
+      <div class="calm-track"><b>Мягкое пробуждение</b><small>Практика для ясного утра</small></div>
+      <div class="calm-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="calm-time"><span>02:14</span><span>08:00</span></div><div class="calm-controls"><span>↶</span><b>Ⅱ</b><span>↷</span></div>
+      <div class="calm-player-foot">ГРОМКОСТЬ <span>━━━━━━</span></div>
+    </div></div>
+  </div><div class="pair-caption"><span>01 / ГЛАВНАЯ</span><span>02 / ПРАКТИКА</span></div>
+</article>
+
+<article class="example concept estate">
+  <div class="example-top"><span class="example-num">04 / REAL ESTATE</span><span class="example-type">НЕДВИЖИМОСТЬ И ПОДБОР</span></div><h3>МЕСТО</h3><p>Подбор объектов, фильтры, избранное и запись на просмотр.</p>
+  <div class="phone-pair">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+      <div class="estate-top"><b>МЕСТО<span>.</span></b><i>⌕</i></div><div class="estate-title">Пространство<br>для новой жизни.</div>
+      <div class="estate-location">ВАШ ГОРОД　⌄</div><div class="estate-hero"></div>
+      <div class="estate-label">ПОДБОРКА НЕДЕЛИ</div><div class="estate-card"><b>Дом среди сосен</b><span>124 м² · 3 спальни</span><strong>28 500 000 ₽</strong></div>
+      <div class="estate-nav"><span>ОБЪЕКТЫ</span><span>КАРТА</span><span>ИЗБРАННОЕ</span></div>
+    </div></div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+      <div class="estate-back">←　К ОБЪЕКТАМ</div><div class="estate-detail-photo"></div>
+      <div class="estate-detail-title">Дом среди сосен</div><div class="estate-detail-sub">ТИХИЙ РАЙОН · 124 М²</div>
+      <div class="estate-price">28 500 000 ₽</div><div class="estate-specs"><span>3 спальни</span><span>2 этажа</span><span>Участок 6 соток</span></div>
+      <div class="estate-description">Естественный свет, приватность и архитектура, которая не спорит с природой.</div>
+      <div class="estate-action">ЗАПИСАТЬСЯ НА ПРОСМОТР →</div>
+    </div></div>
+  </div><div class="pair-caption"><span>01 / ПОДБОРКА</span><span>02 / ОБЪЕКТ</span></div>
+</article>
 </div>
 </section>
 <section class="section" id="prototype">
