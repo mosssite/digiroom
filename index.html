@@ -557,6 +557,40 @@ footer p {
 .category.business{color:var(--black);background:radial-gradient(ellipse at 85% 20%,rgba(224,23,44,.25),transparent 58%),rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.035)}
 .category.business .category-number,.category.business p{opacity:.75}
 @media(max-width:700px){.top-links{gap:10px;font-size:9px}.hero h1{letter-spacing:-5px}}
+
+/* SOCIAL STARTER */
+.starter-section{padding:30px 0 8px}
+.starter-card{position:relative;display:block;overflow:hidden;padding:28px 32px;border:1px solid rgba(255,255,255,.82);border-radius:22px;background:radial-gradient(ellipse at 88% 18%,rgba(223,23,44,.24),transparent 48%),linear-gradient(115deg,rgba(255,255,255,.78),rgba(255,255,255,.42));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 12px 35px rgba(60,35,30,.055);transition:.25s}
+.starter-card:hover{transform:translateY(-3px)}
+.starter-kicker{display:block;margin-bottom:12px;color:var(--red);font-size:10px;font-weight:800;letter-spacing:1.8px}
+.starter-content{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.starter-card h2{font-size:clamp(28px,5vw,48px);line-height:1;letter-spacing:-2px;font-weight:800}
+.starter-card p{max-width:510px;margin-top:12px;font-size:13px;line-height:1.6;color:#625d59}
+.starter-slogan{display:block;margin-top:17px;font-size:clamp(8px,1.3vw,11px);font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.starter-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:18px;padding:13px 18px;border-radius:30px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);font-size:10px;font-weight:800}
+.starter-cta span{font-size:17px;color:var(--red)}
+@media(max-width:700px){
+ .starter-section{padding:22px 0 0}
+ .starter-card{padding:22px 18px;border-radius:18px}
+ .starter-content{display:block}
+ .starter-card h2{font-size:34px;letter-spacing:-1.5px}
+ .starter-card p{font-size:11px;max-width:290px}
+ .starter-slogan{font-size:clamp(6px,2.05vw,8px);letter-spacing:.15px}
+ .starter-cta{margin-top:17px;padding:11px 15px}
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .category{min-width:0;min-height:190px;padding:11px 9px;border-radius:13px}
+ .category-number{font-size:7px;letter-spacing:.35px;line-height:1.35}
+ .category h3{font-size:clamp(12px,3.8vw,17px);letter-spacing:-.6px;overflow-wrap:anywhere}
+ .category p{font-size:9px;line-height:1.4}
+ .category-arrow{width:24px;height:24px;right:8px;bottom:8px;font-size:14px}
+}
+@media(max-width:360px){
+ .category{min-height:200px;padding:9px 7px}
+ .category h3{font-size:12px}
+ .category p{font-size:8px}
+ .category-number{font-size:6px}
+}
+
 </style>
 </head>
 
@@ -578,6 +612,21 @@ footer p {
     <p class="hero-description">Создаём цифровые инструменты для бизнеса: Telegram-боты, Mini Apps и современные сайты. Помогаем автоматизировать общение с клиентами и сделать ваш бизнес удобнее.</p>
     <div class="hero-bottom"><a href="#services" class="primary-link">ПОСМОТРЕТЬ УСЛУГИ <span>↗︎</span></a><span class="hero-number">DIGITAL SOLUTIONS</span></div>
   </div>
+</section>
+
+
+<section class="starter-section" aria-label="Соцсети с нуля">
+  <a class="starter-card" href="#contact">
+    <span class="starter-kicker">SOCIAL STARTER / ПРОСТОЙ СТАРТ</span>
+    <div class="starter-content">
+      <div>
+        <h2>Соцсети с нуля</h2>
+        <p>Понятный набор инструментов для тех, кто хочет самостоятельно оформить профиль и начать вести свои соцсети — без сложных терминов и лишних затрат.</p>
+        <span class="starter-slogan">ПРОСТОТА. УПАКОВКА. ДОСТУПНОСТЬ.</span>
+      </div>
+      <span class="starter-cta">УЗНАТЬ О ПРОДУКТЕ <span>↗︎</span></span>
+    </div>
+  </a>
 </section>
 
 <section class="section" id="services">
