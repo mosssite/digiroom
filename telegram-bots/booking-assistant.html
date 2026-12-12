@@ -149,6 +149,14 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 @media(prefers-reduced-motion:reduce){.showcase-scene{animation:none;opacity:0}.showcase-scene:first-child{opacity:1}.scene-progress:after{animation:none}}
 @media(max-width:760px){.bot-showcase{padding:48px 0}.showcase-heading h2{letter-spacing:-2px}.showcase-stage{min-height:0;grid-template-columns:1fr 1fr;gap:12px 10px;max-width:520px}.showcase-phone-wrap{grid-column:1/-1;grid-row:1;margin:0 auto 12px}.showcase-phone{width:242px;transform:rotate(-2deg)}.showcase-screen{height:465px}.showcase-scenes{height:400px}.showcase-side{display:contents}.showcase-note{padding:13px 12px;min-height:112px}.showcase-note:after{display:none}.showcase-note h3{font-size:14px}.showcase-note p{font-size:9px}.showcase-caption{position:static;grid-column:1/-1;margin-top:5px}}
 @media(max-width:390px){.showcase-phone{width:226px}.showcase-screen{height:450px}.showcase-scenes{height:385px}.showcase-note{padding:11px 10px}.showcase-note h3{font-size:13px}.showcase-note p{font-size:8px}}
+/* MOBILE ORDER FIX: keep the phone demo first, then all four use-cases */
+@media(max-width:900px){
+  .showcase-phone-wrap{order:0}
+  .showcase-side.left .showcase-note:nth-child(1){order:1}
+  .showcase-side.left .showcase-note:nth-child(2){order:2}
+  .showcase-side.right .showcase-note:nth-child(1){order:3}
+  .showcase-side.right .showcase-note:nth-child(2){order:4}
+}
 /* MOBILE REBUILD: stack the demo, caption and use-cases vertically */
 @media(max-width:900px){
   .bot-showcase{padding:42px 0 46px}
