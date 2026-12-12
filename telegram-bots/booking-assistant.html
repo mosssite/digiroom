@@ -332,7 +332,7 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 <div class="showcase-bottom">
 <strong>НУЖЕН БОТ<br>ПОД ВАШУ ЗАДАЧУ?</strong>
 <p>Оставьте заявку, и мы предложим решение для вашего бизнеса.</p>
-<a href="https://t.me/anastaiisha_a">ОСТАВИТЬ ЗАЯВКУ ↗</a>
+<a href="https://t.me/anastaiisha_a">ОСТАВИТЬ ЗАЯВКУ ↗︎</a>
 </div>
 </section>
 
@@ -347,7 +347,7 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 <script>
 const beautyApp=document.getElementById('beautyApp');
 const demoState={service:'',price:'',duration:'',date:'',time:'',name:'',phone:''};
-const demoDates=['Пн, 14 декабря','Вт, 15 декабря','Ср, 16 декабря','Чт, 17 декабря'];
+const demoDates=Array.from({length:4},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);const s=d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)});
 const demoTimes=['10:00','12:30','14:00','16:30'];
 function renderBeauty(markup){beautyApp.innerHTML=markup;beautyApp.scrollTop=0}
 function resetBeauty(){Object.assign(demoState,{service:'',price:'',duration:'',date:'',time:'',name:'',phone:''});renderBeauty(`
