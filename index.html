@@ -591,6 +591,22 @@ footer p {
  .category-number{font-size:6px}
 }
 
+
+/* MOBILE CARD ALIGNMENT + REFINED ARROWS */
+@media(max-width:700px){
+  .starter-card h2{font-size:clamp(34px,8vw,42px);letter-spacing:-1.8px}
+  .category{justify-content:flex-start}
+  .category-number{height:30px;min-height:30px;display:block}
+  .category > div{margin-top:13px}
+  .category h3{min-height:2.5em;display:flex;align-items:flex-start;line-height:1.2}
+  .category-arrow{width:19px;height:19px;right:9px;bottom:9px;font-size:11px;border-color:rgba(223,23,44,.48);color:var(--red);background:rgba(255,255,255,.42)}
+}
+@media(max-width:360px){
+  .category-number{height:32px;min-height:32px}
+  .category > div{margin-top:11px}
+  .category-arrow{width:17px;height:17px;font-size:10px}
+}
+
 </style>
 </head>
 
@@ -620,7 +636,7 @@ footer p {
     <span class="starter-kicker">SOCIAL STARTER / ПРОСТОЙ СТАРТ</span>
     <div class="starter-content">
       <div>
-        <h2>Соцсети с нуля</h2>
+        <h2>СОЦСЕТИ С НУЛЯ</h2>
         <p>Понятный набор инструментов для тех, кто хочет самостоятельно оформить профиль и начать вести свои соцсети — без сложных терминов и лишних затрат.</p>
         <span class="starter-slogan">ПРОСТОТА. УПАКОВКА. ДОСТУПНОСТЬ.</span>
       </div>
