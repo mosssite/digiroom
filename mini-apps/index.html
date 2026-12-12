@@ -254,8 +254,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
     <div class="phone"><div class="screen">
       <div class="status"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
       <div class="prod-detail-top"><span>← НАЗАД</span><span>♡</span></div><div class="prod-detail-photo"></div>
-      <div class="prod-tag">КОЛЛЕКЦИЯ / СВЕТ</div><div class="prod-name">Светильник<br>«Терра»</div>
-      <div class="prod-description">Мягкий рассеянный свет и выразительная фактура. Создан для спокойных интерьеров.</div>
+      <div class="prod-tag">КОЛЛЕКЦИЯ / СВЕТ</div><div class="prod-name">Ваза<br>«Линия»</div>
+      <div class="prod-description">Скульптурная форма и матовая поверхность. Создана для выразительных интерьеров.</div>
       <div class="prod-colors"><span></span><span></span><span></span><small>3 ОТТЕНКА</small></div>
       <div class="prod-buy"><b>18 900 ₽</b><button>В КОРЗИНУ →</button></div>
       <div class="prod-bottom"><span>КАТАЛОГ</span><span>ИЗБРАННОЕ</span><span>ЗАКАЗЫ</span></div>
@@ -429,5 +429,86 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify
  screen.appendChild(nav);
 })();
 </script>
-</body>
+
+<style id="miniapp-distinct-apps">
+/* Four visibly different product-navigation systems */
+.price-icon{display:none!important}
+.price-card{padding-top:30px!important}
+.price-card .pill{gap:0!important}
+.cta-arrow{width:auto!important;height:auto!important;margin-left:9px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit!important;font-size:19px!important;font-weight:400!important}
+.price-card:nth-child(2) .cta-arrow,.price-card:nth-child(3) .cta-arrow{background:none!important;color:inherit!important}
+.concept .phone .screen{position:relative;overflow:hidden}
+.app-tabbar{transition:all .28s ease}
+.concept.fitness .app-tabbar{border-radius:17px 17px 11px 11px;background:rgba(7,20,39,.94);border:1px solid rgba(130,190,255,.25);box-shadow:0 -4px 24px rgba(0,0,0,.2)}
+.concept.fitness .app-tab{font-size:5.7px;letter-spacing:.1px}
+.concept.fitness .app-tab.active{background:rgba(60,151,226,.22);color:#72c6ff;box-shadow:inset 0 0 0 1px rgba(92,184,255,.2)}
+.concept.product .app-tabbar{left:10px;right:10px;bottom:9px;border-radius:10px;background:#501c17;border:1px solid rgba(255,215,193,.22);box-shadow:0 6px 18px rgba(50,13,9,.25)}
+.concept.product .app-tab{border-radius:5px;font-size:5.4px}
+.concept.product .app-tab.active{background:#e8a17d;color:#4b1b16}
+.concept.calm .app-tabbar{left:50%;right:auto;transform:translateX(-50%);width:74%;min-height:43px;border-radius:30px;background:rgba(102,37,29,.72);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 26px rgba(83,27,17,.24)}
+.concept.calm .app-tab{border-radius:50%;aspect-ratio:1;padding:3px 0;font-size:4.7px}
+.concept.calm .app-tab svg{width:14px;height:14px}
+.concept.calm .app-tab.active{background:#fff0e7;color:#a93e2b}
+.concept.estate .app-tabbar{left:7px;right:7px;bottom:7px;border-radius:8px;background:#f8f8f5;border:1px solid #d6d9d4;box-shadow:0 4px 13px rgba(20,35,44,.12);color:#243a45}
+.concept.estate .app-tab{border-radius:5px;font-size:5.5px}
+.concept.estate .app-tab.active{background:#dce8e7;color:#244d55}
+.app-tab-content{position:absolute;z-index:11;left:12px;right:12px;bottom:57px;padding:7px 10px;border-radius:10px;background:rgba(20,20,20,.78);color:white;font:600 7px Manrope,Arial,sans-serif;letter-spacing:.3px;opacity:0;transform:translateY(5px);pointer-events:none;transition:opacity .2s,transform .2s}
+.app-tab-content.show{opacity:1;transform:translateY(0)}
+.concept.product .app-tab-content{background:rgba(80,28,23,.94)}
+.concept.calm .app-tab-content{left:50%;right:auto;width:max-content;max-width:85%;transform:translate(-50%,5px);background:rgba(102,37,29,.9)}
+.concept.calm .app-tab-content.show{transform:translate(-50%,0)}
+.concept.estate .app-tab-content{background:rgba(36,58,69,.9)}
+@media(max-width:560px){
+ .concept .phone-pair{gap:10px!important}
+ .concept .phone{min-width:0!important}
+ .app-tabbar{min-height:40px}
+ .app-tab svg{width:13px;height:13px}
+}
+</style>
+<script id="miniapp-distinct-navigation">
+(function(){
+ const icons={
+  overview:'<path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/>',
+  plan:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16M8 14h3m-3 3h6"/>',
+  pulse:'<path d="M2 12h4l3-7 4 14 3-7h6"/>',
+  person:'<circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  bag:'<path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  heart:'<path d="M20.5 8.8c0 5-8.5 11-8.5 11s-8.5-6-8.5-11A4.6 4.6 0 0 1 12 6.1a4.6 4.6 0 0 1 8.5 2.7Z"/>',
+  user:'<circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/>',
+  sound:'<path d="M3 10v4m4-7v10m4-13v16m4-12v8m4-10v12"/>',
+  moon:'<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>',
+  map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/>',
+  pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  filter:'<path d="M4 6h16M7 12h10m-7 6h4"/>'
+ };
+ const configs={
+  fitness:[['Обзор','overview'],['План','plan'],['Прогресс','pulse'],['Я','person']],
+  product:[['Каталог','grid'],['Корзина','bag'],['Избранное','heart'],['Профиль','user']],
+  calm:[['Дышать','sound'],['Сон','moon'],['Практики','pulse'],['Я','person']],
+  estate:[['Список','grid'],['Карта','map'],['Фильтр','filter'],['Связь','person']]
+ };
+ document.querySelectorAll('.concept').forEach(card=>{
+  const kind=Object.keys(configs).find(k=>card.classList.contains(k));if(!kind)return;
+  card.querySelectorAll('.phone .screen').forEach((screen,screenIndex)=>{
+   screen.querySelectorAll('.app-tabbar,.app-tab-content').forEach(el=>el.remove());
+   const nav=document.createElement('nav');nav.className='app-tabbar';nav.setAttribute('aria-label','Разделы Mini App');
+   const note=document.createElement('div');note.className='app-tab-content';note.textContent=screenIndex?'Раздел открыт':'Главный экран';
+   configs[kind].forEach((item,index)=>{
+    const b=document.createElement('button');b.type='button';b.className='app-tab'+(index===0?' active':'');
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[item[1]]+'</svg><span>'+item[0]+'</span>';
+    b.addEventListener('click',()=>{
+     nav.querySelectorAll('.app-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+     note.textContent=item[0].toLocaleUpperCase('ru-RU')+' · РАЗДЕЛ ПРИЛОЖЕНИЯ';
+     note.classList.add('show');
+     clearTimeout(note._hide);note._hide=setTimeout(()=>note.classList.remove('show'),1250);
+    });
+    nav.appendChild(b);
+   });
+   screen.appendChild(note);screen.appendChild(nav);
+  });
+ });
+})();
+</script>
+\n</body>
 </html>
