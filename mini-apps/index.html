@@ -737,5 +737,72 @@ body:before{content:"";position:fixed!important;inset:-8% -4% auto!important;hei
 .pill .cta-arrow{display:inline!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit!important;font-family:Arial,sans-serif!important;font-size:17px!important}
 .nav-cta,.pill,.text-link{font-variant-emoji:text!important}
 </style>
+
+<style id="miniapps-four-distinct-layouts">
+/* Replace the shared template with four different editorial compositions. */
+.hero .hero-visual{display:flex!important}
+.concept{min-height:450px!important}
+.concept.fitness{grid-template-columns:minmax(125px,.72fr) minmax(0,1.28fr)!important;grid-template-rows:auto auto 1fr auto!important}
+.concept.fitness .example-top{grid-column:1!important;grid-row:1!important}
+.concept.fitness h3{grid-column:1!important;grid-row:2!important;font-size:clamp(34px,3.8vw,52px)!important}
+.concept.fitness>p{grid-column:1!important;grid-row:3!important;max-width:180px!important}
+.concept.fitness .phone-pair{grid-column:2!important;grid-row:1/4!important}
+.concept.fitness .pair-caption{grid-column:2!important;grid-row:4!important}
+.concept.product{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:500px!important;padding:23px!important}
+.concept.product .example-top{order:0!important;display:flex!important;align-items:center!important}
+.concept.product h3{order:1!important;font-size:clamp(38px,4vw,54px)!important;margin:3px 0 2px!important}
+.concept.product>p{order:2!important;max-width:390px!important;font-size:11px!important}
+.concept.product .phone-pair{order:3!important;justify-content:flex-end!important;gap:clamp(18px,3vw,42px)!important;padding:14px 5px 5px!important}
+.concept.product .phone{width:clamp(130px,14vw,178px)!important;transform:rotate(-4deg) translateY(8px)!important}
+.concept.product .phone:nth-child(2){transform:rotate(4deg) translateY(-2px)!important}
+.concept.product .pair-caption{order:4!important;justify-content:flex-end!important;padding-right:24px!important}
+.concept.calm{grid-template-columns:minmax(0,1fr) minmax(170px,.95fr)!important;grid-template-rows:auto auto auto 1fr!important;min-height:500px!important;padding:25px!important}
+.concept.calm .example-top{grid-column:1/-1!important;grid-row:1!important}
+.concept.calm h3{grid-column:1!important;grid-row:2!important;font-size:clamp(38px,4vw,56px)!important;max-width:230px!important}
+.concept.calm>p{grid-column:1!important;grid-row:3!important;max-width:210px!important}
+.concept.calm .phone-pair{grid-column:2!important;grid-row:2/5!important;flex-direction:column!important;gap:10px!important;padding:0!important}
+.concept.calm .phone{width:clamp(130px,14vw,170px)!important;transform:rotate(3deg)!important}
+.concept.calm .phone:nth-child(2){transform:rotate(-3deg) translateX(-9px)!important}
+.concept.calm .pair-caption{grid-column:1!important;grid-row:4!important;align-self:end!important;justify-content:flex-start!important}
+.concept.estate{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;grid-template-rows:auto auto 1fr auto!important;min-height:500px!important;padding:25px!important}
+.concept.estate .example-top{grid-column:1/-1!important;grid-row:1!important}
+.concept.estate h3{grid-column:1!important;grid-row:2!important;font-size:clamp(38px,4vw,56px)!important}
+.concept.estate>p{grid-column:1!important;grid-row:3!important;max-width:230px!important}
+.concept.estate .phone-pair{grid-column:2!important;grid-row:2/4!important;flex-direction:column!important;gap:10px!important;padding:0!important}
+.concept.estate .phone{width:clamp(130px,14vw,170px)!important;transform:rotate(-3deg)!important}
+.concept.estate .phone:nth-child(2){transform:rotate(3deg) translateX(9px)!important}
+.concept.estate .pair-caption{grid-column:2!important;grid-row:4!important}
+.concept .app-tabbar{display:flex!important;align-items:stretch!important;justify-content:space-between!important;gap:2px!important;left:5px!important;right:5px!important;width:auto!important;min-width:0!important;transform:none!important;padding:3px!important;box-sizing:border-box!important}
+.concept .app-tab{display:flex!important;flex:1 1 0!important;min-width:0!important;width:0!important;max-width:none!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:2px!important;padding:3px 1px!important;white-space:nowrap!important;overflow:hidden!important}
+.concept .app-tab span{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:clip!important;font-size:5px!important;line-height:1!important}
+.concept .app-tab svg{display:block!important;flex:none!important;width:12px!important;height:12px!important}
+.concept.calm .app-tabbar{left:5px!important;right:5px!important;width:auto!important;min-height:39px!important;border-radius:12px!important}
+.concept.calm .app-tab{aspect-ratio:auto!important;border-radius:7px!important}
+.concept .screen{padding-bottom:52px!important}
+@media(max-width:900px) and (min-width:621px){
+ .concept.calm,.concept.estate{grid-template-columns:minmax(0,1fr) minmax(125px,.9fr)!important}
+ .concept.calm .phone,.concept.estate .phone{width:clamp(112px,14vw,138px)!important}
+}
+@media(max-width:620px){
+ .concept.fitness{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto auto auto auto!important;min-height:0!important}
+ .concept.fitness .example-top,.concept.product .example-top,.concept.calm .example-top,.concept.estate .example-top{grid-column:1!important;grid-row:1!important}
+ .concept.fitness h3,.concept.calm h3,.concept.estate h3{grid-column:1!important;grid-row:2!important;font-size:31px!important}
+ .concept.fitness>p,.concept.calm>p,.concept.estate>p{grid-column:1!important;grid-row:3!important;max-width:300px!important}
+ .concept.fitness .phone-pair,.concept.calm .phone-pair,.concept.estate .phone-pair{grid-column:1!important;grid-row:4!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:clamp(10px,3vw,18px)!important;padding:17px 0 8px!important}
+ .concept.fitness .pair-caption,.concept.calm .pair-caption,.concept.estate .pair-caption{grid-column:1!important;grid-row:5!important;justify-content:space-around!important}
+ .concept.product{min-height:0!important}
+ .concept.product h3{font-size:32px!important}
+ .concept.product .phone-pair{justify-content:center!important;gap:clamp(10px,3vw,18px)!important;padding:17px 0 8px!important}
+ .concept.product .phone{width:clamp(137px,41vw,190px)!important;max-width:calc((100vw - 83px)/2)!important;transform:rotate(-2deg)!important}
+ .concept.product .phone:nth-child(2){transform:rotate(2deg) translateY(9px)!important}
+ .concept.product .pair-caption{justify-content:space-around!important;padding-right:0!important}
+ .concept.calm .phone,.concept.estate .phone{width:clamp(137px,41vw,190px)!important;max-width:calc((100vw - 83px)/2)!important;transform:rotate(-2deg)!important}
+ .concept.calm .phone:nth-child(2),.concept.estate .phone:nth-child(2){transform:rotate(2deg) translateY(9px)!important}
+ .concept .app-tabbar{left:5px!important;right:5px!important;bottom:5px!important;min-height:39px!important}
+ .concept .app-tab{flex:1 1 0!important;width:0!important}
+ .concept .app-tab span{font-size:5px!important}
+}
+</style>
+
 </body>
 </html>
