@@ -42,13 +42,19 @@ h1 span{display:block;color:var(--red);padding-top:.06em}
 .pending{opacity:.68;cursor:default}
 .note{padding:18px 0;border-top:1px solid var(--line);font-size:11px;color:#625c57;line-height:1.7}
 footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:1.2px}
-@media(max-width:850px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:650px){.page{padding:0 20px 90px}.projects{grid-template-columns:1fr}.preview{height:240px}header{height:70px}h1{letter-spacing:-.04em;line-height:1.18} h1 span{padding-top:.08em}.project h2{font-size:clamp(20px,6.6vw,24px);line-height:1.05;letter-spacing:-.045em}}
+@media(max-width:850px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:650px){.page{padding:0 20px 90px}.projects{grid-template-columns:1fr}.preview{height:240px}header{height:70px}h1{letter-spacing:-.04em;line-height:1.18} h1 span{padding-top:.08em}.project h2{font-size:clamp(17px,5.2vw,21px);line-height:1.08;letter-spacing:-.045em}}
+
+/* Mobile/tablet title fit: keep the two-card layout, prevent heading overflow */
+@media (max-width: 900px){
+  .project-info{min-width:0;padding:17px 14px}
+  .project h2{font-size:clamp(18px,2.7vw,23px);line-height:1.08;letter-spacing:-.04em;overflow-wrap:anywhere;word-break:normal}
+}
 </style>
 </head>
 <body>
 <div class="page">
-<header><a class="logo" href="../index.html">DIGIROOM<span>.</span></a><div class="meta">ДИЗАЙН САЙТОВ / ПРИМЕРЫ</div></header>
-<a class="back" href="../index.html#services">← ВСЕ УСЛУГИ</a>
+<header><a class="logo" href="/digiroom/index.html">DIGIROOM<span>.</span></a><div class="meta">ДИЗАЙН САЙТОВ / ПРИМЕРЫ</div></header>
+<a class="back" href="/digiroom/index.html#services">← ВСЕ УСЛУГИ</a>
 <main>
 <section class="hero">
 <div class="eyebrow">03 / ОДНОСТРАНИЧНЫЕ САЙТЫ</div>
@@ -56,9 +62,9 @@ footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--m
 <p class="intro">Дизайн одностраничных сайтов: от структуры и визуальной концепции до макетов для desktop и mobile и кликабельного прототипа в Figma. Ниже — демонстрационные концепты Digiroom.</p>
 </section>
 <section class="projects">
-<a class="project" href="creative-studio.html"><div class="preview"><iframe src="creative-studio.html" title="Предпросмотр креативной студии" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 01</div><h2>Креативная студия.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
-<a class="project" href="beauty-studio.html"><div class="preview"><iframe src="beauty-studio.html" title="Предпросмотр студии красоты" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 02</div><h2>Студия красоты.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
-<a class="project" href="personal-brand.html"><div class="preview"><iframe src="personal-brand.html" title="Предпросмотр личного бренда" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 03</div><h2>Личный бренд.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
+<a class="project" href="/digiroom/website-design/creative-studio.html"><div class="preview"><iframe src="/digiroom/website-design/creative-studio.html" title="Предпросмотр креативной студии" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 01</div><h2>Креативная студия.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
+<a class="project" href="/digiroom/website-design/beauty-studio.html"><div class="preview"><iframe src="/digiroom/website-design/beauty-studio.html" title="Предпросмотр студии красоты" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 02</div><h2>Студия красоты.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
+<a class="project" href="/digiroom/website-design/personal-brand.html"><div class="preview"><iframe src="/digiroom/website-design/personal-brand.html" title="Предпросмотр личного бренда" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 03</div><h2>Личный бренд.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
 </section>
 <div class="note">Все примеры — демонстрационные концепты, а не реальные клиентские проекты. Разработка и публикация сайта не входят в услугу Website Design.</div>
 </main>
