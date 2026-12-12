@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f2efeb">
+<title>SOCIAL STARTER — Digiroom</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--paper:#f2efeb;--black:#090909;--red:#df172c;--gray:#77736f;--line:rgba(15,15,15,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;color:var(--black);background:var(--paper);font-family:Manrope,sans-serif;position:relative}
+body:before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 32% 28% at 73% 12%,rgba(225,15,39,.38),transparent 75%),radial-gradient(ellipse 30% 23% at 93% 36%,rgba(8,8,8,.15),transparent 76%),radial-gradient(ellipse 25% 28% at 77% 66%,rgba(230,28,48,.26),transparent 75%);filter:blur(55px)}
+body:after{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.page{position:relative;z-index:1;max-width:1120px;margin:auto;padding:0 40px 90px}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1.6px}.logo span,.red{color:var(--red)}
+.back{font-size:11px;font-weight:800}
+.hero{padding:76px 0 58px;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--red);margin-bottom:20px}
+h1{font-size:clamp(54px,10vw,112px);line-height:.88;letter-spacing:-.075em;font-weight:800;max-width:900px}
+.lead{max-width:590px;margin-top:25px;font-size:15px;line-height:1.75;color:#57514d}
+.hero-bottom{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:30px;background:var(--red);color:white;font-size:10px;font-weight:800;letter-spacing:.5px}
+.note{font-size:10px;color:var(--gray)}
+.section{padding:52px 0;border-bottom:1px solid var(--line)}
+.heading{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:24px}
+.heading h2{font-size:clamp(25px,4vw,36px);letter-spacing:-1.7px}
+.heading span{font-size:9px;letter-spacing:1.5px;color:var(--gray)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{position:relative;padding:24px 21px 22px;border-radius:19px;border:1px solid rgba(255,255,255,.82);background:rgba(255,255,255,.52);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 28px rgba(40,25,20,.035)}
+.plan.featured{background:linear-gradient(145deg,rgba(223,23,44,.96),rgba(174,13,35,.96));color:white;border-color:rgba(255,255,255,.38);box-shadow:0 16px 38px rgba(170,15,38,.16)}
+.plan-tag{font-size:9px;letter-spacing:1.5px;font-weight:800;opacity:.7}
+.plan h3{font-size:25px;letter-spacing:-1px;margin-top:13px}
+.price{font-size:35px;font-weight:800;letter-spacing:-2px;margin:9px 0 7px}
+.plan-desc{min-height:48px;font-size:11px;line-height:1.55;opacity:.76}
+.plan ul{list-style:none;margin-top:20px;display:grid;gap:12px}
+.plan li{font-size:11px;line-height:1.45;display:flex;gap:9px}
+.plan li:before{content:"+";font-weight:800;color:var(--red)}
+.plan.featured li:before{color:#fff}
+.plan li.off{opacity:.34;text-decoration:line-through}
+.plan li.off:before{content:"−";color:currentColor}
+.plan-link{display:block;margin-top:24px;padding:13px 15px;border-radius:30px;text-align:center;background:rgba(9,9,9,.92);color:white;font-size:9px;font-weight:800;letter-spacing:.6px}
+.featured .plan-link{background:white;color:var(--red)}
+.smallprint{margin-top:16px;font-size:10px;line-height:1.6;color:var(--gray)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{padding:19px;border-radius:16px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.7)}
+.step b{display:block;font-size:10px;color:var(--red);letter-spacing:1px;margin-bottom:10px}
+.step h3{font-size:15px;margin-bottom:7px}.step p{font-size:11px;line-height:1.6;color:#625d59}
+footer{padding:36px 0 10px;display:flex;justify-content:space-between;gap:20px;align-items:end}
+footer strong{font-size:29px;letter-spacing:-1.8px}footer strong span{color:var(--red)}footer small{text-align:right;font-size:9px;line-height:1.7;color:var(--gray)}
+@media(max-width:760px){.page{padding:0 19px 55px}header{height:70px}.hero{padding:58px 0 42px}h1{font-size:clamp(51px,13vw,78px)}.lead{font-size:13px}.section{padding:39px 0}.grid{grid-template-columns:1fr;gap:12px}.plan{padding:22px 19px}.plan-desc{min-height:0}.plan.featured{order:-1}.how{grid-template-columns:1fr;gap:10px}.step{padding:16px}.heading{align-items:flex-start;flex-direction:column;gap:5px}footer{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><a class="logo" href="../index.html">DIGIROOM<span>.</span></a><a class="back" href="../index.html">← НА ГЛАВНУЮ</a></header>
+<main>
+<section class="hero">
+<div class="kicker">DIGIROOM / DIGITAL PRODUCT 01</div>
+<h1>SOCIAL<br><span class="red">STARTER.</span></h1>
+<p class="lead">Понятный старт для тех, кто хочет самостоятельно оформить свою страницу и начать вести соцсети — без сложных терминов, дорогого SMM и бесконечного поиска информации.</p>
+<div class="hero-bottom"><a class="pill" href="#plans">ВЫБРАТЬ КОМПЛЕКТАЦИЮ ↗</a><span class="note">Три уровня · Материалы для самостоятельной работы</span></div>
+</section>
+<section class="section" id="plans">
+<div class="heading"><h2>ВЫБЕРИ СВОЙ СТАРТ</h2><span>THREE WAYS TO BEGIN</span></div>
+<div class="grid">
+<article class="plan">
+<div class="plan-tag">01 / BASIC</div><h3>ECONOMY</h3><div class="price">999 ₽</div><p class="plan-desc">База, чтобы привести профиль в порядок и понять, с чего начать.</p>
+<ul>
+<li>PDF-гайд по оформлению профиля</li><li>Аватар, имя и шапка профиля</li><li>Актуальное: разделы и обложки</li><li>Где искать визуал и референсы</li><li>Подборка полезных приложений</li><li>Чек-лист оформления аккаунта</li>
+<li class="off">Готовые шаблоны постов и Stories</li><li class="off">Контент-план и идеи публикаций</li><li class="off">AI-инструменты и промпты</li>
+</ul><a class="plan-link" href="https://t.me/Di_room_bot">УЗНАТЬ О ЗАПУСКЕ ↗</a>
+</article>
+<article class="plan featured">
+<div class="plan-tag">02 / MOST POPULAR</div><h3>STANDARD</h3><div class="price">2 490 ₽</div><p class="plan-desc">Всё необходимое, чтобы оформить профиль и подготовить первые публикации.</p>
+<ul>
+<li>Всё из Economy</li><li>Шаблоны постов и Stories</li><li>Контент-план на 14 дней</li><li>30 идей для публикаций</li><li>Примеры текстов и структуры постов</li><li>Шаблоны обложек Highlights</li>
+<li class="off">Расширенный AI Content Kit</li><li class="off">Библиотека AI-промптов</li>
+</ul><a class="plan-link" href="https://t.me/Di_room_bot">УЗНАТЬ О ЗАПУСКЕ ↗</a>
+</article>
+<article class="plan">
+<div class="plan-tag">03 / COMPLETE</div><h3>VIP</h3><div class="price">4 990 ₽</div><p class="plan-desc">Максимальный набор материалов для самостоятельной работы с контентом и AI.</p>
+<ul>
+<li>Всё из Standard</li><li>AI Content Kit</li><li>Инструкция по созданию визуала с AI</li><li>Подборка AI-сервисов</li><li>Библиотека готовых промптов</li><li>Дополнительные визуальные шаблоны</li><li>Контент-план на 30 дней</li><li>Идеи для Reels и Stories</li>
+</ul><a class="plan-link" href="https://t.me/Di_room_bot">УЗНАТЬ О ЗАПУСКЕ ↗</a>
+</article>
+</div>
+<p class="smallprint">Состав и цены — предварительная комплектация Social Starter. Покупка и автоматическая выдача доступа будут подключены после настройки платёжной системы.</p>
+</section>
+<section class="section">
+<div class="heading"><h2>КАК ЭТО РАБОТАЕТ</h2><span>ACCESS IN THREE STEPS</span></div>
+<div class="how">
+<div class="step"><b>01 / CHOOSE</b><h3>Выбери комплект</h3><p>Сравни состав тарифов и выбери тот объём материалов, который тебе подходит.</p></div>
+<div class="step"><b>02 / GET ACCESS</b><h3>Получи доступ</h3><p>После запуска оплати продукт и перейди в Digiroom Bot для получения персональной ссылки.</p></div>
+<div class="step"><b>03 / START</b><h3>Действуй самостоятельно</h3><p>Открой материалы, скачай PDF и используй инструкции и шаблоны в своём темпе.</p></div>
+</div>
+</section>
+</main>
+<footer><strong>DIGIROOM<span>.</span></strong><small>INDEPENDENT DIGITAL PRODUCT<br>© 2026 ALL RIGHTS RESERVED</small></footer>
+</div>
+</body>
+</html>
