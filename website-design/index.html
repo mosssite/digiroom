@@ -49,6 +49,12 @@ footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--m
   .project-info{min-width:0;padding:17px 14px}
   .project h2{font-size:clamp(18px,2.7vw,23px);line-height:1.08;letter-spacing:-.04em;overflow-wrap:anywhere;word-break:normal}
 }
+
+/* Final mobile heading fix: keep complete words on separate lines */
+.project-info{min-width:0}
+.project h2{font-size:clamp(15px,3.8vw,20px);line-height:1.12;letter-spacing:-.035em;overflow-wrap:normal;word-break:normal;hyphens:none}
+.project h2 span{display:block;white-space:nowrap}
+@media(max-width:650px){.project h2{font-size:clamp(14px,3.8vw,17px)}}
 </style>
 </head>
 <body>
@@ -62,9 +68,9 @@ footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--m
 <p class="intro">Дизайн одностраничных сайтов: от структуры и визуальной концепции до макетов для desktop и mobile и кликабельного прототипа в Figma. Ниже — демонстрационные концепты Digiroom.</p>
 </section>
 <section class="projects">
-<a class="project" href="/digiroom/website-design/creative-studio.html"><div class="preview"><iframe src="/digiroom/website-design/creative-studio.html" title="Предпросмотр креативной студии" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 01</div><h2>Креативная студия.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
-<a class="project" href="/digiroom/website-design/beauty-studio.html"><div class="preview"><iframe src="/digiroom/website-design/beauty-studio.html" title="Предпросмотр студии красоты" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 02</div><h2>Студия красоты.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
-<a class="project" href="/digiroom/website-design/personal-brand.html"><div class="preview"><iframe src="/digiroom/website-design/personal-brand.html" title="Предпросмотр личного бренда" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 03</div><h2>Личный бренд.</h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
+<a class="project" href="/digiroom/website-design/creative-studio.html"><div class="preview"><iframe src="/digiroom/website-design/creative-studio.html" title="Предпросмотр креативной студии" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 01</div><h2><span>Креативная</span><span>студия.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
+<a class="project" href="/digiroom/website-design/beauty-studio.html"><div class="preview"><iframe src="/digiroom/website-design/beauty-studio.html" title="Предпросмотр студии красоты" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 02</div><h2><span>Студия</span><span>красоты.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
+<a class="project" href="/digiroom/website-design/personal-brand.html"><div class="preview"><iframe src="/digiroom/website-design/personal-brand.html" title="Предпросмотр личного бренда" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 03</div><h2><span>Личный</span><span>бренд.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
 </section>
 <div class="note">Все примеры — демонстрационные концепты, а не реальные клиентские проекты. Разработка и публикация сайта не входят в услугу Website Design.</div>
 </main>
