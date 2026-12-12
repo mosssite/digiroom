@@ -637,5 +637,90 @@ header{height:76px!important}
 }
 </style>
 
+
+<style id="digiroom-miniapps-reference-match">
+/* Restore the original Digiroom atmosphere and the approved phone-led hero. */
+body{background:#f1f0eb!important;color:#11110f!important}
+body:before{content:"";position:fixed!important;inset:-8% -4% auto!important;height:1250px!important;z-index:-1!important;pointer-events:none!important;background:radial-gradient(ellipse 32% 28% at 82% 8%,rgba(226,61,68,.19),transparent 72%),radial-gradient(ellipse 24% 26% at 7% 48%,rgba(238,139,117,.13),transparent 72%),radial-gradient(ellipse 25% 24% at 92% 78%,rgba(93,117,151,.10),transparent 72%)!important;filter:blur(38px)!important}
+.hero{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;align-items:center!important;gap:38px!important;min-height:510px!important;padding:58px 0 62px!important}
+.hero>div:first-child{display:block!important;max-width:560px!important}
+.hero .hero-visual{display:flex!important;min-height:430px!important}
+.cover-visual{position:relative!important;overflow:hidden!important;justify-content:flex-end!important;padding:22px 24px!important;border-radius:32px!important;background:radial-gradient(ellipse at 68% 32%,rgba(226,61,68,.18),transparent 42%),linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.15))!important}
+.cover-copy{left:28px!important;top:44px!important;max-width:220px!important}
+.hand-scene{right:7%!important;bottom:-24px!important;transform:scale(1.02)!important;transform-origin:bottom right!important}
+.cover-phone{width:clamp(158px,16vw,190px)!important}
+.cover-phone .screen{padding-bottom:54px!important}
+.concept-examples{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.concept{min-width:0!important}
+.concept .phone-pair{gap:clamp(10px,1.3vw,18px)!important}
+.concept .phone{width:clamp(138px,14vw,180px)!important;max-width:calc((100% - 12px)/2)!important;min-width:0!important;flex:1 1 0!important}
+.concept .screen{min-width:0!important}
+.concept .app-tabbar{z-index:8!important}
+.app-tab{cursor:pointer!important;transition:background .22s ease,color .22s ease,transform .22s ease!important}
+.app-tab:active{transform:scale(.92)!important}
+.concept .screen.screen-transition{animation:miniScreenIn .34s ease both}
+@keyframes miniScreenIn{0%{filter:brightness(.88);transform:scale(.985)}100%{filter:brightness(1);transform:scale(1)}}
+.app-tab-content{font-size:7px!important;line-height:1.45!important;max-width:calc(100% - 24px)!important;text-align:center!important}
+.proto-screen>span{display:block!important;min-height:20px!important}
+.proto-wire{position:relative!important}
+.proto-wire strong,.proto-wire small,.wire-field,.wire-button{display:block!important}
+.checklist span:before{content:"↗"!important;font-family:Arial,sans-serif!important;font-size:13px!important;vertical-align:-1px!important;color:#c83d42!important}
+.pill .cta-arrow{font-family:Arial,sans-serif!important;font-size:17px!important}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr!important;gap:24px!important;padding:44px 0 48px!important}
+ .hero>div:first-child{max-width:720px!important}
+ .hero .hero-visual{min-height:390px!important}
+ .cover-phone{width:clamp(150px,25vw,184px)!important}
+ .concept .phone{width:clamp(128px,18vw,164px)!important}
+}
+@media(max-width:620px){
+ .hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:25px!important;padding:40px 0 32px!important}
+ .hero>div:first-child{display:block!important}
+ .hero .hero-visual{display:flex!important;min-height:340px!important;width:100%!important;border-radius:25px!important}
+ .cover-copy{left:18px!important;top:27px!important;max-width:145px!important;gap:8px!important}
+ .cover-copy span{font-size:6.5px!important}
+ .cover-copy strong{font-size:25px!important;letter-spacing:-1.1px!important}
+ .cover-copy small{font-size:8px!important;max-width:135px!important}
+ .hand-scene{right:1%!important;bottom:-25px!important;transform:scale(.82)!important}
+ .cover-phone{width:156px!important}
+ .hero-note{left:16px!important;bottom:13px!important;font-size:7px!important}
+ .concept-examples{grid-template-columns:1fr!important;gap:15px!important}
+ .concept{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto auto auto auto!important;min-height:0!important;padding:18px 15px 16px!important}
+ .concept .example-top{grid-column:1!important;grid-row:1!important;margin-bottom:8px!important}
+ .concept h3{grid-column:1!important;grid-row:2!important;font-size:29px!important;margin-bottom:5px!important}
+ .concept>p{grid-column:1!important;grid-row:3!important;font-size:11px!important;max-width:300px!important;margin:0 0 7px!important}
+ .concept .phone-pair{grid-column:1!important;grid-row:4!important;display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:flex-start!important;gap:clamp(10px,3vw,18px)!important;padding:18px 0 9px!important;width:100%!important}
+ .concept .phone{width:calc((100vw - 82px)/2)!important;max-width:184px!important;min-width:0!important;flex:0 1 184px!important;border-radius:26px!important}
+ .concept .screen{padding:22px 7px 50px!important;border-radius:21px!important}
+ .concept .phone:nth-child(2){transform:rotate(1.6deg) translateY(9px)!important}
+ .concept .pair-caption{grid-column:1!important;grid-row:5!important;display:flex!important;justify-content:space-around!important;gap:10px!important;padding:10px 4px 0!important;font-size:7px!important}
+ .concept .app-tabbar{min-height:39px!important}
+ .concept .app-tab{font-size:5.5px!important}
+ .concept .app-tab svg{width:13px!important;height:13px!important}
+ .prototype-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+}
+@media(max-width:370px){
+ .hero .hero-visual{min-height:310px!important}
+ .cover-phone{width:140px!important}
+ .hand-scene{right:-5%!important;transform:scale(.72)!important}
+ .concept .phone{width:calc((100vw - 72px)/2)!important}
+ .concept .phone-pair{gap:9px!important}
+ .concept .mini-title{font-size:12px!important}
+}
+</style>
+<script id="miniapp-screen-transition-demo">
+(function(){
+ document.querySelectorAll('.concept .app-tab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+   var screen=tab.closest('.screen');
+   if(!screen)return;
+   screen.classList.remove('screen-transition');
+   void screen.offsetWidth;
+   screen.classList.add('screen-transition');
+  });
+ });
+})();
+</script>
+
 </body>
 </html>
