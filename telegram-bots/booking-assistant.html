@@ -109,38 +109,96 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 
 
 /* BOT CAPABILITIES — animated phone showcase */
-.bot-showcase{position:relative;padding:58px 0 64px;overflow:hidden;border-top:1px solid var(--line)}
-.bot-showcase:before{content:"";position:absolute;width:480px;height:480px;left:50%;top:130px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(230,85,105,.13),rgba(236,174,181,.08) 45%,transparent 72%);filter:blur(42px);pointer-events:none}
-.showcase-heading{position:relative;z-index:1;text-align:center;margin:0 auto 30px}
-.showcase-heading .eyebrow{margin-bottom:13px;color:var(--red)}
-.showcase-heading h2{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-2.7px;font-weight:800}
-.showcase-heading p{max-width:470px;margin:13px auto 0;color:#77716d;font-size:12px;line-height:1.7}
-.showcase-stage{position:relative;z-index:1;display:flex;justify-content:center;align-items:center}
-.showcase-phone{position:relative;width:210px;padding:7px;border:1px solid #625b59;border-radius:31px;background:linear-gradient(145deg,#514a49,#111 75%);box-shadow:inset 0 1px 2px rgba(255,255,255,.3),0 18px 45px rgba(55,35,35,.16)}
-.showcase-phone:before{content:"";position:absolute;z-index:4;top:12px;left:50%;width:58px;height:13px;transform:translateX(-50%);border-radius:20px;background:#111}
-.showcase-screen{height:390px;overflow:hidden;border-radius:24px;background:#f2f0ec;color:#111}
-.showcase-top{height:48px;padding:20px 10px 7px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.09);background:#faf9f6}
-.showcase-top strong{font-size:9px;letter-spacing:-.3px}.showcase-top span{font-size:7px;color:#888}
-.showcase-scenes{position:relative;height:342px;overflow:hidden}
-.showcase-scene{position:absolute;inset:0;padding:19px 13px 12px;opacity:0;animation:sceneCycle 20s infinite;display:flex;flex-direction:column}
+.bot-showcase{position:relative;isolation:isolate;padding:42px 0 30px;overflow:hidden;border-top:1px solid var(--line);background:linear-gradient(125deg,#f3f0eb 0%,#f8f2ef 55%,#f5e9e9 100%)}
+.bot-showcase:before,.bot-showcase:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(42px);pointer-events:none}
+.bot-showcase:before{width:300px;height:300px;right:4%;top:0;background:radial-gradient(circle,rgba(226,35,48,.46),rgba(226,35,48,0) 70%)}
+.bot-showcase:after{width:270px;height:270px;left:8%;top:42%;background:radial-gradient(circle,rgba(226,35,48,.27),rgba(226,35,48,0) 72%)}
+.showcase-heading{position:relative;z-index:2;text-align:left;margin:0 0 0 3%;max-width:570px}
+.showcase-heading .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:19px;color:#24211f;font-size:9px;letter-spacing:3px;font-weight:700}
+.showcase-heading .eyebrow span{display:inline-block;width:min(42vw,240px);height:1px;background:rgba(35,30,28,.42)}
+.showcase-heading h2{font-size:clamp(38px,6vw,72px);line-height:.91;letter-spacing:-3px;font-weight:900}
+.showcase-heading p{max-width:290px;margin:17px 0 0;color:#3f3936;font-size:15px;line-height:1.2}
+.showcase-stage{position:relative;width:100%;height:520px;max-width:850px;margin:0 auto}
+.showcase-phone{position:absolute;z-index:2;left:50%;top:25px;width:255px;padding:8px;border:2px solid #211d1c;border-radius:39px;background:linear-gradient(145deg,#5b5553,#111 75%);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 22px 42px rgba(50,30,30,.23);transform:translateX(-50%) rotate(9deg)}
+.showcase-phone:before{content:"";position:absolute;z-index:4;top:14px;left:50%;width:66px;height:16px;transform:translateX(-50%);border-radius:20px;background:#090909}
+.showcase-screen{position:relative;height:430px;overflow:hidden;border-radius:30px;background:#f4f1f0;color:#111}
+.showcase-top{height:60px;padding:23px 13px 8px;display:flex;align-items:center;gap:7px;border-bottom:1px solid rgba(0,0,0,.1);background:#faf9f7}
+.showcase-top strong{font-size:12px;letter-spacing:-.4px}.showcase-top strong i{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:4px;border-radius:50%;background:#df303b;color:#fff;font-style:normal}.showcase-top span{font-size:9px;color:#8b8580}
+.showcase-scenes{position:relative;height:320px;overflow:hidden}
+.showcase-scene{position:absolute;inset:0;padding:24px 17px 14px;opacity:0;animation:sceneCycle 20s infinite;display:flex;flex-direction:column}
 .showcase-scene:nth-child(1){animation-delay:0s}.showcase-scene:nth-child(2){animation-delay:5s}.showcase-scene:nth-child(3){animation-delay:10s}.showcase-scene:nth-child(4){animation-delay:15s}
 @keyframes sceneCycle{0%,4%{opacity:0;transform:translateY(7px)}7%,21%{opacity:1;transform:translateY(0)}25%,100%{opacity:0;transform:translateY(-5px)}}
-.scene-label{font-size:7px;font-weight:800;letter-spacing:1.2px;color:var(--red)}
-.scene-title{margin-top:9px;font-size:22px;line-height:1;letter-spacing:-1px;font-weight:800}
-.scene-copy{margin-top:9px;color:#69635f;font-size:8px;line-height:1.55}
-.scene-list{display:grid;gap:6px;margin-top:15px}
-.scene-row{padding:9px;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.9);font-size:8px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.scene-row em{font-style:normal;color:var(--red);font-size:10px}
-.scene-message{margin-top:14px;padding:10px;border-radius:10px 10px 10px 3px;background:#fff;font-size:8px;line-height:1.5;box-shadow:0 5px 15px rgba(0,0,0,.035)}
-.scene-message.reply{align-self:flex-end;margin-top:8px;border-radius:10px 10px 3px 10px;background:#f8e5e7}
-.scene-field{margin-top:9px;padding:9px;border:1px solid rgba(0,0,0,.1);background:#fff;color:#8b8580;font-size:8px}
-.scene-button{margin-top:10px;padding:10px;background:var(--red);color:white;text-align:center;font-size:8px;font-weight:800;letter-spacing:.4px}
-.scene-progress{height:2px;margin-top:auto;background:rgba(0,0,0,.08);overflow:hidden}
-.scene-progress:after{content:"";display:block;width:25%;height:100%;background:var(--red);animation:progressCycle 5s linear infinite}
-@keyframes progressCycle{from{transform:translateX(0)}to{transform:translateX(300%)}}
-@media(max-width:900px){.bot-showcase{padding:42px 0 48px}.showcase-heading{margin-bottom:24px;padding:0 8px}.showcase-heading h2{font-size:clamp(30px,7vw,42px);letter-spacing:-1.7px}.showcase-heading p{font-size:11px;margin-top:11px}.showcase-phone{width:176px;padding:6px;border-radius:27px}.showcase-phone:before{top:10px;width:51px;height:11px}.showcase-screen{height:326px;border-radius:21px}.showcase-top{height:42px;padding:17px 8px 6px}.showcase-scenes{height:284px}.showcase-scene{padding:16px 11px 10px}.scene-title{font-size:19px}.scene-list{gap:5px;margin-top:12px}.scene-row{padding:8px;font-size:7px}.scene-message{margin-top:11px;padding:8px;font-size:7px}.scene-message.reply{margin-top:7px}.scene-field{margin-top:8px;padding:8px;font-size:7px}.scene-button{margin-top:8px;padding:8px;font-size:7px}}
-@media(max-width:390px){.showcase-phone{width:164px}.showcase-screen{height:310px}.showcase-scenes{height:268px}.showcase-scene{padding:14px 10px 9px}.scene-title{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.showcase-scene{animation:none;opacity:0}.showcase-scene:first-child{opacity:1}.scene-progress:after{animation:none}}
+.scene-label{font-size:8px;font-weight:800;letter-spacing:1.2px;color:#df303b}
+.scene-title{margin-top:13px;font-size:27px;line-height:.98;letter-spacing:-1.3px;font-weight:900}
+.scene-copy{margin-top:11px;color:#69635f;font-size:10px;line-height:1.5}
+.scene-list{display:grid;gap:7px;margin-top:18px}
+.scene-row{padding:10px 11px;border:1px solid rgba(0,0,0,.08);border-radius:10px;background:rgba(255,255,255,.88);font-size:10px;font-weight:700;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.035)}
+.scene-row em{font-style:normal;color:#df303b;font-size:16px}
+.scene-message{margin-top:14px;padding:11px;border-radius:12px 12px 12px 3px;background:#fff;font-size:9px;line-height:1.5;box-shadow:0 5px 15px rgba(0,0,0,.035)}
+.scene-message.reply{align-self:flex-end;margin-top:8px;border-radius:12px 12px 3px 12px;background:#f8e2e4}
+.scene-field{margin-top:9px;padding:10px;border:1px solid rgba(0,0,0,.1);border-radius:9px;background:#fff;color:#8b8580;font-size:9px}
+.showcase-input{position:absolute;bottom:9px;left:13px;right:13px;height:32px;padding:8px 11px;border-radius:20px;background:#fff;color:#aaa;font-size:9px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.showcase-input span{float:right;color:#df303b}
+.showcase-callout{position:absolute;z-index:3;display:flex;align-items:flex-start;gap:10px;width:215px;padding:15px 14px;border:1px solid rgba(255,255,255,.94);border-radius:20px;background:rgba(255,255,255,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 30px rgba(75,45,45,.055)}
+.showcase-callout:after{content:"";position:absolute;top:50%;width:45px;height:1px;background:rgba(223,48,59,.55)}
+.showcase-callout:before{content:"";position:absolute;top:calc(50% - 4px);width:8px;height:8px;border:2px solid white;border-radius:50%;background:#df303b}
+.showcase-callout b{flex:0 0 25px;color:#df303b;font-size:24px;line-height:1}
+.showcase-callout strong{display:block;font-size:14px;line-height:1.1}
+.showcase-callout p{margin-top:7px;color:#5f5955;font-size:10px;line-height:1.4}
+.callout-one{left:0;top:115px}.callout-one:after{right:-45px}.callout-one:before{right:-50px}
+.callout-two{right:0;top:155px}.callout-two:after{left:-45px}.callout-two:before{left:-50px}
+.callout-three{left:0;top:340px}.callout-three:after{right:-45px}.callout-three:before{right:-50px}
+.callout-four{right:0;top:365px}.callout-four:after{left:-45px}.callout-four:before{left:-50px}
+.showcase-bottom{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1.2fr auto;align-items:center;gap:20px;margin:0 3%;padding:20px 0 0;border-top:1px solid rgba(35,30,28,.35)}
+.showcase-bottom strong{font-size:21px;line-height:1;letter-spacing:-.7px}
+.showcase-bottom p{padding-left:20px;border-left:1px solid rgba(35,30,28,.4);font-size:11px;line-height:1.45;color:#514b47}
+.showcase-bottom a{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:40px;background:#df303b;color:#fff;font-size:10px;font-weight:800;letter-spacing:.3px;text-decoration:none;white-space:nowrap}
+@media(max-width:900px){
+ .bot-showcase{padding:26px 0 22px}
+ .showcase-heading{margin-left:5%;max-width:92%}
+ .showcase-heading .eyebrow{font-size:7px;letter-spacing:2px;margin-bottom:12px}
+ .showcase-heading .eyebrow span{width:38vw}
+ .showcase-heading h2{font-size:clamp(33px,8.5vw,54px);letter-spacing:-2px}
+ .showcase-heading p{max-width:205px;margin-top:12px;font-size:12px}
+ .showcase-stage{height:390px;max-width:520px;margin-top:-3px}
+ .showcase-phone{width:185px;top:22px;padding:6px;border-radius:30px}
+ .showcase-phone:before{top:11px;width:52px;height:12px}
+ .showcase-screen{height:310px;border-radius:23px}
+ .showcase-top{height:45px;padding:18px 9px 6px;gap:5px}
+ .showcase-top strong{font-size:9px}.showcase-top strong i{width:17px;height:17px}.showcase-top span{font-size:7px}
+ .showcase-scenes{height:235px}
+ .showcase-scene{padding:18px 11px 10px}
+ .scene-label{font-size:6px}.scene-title{font-size:19px;margin-top:10px}
+ .scene-copy{font-size:7px;margin-top:8px}
+ .scene-list{gap:5px;margin-top:12px}
+ .scene-row{padding:7px 8px;font-size:7px;border-radius:7px}
+ .scene-message{margin-top:9px;padding:8px;font-size:7px}
+ .scene-message.reply{margin-top:6px}
+ .scene-field{margin-top:6px;padding:7px;font-size:7px}
+ .showcase-input{height:25px;bottom:7px;font-size:7px;padding:6px 9px}
+ .showcase-callout{width:119px;gap:5px;padding:9px 8px;border-radius:13px}
+ .showcase-callout:after{width:22px}.showcase-callout b{flex-basis:17px;font-size:16px}
+ .showcase-callout strong{font-size:9px}.showcase-callout p{font-size:7px;line-height:1.28;margin-top:4px}
+ .callout-one{left:4px;top:66px}.callout-one:after{right:-22px}.callout-one:before{right:-27px}
+ .callout-two{right:4px;top:112px}.callout-two:after{left:-22px}.callout-two:before{left:-27px}
+ .callout-three{left:4px;top:250px}.callout-three:after{right:-22px}.callout-three:before{right:-27px}
+ .callout-four{right:4px;top:282px}.callout-four:after{left:-22px}.callout-four:before{left:-27px}
+ .showcase-bottom{grid-template-columns:1fr auto;gap:10px;margin:0 5%;padding-top:13px}
+ .showcase-bottom strong{font-size:14px}
+ .showcase-bottom p{grid-column:1;grid-row:2;padding:0;border:0;font-size:8px}
+ .showcase-bottom a{grid-column:2;grid-row:1/3;padding:12px 13px;font-size:8px}
+}
+@media(max-width:390px){
+ .showcase-stage{height:365px}
+ .showcase-phone{width:170px;top:23px}
+ .showcase-screen{height:296px}
+ .showcase-scenes{height:221px}
+ .showcase-callout{width:111px;padding:8px 7px}
+ .showcase-callout strong{font-size:8px}.showcase-callout p{font-size:6.5px}
+ .callout-one{left:2px;top:66px}.callout-two{right:2px;top:110px}
+ .callout-three{left:2px;top:240px}.callout-four{right:2px;top:267px}
+ .showcase-bottom strong{font-size:12px}.showcase-bottom a{font-size:7px;padding:11px 10px}
+}
 </style>
 </head>
 <body>
@@ -187,37 +245,47 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 
 <section class="bot-showcase" aria-labelledby="showcaseTitle">
 <div class="showcase-heading">
-<div class="eyebrow">ВОЗМОЖНОСТИ / DIGIROOM</div>
-<h2 id="showcaseTitle">ОДИН БОТ —<br><span class="accent">МНОЖЕСТВО РЕШЕНИЙ.</span></h2>
-<p>Разные сценарии работы — в одном компактном примере. Интерфейс меняется, показывая возможности бота.</p>
+<div class="eyebrow">TELEGRAM BOTS <span></span></div>
+<h2 id="showcaseTitle">ВОЗМОЖНОСТИ<br>БЕЗ ГРАНИЦ</h2>
+<p>Один бот — множество возможностей для вашего бизнеса.</p>
 </div>
 <div class="showcase-stage">
-<div class="showcase-phone" aria-label="Анимированная демонстрация четырёх сценариев Telegram-бота">
+<div class="showcase-phone" aria-label="Демонстрация интерфейса Telegram-бота">
 <div class="showcase-screen">
-<div class="showcase-top"><strong>DIGIROOM BOT</strong><span>● онлайн</span></div>
+<div class="showcase-top"><strong><i>D</i> Digiroom</strong><span>бот</span></div>
 <div class="showcase-scenes">
 <div class="showcase-scene">
 <span class="scene-label">01 / ПРОДАЖИ</span><strong class="scene-title">КАТАЛОГ<br>И ЗАКАЗЫ</strong>
-<p class="scene-copy">Товары и услуги с описанием и стоимостью.</p>
-<div class="scene-list"><div class="scene-row">Уход за лицом <em>↗</em></div><div class="scene-row">Подарочные наборы <em>↗</em></div><div class="scene-row">Консультация <em>↗</em></div></div>
-<div class="scene-button">ПЕРЕЙТИ К ЗАКАЗУ ↗</div><div class="scene-progress"></div>
+<p class="scene-copy">Выбирайте товары и оформляйте заказ.</p>
+<div class="scene-list"><div class="scene-row">Онлайн-запись <em>›</em></div><div class="scene-row">Каталог услуг <em>›</em></div><div class="scene-row">Оставить заявку <em>›</em></div></div>
 </div>
 <div class="showcase-scene">
 <span class="scene-label">02 / ПОДДЕРЖКА</span><strong class="scene-title">БОТ-<br>КОНСУЛЬТАНТ</strong>
-<div class="scene-message">Здравствуйте! Чем можем помочь?</div><div class="scene-message reply">Хочу узнать подробнее об услугах.</div><div class="scene-message">Конечно! Вот основные направления и ответы на вопросы.</div><div class="scene-progress"></div>
+<div class="scene-message">Здравствуйте! Чем можем помочь?</div><div class="scene-message reply">Хочу узнать подробнее об услугах.</div><div class="scene-message">Конечно! Вот основные направления и ответы на вопросы.</div>
 </div>
 <div class="showcase-scene">
-<span class="scene-label">03 / ОБРАЩЕНИЯ</span><strong class="scene-title">ОСТАВЬТЕ<br>ЗАЯВКУ</strong>
+<span class="scene-label">03 / ОБРАЩЕНИЯ</span><strong class="scene-title">СБОР<br>ЗАЯВОК</strong>
 <p class="scene-copy">Бот уточнит детали и передаст обращение вам.</p>
-<div class="scene-field">Как к вам обращаться?</div><div class="scene-field">Телефон или Telegram</div><div class="scene-field">Опишите вашу задачу</div><div class="scene-button">ОТПРАВИТЬ ↗</div><div class="scene-progress"></div>
+<div class="scene-field">Как к вам обращаться?</div><div class="scene-field">Телефон или Telegram</div><div class="scene-field">Опишите вашу задачу</div>
 </div>
 <div class="showcase-scene">
-<span class="scene-label">04 / ПРОЦЕССЫ</span><strong class="scene-title">МЕНЬШЕ<br>РУТИНЫ</strong>
-<p class="scene-copy">Повторяющиеся действия — по понятному сценарию.</p>
-<div class="scene-list"><div class="scene-row">Сбор информации <em>✓</em></div><div class="scene-row">Распределение заявок <em>✓</em></div><div class="scene-row">Уведомления команде <em>✓</em></div></div>
-<div class="scene-button">ВСЁ ПОД КОНТРОЛЕМ</div><div class="scene-progress"></div>
+<span class="scene-label">04 / ПРОЦЕССЫ</span><strong class="scene-title">АВТОМАТИЗАЦИЯ</strong>
+<p class="scene-copy">Настраивайте бизнес-процессы и экономьте время.</p>
+<div class="scene-list"><div class="scene-row">Сбор информации <em>✓</em></div><div class="scene-row">Распределение заявок <em>✓</em></div><div class="scene-row">Уведомления <em>✓</em></div></div>
 </div>
-</div></div>
+</div>
+<div class="showcase-input">Сообщение… <span>↗</span></div>
+</div>
+</div>
+<div class="showcase-callout callout-one"><b>♧</b><div><strong>Каталог<br>и заказы</strong><p>Показывайте товары и принимайте заказы</p></div></div>
+<div class="showcase-callout callout-two"><b>⌕</b><div><strong>Бот-<br>консультант</strong><p>Отвечайте на вопросы и помогайте клиентам</p></div></div>
+<div class="showcase-callout callout-three"><b>▤</b><div><strong>Сбор заявок</strong><p>Получайте обращения и уточняйте детали</p></div></div>
+<div class="showcase-callout callout-four"><b>⚙</b><div><strong>Автоматизация<br>процессов</strong><p>Настраивайте бизнес-процессы</p></div></div>
+</div>
+<div class="showcase-bottom">
+<strong>НУЖЕН БОТ<br>ПОД ВАШУ ЗАДАЧУ?</strong>
+<p>Оставьте заявку, и мы предложим решение для вашего бизнеса.</p>
+<a href="https://t.me/anastaiisha_a">ОСТАВИТЬ ЗАЯВКУ ↗</a>
 </div>
 </section>
 
