@@ -893,5 +893,119 @@ body:before{content:"";position:fixed!important;inset:-8% -4% auto!important;hei
 }
 </style>
 
+
+<style id="miniapps-layout-correction-2026">
+/* Keep all four app concepts legible: two substantial phones, never a tiny stacked pair. */
+@media(min-width:901px){
+ .concept.calm,.concept.estate{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)!important}
+ .concept.calm .phone-pair,.concept.estate .phone-pair{
+  flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:clamp(8px,1vw,14px)!important;padding:12px 0!important;min-width:0!important
+ }
+ .concept.calm .phone,.concept.estate .phone{
+  width:clamp(142px,12.2vw,158px)!important;max-width:calc((100% - 14px)/2)!important;
+  min-width:0!important;flex:0 1 158px!important
+ }
+}
+@media(max-width:900px) and (min-width:621px){
+ .concept-examples{grid-template-columns:1fr!important}
+ .concept{min-height:430px!important}
+ .concept.calm,.concept.estate{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important}
+ .concept.calm .phone-pair,.concept.estate .phone-pair{
+  grid-column:2!important;grid-row:2/5!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:12px!important;padding:10px 0!important
+ }
+ .concept.calm .phone,.concept.estate .phone{
+  width:clamp(145px,18vw,170px)!important;max-width:calc((100% - 12px)/2)!important;
+  min-width:0!important;flex:0 1 170px!important
+ }
+}
+@media(max-width:620px){
+ .concept-examples{grid-template-columns:1fr!important}
+ .concept.calm .phone-pair,.concept.estate .phone-pair{
+  grid-column:1!important;grid-row:4!important;flex-direction:row!important;
+  align-items:flex-start!important;justify-content:center!important;gap:clamp(10px,3vw,18px)!important
+ }
+ .concept.calm .phone,.concept.estate .phone{
+  width:calc((100vw - 82px)/2)!important;max-width:184px!important;
+  min-width:0!important;flex:0 1 184px!important
+ }
+ .concept.calm .phone:nth-child(2),.concept.estate .phone:nth-child(2){
+  transform:rotate(1.6deg) translateY(9px)!important
+ }
+}
+/* Four prototype screens remain on one horizontal track; mobile can swipe instead of shrinking them. */
+@media(max-width:620px){
+ .prototype-preview.prototype-grid{
+  display:grid!important;grid-template-columns:repeat(4,118px)!important;
+  grid-auto-columns:118px!important;grid-auto-flow:column!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  gap:8px!important;padding:4px 2px 12px!important;
+  scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;
+  justify-content:start!important
+ }
+ .prototype-preview.prototype-grid .proto-screen{
+  width:118px!important;min-width:118px!important;max-width:118px!important;
+  padding:8px 7px!important;scroll-snap-align:start!important;border-radius:13px!important
+ }
+ .prototype-preview.prototype-grid .proto-screen>span{
+  font-size:7px!important;min-height:2em!important;line-height:1.25!important;
+  margin-bottom:7px!important;overflow-wrap:normal!important
+ }
+ .prototype-preview.prototype-grid .proto-wire{
+  height:190px!important;padding:9px 7px!important;gap:7px!important;
+  display:flex!important;align-items:stretch!important;text-align:left!important
+ }
+ .prototype-preview.prototype-grid .proto-wire strong{
+  font-size:9px!important;line-height:1.25!important;text-align:left!important;
+  overflow-wrap:normal!important
+ }
+ .prototype-preview.prototype-grid .proto-wire small{font-size:7px!important;line-height:1.3!important}
+ .prototype-preview.prototype-grid .wire-field,
+ .prototype-preview.prototype-grid .wire-search{
+  min-height:23px!important;font-size:7px!important;padding:5px 6px!important;
+  white-space:nowrap!important
+ }
+ .prototype-preview.prototype-grid .wire-button{
+  min-height:25px!important;font-size:7px!important;padding:5px 4px!important;
+  white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important
+ }
+ .prototype-preview.prototype-grid .wire-cards i{height:48px!important}
+}
+@media(max-width:370px){
+ .prototype-preview.prototype-grid{grid-template-columns:repeat(4,112px)!important;grid-auto-columns:112px!important}
+ .prototype-preview.prototype-grid .proto-screen{width:112px!important;min-width:112px!important;max-width:112px!important}
+}
+</style>
+<script id="miniapps-functional-tab-panels-2026">
+(function(){
+ const copy={
+  fitness:['ТВОЙ ПЛАН НА СЕГОДНЯ · Тренировка в 18:30','РАСПИСАНИЕ · Ближайшая тренировка — завтра в 09:00','ДИНАМИКА · Активность выросла на 12% за неделю','ДОСТИЖЕНИЯ · 6 дней подряд в движении'],
+  product:['КАТАЛОГ · Новая коллекция уже доступна','ПОИСК · Найди предмет по названию или категории','ИЗБРАННОЕ · Здесь будут сохранённые товары','ПОКУПКИ · История заказов и их статусы'],
+  calm:['ГЛАВНАЯ · Выбери практику под своё состояние','ПРАКТИКИ · Дыхание, фокус и расслабление','ИЗБРАННОЕ · Твои сохранённые аудиопрактики','ПРОФИЛЬ · Персональные настройки и ритуалы'],
+  estate:['ОБЪЕКТЫ · Подборка актуальных предложений','КАРТА · Объекты рядом с выбранной точкой','ИЗБРАННОЕ · Сохранённые варианты недвижимости','ПРОФИЛЬ · Параметры поиска и записи на просмотр']
+ };
+ const keys=['fitness','product','calm','estate'];
+ document.querySelectorAll('.concept').forEach(card=>{
+  const kind=keys.find(k=>card.classList.contains(k));
+  if(!kind)return;
+  card.querySelectorAll('.phone .screen').forEach(screen=>{
+   const nav=screen.querySelector('.app-tabbar');
+   if(!nav)return;
+   nav.querySelectorAll('.app-tab').forEach((tab,index)=>{
+    tab.addEventListener('click',()=>{
+     let panel=screen.querySelector('.app-tab-content');
+     if(!panel){panel=document.createElement('div');panel.className='app-tab-content';screen.appendChild(panel)}
+     panel.textContent=(copy[kind]||[])[index]||'Раздел приложения';
+     panel.classList.remove('show');void panel.offsetWidth;panel.classList.add('show');
+     screen.classList.remove('screen-transition');void screen.offsetWidth;screen.classList.add('screen-transition');
+    });
+   });
+  });
+ });
+})();
+</script>
+
 </body>
 </html>
