@@ -108,23 +108,47 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 .beauty-success p{font-size:9px;color:#666;line-height:1.6;margin:10px 0}
 
 
-/* ADDITIONAL BOT USE CASES */
-.use-cases{padding:58px 0 8px;border-top:1px solid var(--line)}
-.use-cases-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}
-.use-cases-head h2{font-size:clamp(28px,4vw,42px);line-height:1;letter-spacing:-2px;font-weight:800}
-.use-cases-head span{font-size:9px;letter-spacing:1.4px;color:var(--gray);white-space:nowrap}
-.use-cases-intro{max-width:570px;margin:-8px 0 25px;color:#625d59;font-size:12px;line-height:1.7}
-.use-cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.use-case{overflow:hidden;border:1px solid rgba(255,255,255,.82);border-radius:17px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.use-case-image{height:190px;position:relative;overflow:hidden;background:#ddd}
-.use-case-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
-.use-case:hover .use-case-image img{transform:scale(1.035)}
-.use-case-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.42))}
-.use-case-index{position:absolute;z-index:1;top:13px;left:14px;padding:7px 10px;border:1px solid rgba(255,255,255,.55);border-radius:30px;background:rgba(20,20,20,.25);color:#fff;font-size:9px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(8px)}
-.use-case-copy{padding:19px 20px 21px}
-.use-case-copy h3{font-size:20px;letter-spacing:-.7px;font-weight:800}
-.use-case-copy p{margin-top:8px;color:#625d59;font-size:11px;line-height:1.7}
-@media(max-width:700px){.use-cases{padding:42px 0 4px}.use-cases-head{align-items:flex-start;flex-direction:column;gap:9px}.use-cases-grid{grid-template-columns:1fr;gap:12px}.use-case-image{height:180px}.use-case-copy{padding:16px 17px}.use-case-copy h3{font-size:18px}}
+/* BOT CAPABILITIES — animated phone showcase */
+.bot-showcase{position:relative;padding:65px 0 58px;border-top:1px solid var(--line);overflow:hidden}
+.bot-showcase:before{content:"";position:absolute;width:470px;height:470px;left:50%;top:150px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(223,23,44,.16),rgba(223,23,44,.05) 45%,transparent 72%);filter:blur(22px);pointer-events:none}
+.showcase-heading{position:relative;z-index:1;text-align:center;margin:0 auto 30px}
+.showcase-heading .eyebrow{margin-bottom:14px;color:var(--red)}
+.showcase-heading h2{font-size:clamp(34px,5.5vw,62px);line-height:.98;letter-spacing:-3px;font-weight:800}
+.showcase-heading p{max-width:510px;margin:15px auto 0;color:#625d59;font-size:12px;line-height:1.7}
+.showcase-stage{position:relative;z-index:1;max-width:960px;min-height:560px;margin:0 auto;display:grid;grid-template-columns:1fr 270px 1fr;align-items:center;gap:38px}
+.showcase-side{display:grid;gap:26px}
+.showcase-note{position:relative;padding:16px 17px;border:1px solid rgba(255,255,255,.86);border-radius:15px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(30,20,20,.035)}
+.showcase-note:after{content:"";position:absolute;top:50%;width:38px;height:1px;background:rgba(223,23,44,.45)}
+.showcase-side.left .showcase-note:after{right:-39px}.showcase-side.right .showcase-note:after{left:-39px}
+.note-kicker{display:block;margin-bottom:7px;color:var(--red);font-size:8px;font-weight:800;letter-spacing:1.4px}
+.showcase-note h3{font-size:16px;line-height:1.15;letter-spacing:-.4px}.showcase-note p{margin-top:7px;color:#625d59;font-size:10px;line-height:1.6}
+.showcase-phone-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+.showcase-phone{position:relative;width:258px;padding:9px;border:1px solid #494343;border-radius:34px;background:linear-gradient(145deg,#45403f,#080808 70%);box-shadow:inset 0 1px 2px rgba(255,255,255,.3),0 28px 65px rgba(0,0,0,.2);transform:rotate(-3deg)}
+.showcase-phone:before{content:"";position:absolute;z-index:4;top:15px;left:50%;width:76px;height:17px;transform:translateX(-50%);border-radius:20px;background:#111}
+.showcase-screen{height:485px;overflow:hidden;border-radius:26px;background:#f2f0ec;color:#111}
+.showcase-top{height:65px;padding:27px 13px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.09);background:#faf9f6}
+.showcase-top strong{font-size:11px;letter-spacing:-.3px}.showcase-top span{font-size:8px;color:#888}
+.showcase-scenes{position:relative;height:420px;overflow:hidden}
+.showcase-scene{position:absolute;inset:0;padding:22px 15px 15px;opacity:0;animation:sceneCycle 20s infinite;display:flex;flex-direction:column}
+.showcase-scene:nth-child(1){animation-delay:0s}.showcase-scene:nth-child(2){animation-delay:5s}.showcase-scene:nth-child(3){animation-delay:10s}.showcase-scene:nth-child(4){animation-delay:15s}
+@keyframes sceneCycle{0%,4%{opacity:0;transform:translateY(9px)}7%,21%{opacity:1;transform:translateY(0)}25%,100%{opacity:0;transform:translateY(-7px)}}
+.scene-label{font-size:8px;font-weight:800;letter-spacing:1.4px;color:var(--red)}
+.scene-title{margin-top:9px;font-size:25px;line-height:.98;letter-spacing:-1.3px;font-weight:800}
+.scene-copy{margin-top:9px;color:#69635f;font-size:9px;line-height:1.6}
+.scene-list{display:grid;gap:8px;margin-top:19px}
+.scene-row{padding:12px;border:1px solid rgba(0,0,0,.09);background:#fff;font-size:9px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.scene-row em{font-style:normal;color:var(--red);font-size:11px}
+.scene-message{margin-top:20px;padding:13px;border-radius:12px 12px 12px 3px;background:#fff;font-size:9px;line-height:1.6;box-shadow:0 5px 15px rgba(0,0,0,.04)}
+.scene-message.reply{align-self:flex-end;margin-top:9px;border-radius:12px 12px 3px 12px;background:#f8dfe2}
+.scene-field{margin-top:11px;padding:12px;border:1px solid rgba(0,0,0,.12);background:#fff;color:#8b8580;font-size:9px}
+.scene-button{margin-top:11px;padding:12px;background:var(--red);color:white;text-align:center;font-size:9px;font-weight:800;letter-spacing:.5px}
+.scene-progress{height:3px;margin-top:auto;background:rgba(0,0,0,.08);overflow:hidden}
+.scene-progress:after{content:"";display:block;width:25%;height:100%;background:var(--red);animation:progressCycle 5s linear infinite}
+@keyframes progressCycle{from{transform:translateX(0)}to{transform:translateX(300%)}}
+.showcase-caption{position:absolute;bottom:-29px;left:0;right:0;text-align:center;color:#8b8580;font-size:8px;letter-spacing:1.4px}
+@media(prefers-reduced-motion:reduce){.showcase-scene{animation:none;opacity:0}.showcase-scene:first-child{opacity:1}.scene-progress:after{animation:none}}
+@media(max-width:760px){.bot-showcase{padding:48px 0}.showcase-heading h2{letter-spacing:-2px}.showcase-stage{min-height:0;grid-template-columns:1fr 1fr;gap:12px 10px;max-width:520px}.showcase-phone-wrap{grid-column:1/-1;grid-row:1;margin:0 auto 12px}.showcase-phone{width:242px;transform:rotate(-2deg)}.showcase-screen{height:465px}.showcase-scenes{height:400px}.showcase-side{display:contents}.showcase-note{padding:13px 12px;min-height:112px}.showcase-note:after{display:none}.showcase-note h3{font-size:14px}.showcase-note p{font-size:9px}.showcase-caption{position:static;grid-column:1/-1;margin-top:5px}}
+@media(max-width:390px){.showcase-phone{width:226px}.showcase-screen{height:450px}.showcase-scenes{height:385px}.showcase-note{padding:11px 10px}.showcase-note h3{font-size:13px}.showcase-note p{font-size:8px}}
 
 </style>
 </head>
@@ -170,55 +194,26 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 </div>
 </section>
 
-<section class="use-cases" aria-labelledby="useCasesTitle">
-  <div class="use-cases-head">
-    <h2 id="useCasesTitle">ЧТО ЕЩЁ МОЖЕТ БОТ</h2>
-    <span>ВОЗМОЖНЫЕ СЦЕНАРИИ / 02—04</span>
-  </div>
-  <p class="use-cases-intro">Онлайн-запись — только один из вариантов. Подбираем сценарий под процессы бизнеса: от первого вопроса клиента до заказа или заявки.</p>
-  <div class="use-cases-grid">
-    <article class="use-case">
-      <div class="use-case-image">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85" alt="Покупатель оформляет заказ онлайн" loading="lazy">
-        <span class="use-case-index">02 / ЗАКАЗЫ</span>
-      </div>
-      <div class="use-case-copy">
-        <h3>Каталог и заказы</h3>
-        <p>Показывает товары или услуги, помогает выбрать нужное и отправляет заказ владельцу бизнеса.</p>
-      </div>
-    </article>
-    <article class="use-case">
-      <div class="use-case-image">
-        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Команда обсуждает рабочие задачи" loading="lazy">
-        <span class="use-case-index">03 / КОНСУЛЬТАЦИИ</span>
-      </div>
-      <div class="use-case-copy">
-        <h3>Бот-консультант</h3>
-        <p>Отвечает на частые вопросы, знакомит с услугами и помогает клиенту понять, какой вариант ему подходит.</p>
-      </div>
-    </article>
-    <article class="use-case">
-      <div class="use-case-image">
-        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85" alt="Рабочее обсуждение проекта" loading="lazy">
-        <span class="use-case-index">04 / ЗАЯВКИ</span>
-      </div>
-      <div class="use-case-copy">
-        <h3>Сбор заявок</h3>
-        <p>Задаёт нужные вопросы, собирает контакты и передаёт обращение в Telegram — без длинной переписки.</p>
-      </div>
-    </article>
-    <article class="use-case">
-      <div class="use-case-image">
-        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85" alt="Команда планирует проект" loading="lazy">
-        <span class="use-case-index">05 / АВТОМАТИЗАЦИЯ</span>
-      </div>
-      <div class="use-case-copy">
-        <h3>Автоматизация процессов</h3>
-        <p>Помогает распределять обращения, собирать нужную информацию и упрощать повторяющиеся действия.</p>
-      </div>
-    </article>
-  </div>
-</section>
+<section class="bot-showcase" aria-labelledby="showcaseTitle">
+<div class="showcase-heading"><div class="eyebrow">БОЛЬШЕ ВОЗМОЖНОСТЕЙ / DIGIROOM</div>
+<h2 id="showcaseTitle">ОДИН БОТ —<br><span class="accent">МНОЖЕСТВО РЕШЕНИЙ.</span></h2>
+<p>От каталога товаров до автоматизации заявок — соберём удобный сценарий под задачи вашего бизнеса.</p></div>
+<div class="showcase-stage">
+<div class="showcase-side left">
+<article class="showcase-note"><span class="note-kicker">01 / ПРОДАЖИ</span><h3>Каталог и заказы</h3><p>Товары, услуги и оформление заказа прямо в боте.</p></article>
+<article class="showcase-note"><span class="note-kicker">02 / ПОДДЕРЖКА</span><h3>Бот-консультант</h3><p>Ответы на частые вопросы и помощь с выбором.</p></article>
+</div>
+<div class="showcase-phone-wrap"><div class="showcase-phone" aria-label="Анимированная демонстрация интерфейса Telegram-бота">
+<div class="showcase-screen"><div class="showcase-top"><strong>DIGIROOM BOT</strong><span>● онлайн</span></div><div class="showcase-scenes">
+<div class="showcase-scene"><span class="scene-label">КАТАЛОГ / 01</span><strong class="scene-title">ВЫБЕРИТЕ<br>ТОВАР</strong><p class="scene-copy">Подборка товаров и услуг с описанием и стоимостью.</p><div class="scene-list"><div class="scene-row">Уход за лицом <em>↗</em></div><div class="scene-row">Подарочные наборы <em>↗</em></div><div class="scene-row">Консультация <em>↗</em></div></div><div class="scene-button">ПЕРЕЙТИ К ЗАКАЗУ ↗</div><div class="scene-progress"></div></div>
+<div class="showcase-scene"><span class="scene-label">КОНСУЛЬТАЦИЯ / 02</span><strong class="scene-title">ЧЕМ МОЖЕМ<br>ПОМОЧЬ?</strong><div class="scene-message">Здравствуйте! Подскажите, пожалуйста, что вас интересует?</div><div class="scene-message reply">Хочу узнать подробнее об услугах.</div><div class="scene-message">Конечно! Вот основные направления и ответы на популярные вопросы.</div><div class="scene-progress"></div></div>
+<div class="showcase-scene"><span class="scene-label">ЗАЯВКА / 03</span><strong class="scene-title">ОСТАВЬТЕ<br>ЗАЯВКУ</strong><p class="scene-copy">Бот уточнит детали и передаст обращение менеджеру.</p><div class="scene-field">Как к вам обращаться?</div><div class="scene-field">Телефон или Telegram</div><div class="scene-field">Кратко опишите задачу</div><div class="scene-button">ОТПРАВИТЬ ЗАЯВКУ ↗</div><div class="scene-progress"></div></div>
+<div class="showcase-scene"><span class="scene-label">АВТОМАТИЗАЦИЯ / 04</span><strong class="scene-title">МЕНЬШЕ<br>РУТИНЫ.</strong><p class="scene-copy">Повторяющиеся действия — по понятному сценарию.</p><div class="scene-list"><div class="scene-row">Сбор информации <em>✓</em></div><div class="scene-row">Распределение заявок <em>✓</em></div><div class="scene-row">Уведомления команде <em>✓</em></div></div><div class="scene-button">ВСЁ ПОД КОНТРОЛЕМ</div><div class="scene-progress"></div></div>
+</div></div></div><div class="showcase-caption">ИНТЕРФЕЙС МЕНЯЕТСЯ · СЦЕНАРИЙ ПОДСТРАИВАЕТСЯ ПОД ВАС</div></div>
+<div class="showcase-side right">
+<article class="showcase-note"><span class="note-kicker">03 / ОБРАЩЕНИЯ</span><h3>Сбор заявок</h3><p>Контакты и детали обращения сразу поступают вам.</p></article>
+<article class="showcase-note"><span class="note-kicker">04 / ПРОЦЕССЫ</span><h3>Автоматизация</h3><p>Уведомления, распределение задач и меньше рутины.</p></article>
+</div></div></section>
 
 <section class="cta">
 <h2>НУЖЕН ТАКОЙ БОТ<br>ДЛЯ ТВОЕГО БИЗНЕСА?</h2>
