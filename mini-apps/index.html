@@ -895,40 +895,39 @@ body:before{content:"";position:fixed!important;inset:-8% -4% auto!important;hei
 
 
 <style id="miniapps-layout-correction-2026">
-/* Keep all four app concepts legible: two substantial phones, never a tiny stacked pair. */
-@media(min-width:901px){
- .concept.calm,.concept.estate{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)!important}
+/* Match the phone scale of concepts 01–02. Give calm/estate a full-width phone row. */
+@media(min-width:621px){
+ .concept.calm,.concept.estate{
+  display:grid!important;grid-template-columns:1fr!important;
+  grid-template-rows:auto auto auto auto auto!important;min-height:0!important
+ }
+ .concept.calm .example-top,.concept.estate .example-top{grid-column:1!important;grid-row:1!important}
+ .concept.calm>h3,.concept.estate>h3{grid-column:1!important;grid-row:2!important}
+ .concept.calm>p,.concept.estate>p{grid-column:1!important;grid-row:3!important;max-width:520px!important}
  .concept.calm .phone-pair,.concept.estate .phone-pair{
-  flex-direction:row!important;align-items:center!important;justify-content:center!important;
-  gap:clamp(8px,1vw,14px)!important;padding:12px 0!important;min-width:0!important
+  grid-column:1!important;grid-row:4!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;
+  gap:clamp(16px,2.4vw,30px)!important;padding:22px 0 12px!important;
+  min-width:0!important;width:100%!important
  }
  .concept.calm .phone,.concept.estate .phone{
-  width:clamp(142px,12.2vw,158px)!important;max-width:calc((100% - 14px)/2)!important;
-  min-width:0!important;flex:0 1 158px!important
+  width:clamp(160px,17vw,195px)!important;max-width:calc((100% - 24px)/2)!important;
+  min-width:0!important;flex:0 1 195px!important
  }
-}
-@media(max-width:900px) and (min-width:621px){
- .concept-examples{grid-template-columns:1fr!important}
- .concept{min-height:430px!important}
- .concept.calm,.concept.estate{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important}
- .concept.calm .phone-pair,.concept.estate .phone-pair{
-  grid-column:2!important;grid-row:2/5!important;flex-direction:row!important;
-  align-items:center!important;justify-content:center!important;gap:12px!important;padding:10px 0!important
- }
- .concept.calm .phone,.concept.estate .phone{
-  width:clamp(145px,18vw,170px)!important;max-width:calc((100% - 12px)/2)!important;
-  min-width:0!important;flex:0 1 170px!important
+ .concept.calm .pair-caption,.concept.estate .pair-caption{
+  grid-column:1!important;grid-row:5!important;justify-content:center!important
  }
 }
 @media(max-width:620px){
  .concept-examples{grid-template-columns:1fr!important}
  .concept.calm .phone-pair,.concept.estate .phone-pair{
   grid-column:1!important;grid-row:4!important;flex-direction:row!important;
-  align-items:flex-start!important;justify-content:center!important;gap:clamp(10px,3vw,18px)!important
+  align-items:flex-start!important;justify-content:center!important;
+  gap:clamp(10px,3vw,18px)!important;padding:17px 0 8px!important
  }
  .concept.calm .phone,.concept.estate .phone{
-  width:calc((100vw - 82px)/2)!important;max-width:184px!important;
-  min-width:0!important;flex:0 1 184px!important
+  width:clamp(137px,41vw,190px)!important;
+  max-width:calc((100vw - 83px)/2)!important;min-width:0!important;flex:0 1 184px!important
  }
  .concept.calm .phone:nth-child(2),.concept.estate .phone:nth-child(2){
   transform:rotate(1.6deg) translateY(9px)!important
