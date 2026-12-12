@@ -107,6 +107,25 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 .beauty-success b{display:block;font-size:24px;letter-spacing:-1px}
 .beauty-success p{font-size:9px;color:#666;line-height:1.6;margin:10px 0}
 
+
+/* ADDITIONAL BOT USE CASES */
+.use-cases{padding:58px 0 8px;border-top:1px solid var(--line)}
+.use-cases-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}
+.use-cases-head h2{font-size:clamp(28px,4vw,42px);line-height:1;letter-spacing:-2px;font-weight:800}
+.use-cases-head span{font-size:9px;letter-spacing:1.4px;color:var(--gray);white-space:nowrap}
+.use-cases-intro{max-width:570px;margin:-8px 0 25px;color:#625d59;font-size:12px;line-height:1.7}
+.use-cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.use-case{overflow:hidden;border:1px solid rgba(255,255,255,.82);border-radius:17px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.use-case-image{height:190px;position:relative;overflow:hidden;background:#ddd}
+.use-case-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.use-case:hover .use-case-image img{transform:scale(1.035)}
+.use-case-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.42))}
+.use-case-index{position:absolute;z-index:1;top:13px;left:14px;padding:7px 10px;border:1px solid rgba(255,255,255,.55);border-radius:30px;background:rgba(20,20,20,.25);color:#fff;font-size:9px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(8px)}
+.use-case-copy{padding:19px 20px 21px}
+.use-case-copy h3{font-size:20px;letter-spacing:-.7px;font-weight:800}
+.use-case-copy p{margin-top:8px;color:#625d59;font-size:11px;line-height:1.7}
+@media(max-width:700px){.use-cases{padding:42px 0 4px}.use-cases-head{align-items:flex-start;flex-direction:column;gap:9px}.use-cases-grid{grid-template-columns:1fr;gap:12px}.use-case-image{height:180px}.use-case-copy{padding:16px 17px}.use-case-copy h3{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -150,6 +169,57 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
 </div>
 </div>
 </section>
+
+<section class="use-cases" aria-labelledby="useCasesTitle">
+  <div class="use-cases-head">
+    <h2 id="useCasesTitle">ЧТО ЕЩЁ МОЖЕТ БОТ</h2>
+    <span>ВОЗМОЖНЫЕ СЦЕНАРИИ / 02—04</span>
+  </div>
+  <p class="use-cases-intro">Онлайн-запись — только один из вариантов. Подбираем сценарий под процессы бизнеса: от первого вопроса клиента до заказа или заявки.</p>
+  <div class="use-cases-grid">
+    <article class="use-case">
+      <div class="use-case-image">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85" alt="Покупатель оформляет заказ онлайн" loading="lazy">
+        <span class="use-case-index">02 / ЗАКАЗЫ</span>
+      </div>
+      <div class="use-case-copy">
+        <h3>Каталог и заказы</h3>
+        <p>Показывает товары или услуги, помогает выбрать нужное и отправляет заказ владельцу бизнеса.</p>
+      </div>
+    </article>
+    <article class="use-case">
+      <div class="use-case-image">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Команда обсуждает рабочие задачи" loading="lazy">
+        <span class="use-case-index">03 / КОНСУЛЬТАЦИИ</span>
+      </div>
+      <div class="use-case-copy">
+        <h3>Бот-консультант</h3>
+        <p>Отвечает на частые вопросы, знакомит с услугами и помогает клиенту понять, какой вариант ему подходит.</p>
+      </div>
+    </article>
+    <article class="use-case">
+      <div class="use-case-image">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85" alt="Рабочее обсуждение проекта" loading="lazy">
+        <span class="use-case-index">04 / ЗАЯВКИ</span>
+      </div>
+      <div class="use-case-copy">
+        <h3>Сбор заявок</h3>
+        <p>Задаёт нужные вопросы, собирает контакты и передаёт обращение в Telegram — без длинной переписки.</p>
+      </div>
+    </article>
+    <article class="use-case">
+      <div class="use-case-image">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85" alt="Команда планирует проект" loading="lazy">
+        <span class="use-case-index">05 / АВТОМАТИЗАЦИЯ</span>
+      </div>
+      <div class="use-case-copy">
+        <h3>Автоматизация процессов</h3>
+        <p>Помогает распределять обращения, собирать нужную информацию и упрощать повторяющиеся действия.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="cta">
 <h2>НУЖЕН ТАКОЙ БОТ<br>ДЛЯ ТВОЕГО БИЗНЕСА?</h2>
 <p>Разработаем сценарий под твои услуги, добавим нужные функции и настроим получение заявок.</p>
