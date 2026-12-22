@@ -91,6 +91,19 @@ summary,article .btn{min-height:40px}
 .steps span b{grid-column:1/-1;margin:0;font-weight:600}
 .steps{align-items:flex-start}
 }
+
+.dr-return{display:flex;justify-content:center;padding:20px 0 26px;clear:both}
+.dr-return a.dr-home{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#131313;color:white;border:0;border-radius:99px;padding:0 22px;min-height:44px;font:600 14px/1.2 Manrope,Arial,sans-serif;letter-spacing:normal;text-decoration:none;text-transform:none}
+.dr-return a.dr-home:after{display:none}
+.dr-return a.dr-home svg{width:20px;height:20px;transform:rotate(180deg);flex:none}
+.dr-return a.dr-home:hover{background:#ce2030}
+
+.steps{display:grid;grid-template-columns:1fr 22px 1fr 22px 1.3fr;gap:8px;align-items:stretch}
+.steps span,.steps span:last-child{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#ffffffc9;border:1px solid #14141418;border-radius:16px;text-align:center;padding:12px 5px;gap:4px;min-width:0}
+.steps span:not(:last-child):after{display:none}
+.step-arr{align-self:center;display:flex;justify-content:center}
+.step-arr svg{width:100%;height:auto}
+@media(max-width:600px){.steps{grid-template-columns:1fr 14px 1fr 14px 1.25fr;gap:3px;font-size:clamp(11px,3vw,13px)}.steps span,.steps span:last-child{padding:9px 2px;border-radius:11px;justify-content:flex-start}.steps span b{line-height:1.28;overflow-wrap:anywhere}.list a:first-child b{font-size:12px}}
 </style>
 <main>
 <header><a class="logo" href="../index.html">DIGIROOM<em>.</em></a><a href="https://t.me/Di_room_bot?start=general">Обсудить проект</a></header>
