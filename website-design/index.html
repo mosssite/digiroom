@@ -24,25 +24,26 @@ h1 span{display:block;color:var(--red);padding-top:.06em}
 .project{min-width:0;overflow:hidden;border:1px solid rgba(15,15,15,.12);border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;color:inherit;transition:.25s}
 .project:hover{transform:translateY(-4px);border-color:rgba(223,23,44,.4)}
 .preview{height:225px;overflow:hidden;position:relative;background:#e8e4df;border-bottom:1px solid var(--line)}
-.preview iframe{width:400%;height:900px;border:0;transform:scale(.25);transform-origin:top left;pointer-events:none;background:var(--paper)}
+.preview iframe{width:400%;height:400%;border:0;transform:scale(.25);transform-origin:top left;pointer-events:none;background:var(--paper)}
 .project-info{padding:17px}
 .project .top{font-size:9px;letter-spacing:1.3px;opacity:.65;font-weight:800;margin-bottom:12px}
 .project h2{font-size:clamp(20px,2.4vw,29px);line-height:1;letter-spacing:-.06em;margin:0 0 18px}
 .project .bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:9px;font-weight:800;letter-spacing:.8px}
 .project .bottom b{font-size:20px;color:var(--red)}
-.project{min-height:270px;padding:23px;border:1px solid rgba(255,255,255,.85);border-radius:18px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;transition:.25s}
+.project{min-height:270px;padding:0;border:1px solid rgba(255,255,255,.85);border-radius:18px;background:rgba(255,255,255,.48);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;transition:.25s}
 .project:hover{transform:translateY(-4px);border-color:rgba(223,23,44,.4)}
 .project.dark{background:radial-gradient(ellipse at 85% 12%,rgba(223,23,44,.65),transparent 50%),linear-gradient(145deg,#111,#2a1116);color:white;border-color:rgba(255,255,255,.2)}
 .project .top{font-size:10px;letter-spacing:1.5px;opacity:.7;font-weight:800}
 .project h2{font-size:clamp(28px,4vw,43px);line-height:.95;letter-spacing:-.06em;margin:0}
 .project p{font-size:12px;line-height:1.6;max-width:330px;opacity:.75;margin:12px 0 0}
 .project .bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid currentColor;padding-top:14px;margin-top:22px;font-size:10px;font-weight:800;letter-spacing:.8px}
-.project .bottom b{font-size:20px;color:var(--red)}
+.project .bottom b{flex:none;line-height:1}
 .project.dark .bottom b{color:#ff6672}
 .pending{opacity:.68;cursor:default}
 .note{padding:18px 0;border-top:1px solid var(--line);font-size:11px;color:#625c57;line-height:1.7}
 footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:1.2px}
-@media(max-width:850px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:650px){.page{padding:0 20px 90px}.projects{grid-template-columns:1fr}.preview{height:240px}header{height:70px}h1{letter-spacing:-.04em;line-height:1.18} h1 span{padding-top:.08em}.project h2{font-size:clamp(17px,5.2vw,21px);line-height:1.08;letter-spacing:-.045em}}
+
+@media(max-width:650px){.page{padding:0 20px 90px}.projects{grid-template-columns:1fr}.preview{height:240px}header{height:70px}h1{letter-spacing:-.04em;line-height:1.18} h1 span{padding-top:.08em}.project h2{font-size:clamp(17px,5.2vw,21px);line-height:1.08;letter-spacing:-.045em}}
 
 /* Mobile/tablet title fit: keep the two-card layout, prevent heading overflow */
 @media (max-width: 900px){
@@ -54,27 +55,131 @@ footer{padding-top:28px;display:flex;justify-content:space-between;color:var(--m
 .project-info{min-width:0}
 .project h2{font-size:clamp(15px,3.8vw,20px);line-height:1.12;letter-spacing:-.035em;overflow-wrap:normal;word-break:normal;hyphens:none}
 .project h2 span{display:block;white-space:nowrap}
-@media(max-width:650px){.project h2{font-size:clamp(14px,3.8vw,17px)}}
+@media(max-width:650px){.project h2{font-size:clamp(18px,5.2vw,21px)}}
 </style>
-</head>
+<style>
+header.service-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:80px!important;
+  gap:8px;
+  border-bottom:1px solid rgba(15,15,15,.14);
+}
+.service-header a,.service-header + .back {
+  font-family:Manrope,sans-serif;
+  font-weight:800;
+  color:#101010;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.service-header .service-brand {
+  font-size:clamp(17px,4.6vw,23px);
+  letter-spacing:-.05em;
+}
+.service-brand::before {
+  content:"";
+  display:inline-block;
+  vertical-align:.1em;
+  width:.4em;
+  height:.4em;
+  margin-right:.35em;
+  border-radius:50%;
+  background:#df172c;
+}
+.service-brand span {color:#df172c}
+.service-header .service-contact {
+  display:inline-flex;
+  align-items:center;
+  gap:.65em;
+  padding:0 clamp(10px,2vw,18px);
+  min-height:42px;
+  border:1px solid #171717;
+  border-radius:40px;
+  font-size:clamp(9px,2.4vw,11px);
+  letter-spacing:.035em;
+}
+.service-contact span {font-size:1.35em}
+.service-header + .back {
+  display:inline-block;
+  margin:20px 0 0;
+  color:#625e5a;
+  font-size:11px;
+  letter-spacing:.06em;
+}
+.service-header a:hover,.service-header + .back:hover {color:#cf1427}
+@media(max-width:600px){
+  header.service-header {height:68px!important}
+  .service-header + .back {margin-top:16px}
+}
+</style>
+<style>
+.project:first-child{background:#fff;color:#a6081b;--red:#a6081b}
+.project:nth-child(2){background:#fff;color:#505b22;--red:#505b22}
+.project:nth-child(-n+2) .top{opacity:1}
+.project:nth-child(3){background:#fff;color:#161619;--red:#a34616}
+.project:nth-child(3) h2 span+span{color:#a34616}
+.project:nth-child(3) .top,.project:nth-child(3) .bottom{color:#9e451a;opacity:1}
+.project .top{opacity:.9}
+.project:first-child iframe{width:400%;height:400%}
+.project:first-child .preview{background:#ff89ac}
+ .gallery-nav{display:none}
+@media(max-width:1050px){.project .preview{height:auto;aspect-ratio:1.55}}
+@media(max-width:650px){
+ .projects{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:26px 20px 6px;margin-inline:-20px;scroll-padding-inline:20px}
+ .projects::-webkit-scrollbar{display:none}
+ .projects .project{flex:0 0 90%;min-width:0;scroll-snap-align:start}
+ .projects .project:last-child{scroll-snap-align:end}
+ .gallery-nav{display:flex;justify-content:center;margin-bottom:12px}
+ .gallery-nav button{background:none;border:none;padding:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+ .gallery-nav button:after{content:"";width:7px;height:7px;border-radius:8px;background:#aaa6a4}
+ .gallery-nav [aria-current=true]:after{background:var(--red);width:22px}
+}
+</style><style>.right6{vertical-align:middle;flex:none;width:1.35em;height:1.35em;transform:none!important}a:has(.right6) span{transform:none!important}</style></head>
 <body>
 <div class="page">
-<header><a class="logo" href="/digiroom/index.html">DIGIROOM<span>.</span></a><div class="meta">ДИЗАЙН САЙТОВ / ПРИМЕРЫ</div></header>
-<a class="back" href="/digiroom/index.html#services">← ВСЕ УСЛУГИ</a>
+<header class="service-header">
+<a class="service-brand" href="../index.html">DIGIROOM<span>.</span></a>
+<a class="service-contact" href="https://t.me/Di_room_bot?start=web">ОБСУДИТЬ ПРОЕКТ <span aria-hidden="true"><svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></span></a>
+</header>
+<a class="back" href="../index.html#services">← ВСЕ УСЛУГИ</a>
 <main>
 <section class="hero">
-<div class="eyebrow">03 / ОДНОСТРАНИЧНЫЕ САЙТЫ</div>
+<div class="eyebrow">ОДНОСТРАНИЧНЫЕ САЙТЫ</div>
 <h1>ДИЗАЙН<br><span>САЙТОВ.</span></h1>
-<p class="intro">Дизайн одностраничных сайтов: от структуры и визуальной концепции до макетов для desktop и mobile и кликабельного прототипа в Figma. Ниже — демонстрационные концепты Digiroom.</p>
+<p class="intro">Продумываем структуру и визуальный стиль сайта, создаём макеты для компьютера и телефона и собираем интерактивный прототип в Figma.</p>
 </section>
-<section class="projects">
-<a class="project" href="/digiroom/website-design/creative-studio.html"><div class="preview"><iframe src="/digiroom/website-design/creative-studio.html" title="Предпросмотр креативной студии" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 01</div><h2><span>Креативная</span><span>студия.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
-<a class="project" href="/digiroom/website-design/beauty-studio.html"><div class="preview"><iframe src="/digiroom/website-design/beauty-studio.html" title="Предпросмотр студии красоты" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 02</div><h2><span>Студия</span><span>красоты.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
-<a class="project" href="/digiroom/website-design/personal-brand.html"><div class="preview"><iframe src="/digiroom/website-design/personal-brand.html" title="Предпросмотр личного бренда" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">DEMO CONCEPT / 03</div><h2><span>Личный</span><span>бренд.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b>↗︎</b></div></div></a>
+<section class="projects" id="projects" aria-label="Примеры сайтов">
+<a class="project" href="/digiroom/website-design/creative-studio.html?v=botanical3"><div class="preview"><iframe src="/digiroom/website-design/creative-studio.html?v=botanical3" title="Предпросмотр креативной студии" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">КОНЦЕПЦИЯ / 01</div><h2><span>Креативная</span><span>студия.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b><svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></b></div></div></a>
+<a class="project" href="/digiroom/website-design/beauty-studio.html?v=tishe3"><div class="preview"><iframe src="/digiroom/website-design/beauty-studio.html?v=tishe3" title="Предпросмотр студии растяжки" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">КОНЦЕПЦИЯ / 02</div><h2><span>Студия</span><span>растяжки.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b><svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></b></div></div></a>
+<a class="project" href="/digiroom/website-design/personal-brand.html?v=sever3"><div class="preview"><iframe src="/digiroom/website-design/personal-brand.html?v=sever3" title="Предпросмотр личного бренда" loading="lazy" tabindex="-1"></iframe></div><div class="project-info"><div class="top">КОНЦЕПЦИЯ / 03</div><h2><span>Личный</span><span>бренд.</span></h2><div class="bottom"><span>СМОТРЕТЬ САЙТ</span><b><svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></b></div></div></a>
 </section>
-<div class="note">Все примеры — демонстрационные концепты, а не реальные клиентские проекты. Разработка и публикация сайта не входят в услугу Website Design.</div>
+<div class="gallery-nav" role="group" aria-label="Выбрать пример"></div>
+<script>
+const gallery=document.querySelector('.projects');
+const controls=document.querySelector('.gallery-nav');
+const cards=Array.from(gallery.querySelectorAll('.project'));
+const dots=cards.map((card,i)=>{
+  const dot=document.createElement('button');
+  dot.type='button';
+  dot.setAttribute('aria-label',card.querySelector('h2').innerText.replace(/\s+/g,' '));
+  dot.onclick=()=>card.scrollIntoView({block:'nearest',inline:i===cards.length-1?'end':'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  controls.append(dot);
+  return dot;
+});
+function showCurrent(){
+  const center=gallery.getBoundingClientRect().left+gallery.clientWidth/2;
+  const distances=cards.map(card=>Math.abs(card.getBoundingClientRect().left+card.offsetWidth/2-center));
+  const active=distances.indexOf(Math.min(...distances));
+  dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===active)));
+}
+gallery.addEventListener('scroll',showCurrent,{passive:true});
+window.addEventListener('resize',showCurrent);
+showCurrent();
+</script>
+<div class="note">Все примеры — демонстрационные концепты, а не реальные клиентские проекты. Разработка и публикация сайта не входят в услугу «Дизайн сайтов».</div>
 </main>
-<footer><span>DIGIROOM © 2026</span><span>WEBSITE DESIGN / 03</span></footer>
+<footer><span>DIGIROOM © 2026</span><span>ДИЗАЙН САЙТОВ</span></footer>
 </div>
 </body>
 </html>
