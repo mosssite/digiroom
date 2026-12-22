@@ -135,17 +135,30 @@ header.service-header {
  .gallery-nav button:after{content:"";width:7px;height:7px;border-radius:8px;background:#aaa6a4}
  .gallery-nav [aria-current=true]:after{background:var(--red);width:22px}
 }
-</style><style>.right6{vertical-align:middle;flex:none;width:1.35em;height:1.35em;transform:none!important}a:has(.right6) span{transform:none!important}</style></head>
+</style><style>.right6{vertical-align:middle;flex:none;width:1.35em;height:1.35em;transform:none!important}a:has(.right6) span{transform:none!important}</style><style>.dr-vector{display:inline-block!important;vertical-align:-.18em!important;width:1.24em!important;height:1.24em!important;flex:none;pointer-events:none}.web-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px auto;max-width:950px}
+.web-prices article{padding:18px;border-radius:20px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.web-prices article+article{background:radial-gradient(ellipse at 98% 0%,#cc637c,transparent 65%),linear-gradient(130deg,#ffdfce,#fac0bf)}
+.web-prices h2{font-size:clamp(17px,2vw,22px);line-height:1.3;letter-spacing:normal;margin:0}
+.web-prices strong{font-size:clamp(27px,3vw,34px);line-height:1.1}
+.web-prices p{font-size:15px;line-height:1.45;margin:0 0 6px}
+.web-prices a{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;color:white;background:#111;border-radius:50px;text-decoration:none;font-size:13px;font-weight:700;min-height:44px}
+@media(max-width:700px){.web-prices{grid-template-columns:1fr;gap:10px}.web-prices article{padding:15px}}</style><style>
+.dr-return{display:flex;justify-content:center;padding:20px 0 26px;clear:both}
+.dr-return a.dr-home{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#131313;color:white;border:0;border-radius:99px;padding:0 22px;min-height:44px;font:600 14px/1.2 Manrope,Arial,sans-serif;letter-spacing:normal;text-decoration:none;text-transform:none}
+.dr-return a.dr-home:after{display:none}
+.dr-return a.dr-home svg{width:20px;height:20px;transform:rotate(180deg);flex:none}
+.dr-return a.dr-home:hover{background:#ce2030}
+</style></head>
 <body>
 <div class="page">
 <header class="service-header">
 <a class="service-brand" href="../index.html">DIGIROOM<span>.</span></a>
 <a class="service-contact" href="https://t.me/Di_room_bot?start=web">ОБСУДИТЬ ПРОЕКТ <span aria-hidden="true"><svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></span></a>
 </header>
-<a class="back" href="../index.html#services">← ВСЕ УСЛУГИ</a>
+<a class="back" href="../index.html#services"><svg class="dr-vector" style="transform:rotate(180deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg> ВСЕ УСЛУГИ</a>
 <main>
 <section class="hero">
-<div class="eyebrow">ОДНОСТРАНИЧНЫЕ САЙТЫ</div>
+<div class="eyebrow">ВЕБ-ДИЗАЙН</div>
 <h1>ДИЗАЙН<br><span>САЙТОВ.</span></h1>
 <p class="intro">Продумываем структуру и визуальный стиль сайта, создаём макеты для компьютера и телефона и собираем интерактивный прототип в Figma.</p>
 </section>
@@ -177,9 +190,9 @@ gallery.addEventListener('scroll',showCurrent,{passive:true});
 window.addEventListener('resize',showCurrent);
 showCurrent();
 </script>
-<div class="note">Все примеры — демонстрационные концепты, а не реальные клиентские проекты. Разработка и публикация сайта не входят в услугу «Дизайн сайтов».</div>
+<section class="web-prices" aria-label="Стоимость дизайна сайта"><article><h2>Одностраничный сайт</h2><strong>25 000 ₽</strong><p>Вся информация на одной странице. Меню плавно прокручивает её до нужного раздела без переходов на другие страницы.</p><a href="https://t.me/Di_room_bot?start=web">Обсудить проект <svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></a></article><article><h2>Многостраничный сайт</h2><strong>от 30 000 ₽</strong><p>От двух страниц с переходами между ними. Итоговую стоимость рассчитаем индивидуально с учётом количества страниц, их сложности и функционала.</p><a href="https://t.me/Di_room_bot?start=web">Обсудить проект <svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></a></article></section><div class="note">Все примеры — демонстрационные концепты, а не реальные клиентские проекты. Разработка и публикация сайта не входят в услугу «Дизайн сайтов».</div>
 </main>
-<footer><span>DIGIROOM © 2026</span><span>ДИЗАЙН САЙТОВ</span></footer>
+<footer><span>DIGIROOM © 2026</span><span>ДИЗАЙН САЙТОВ</span></footer><div class="dr-return"><a class="dr-home" href="../index.html"><svg  width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg>Вернуться на главную</a></div>
 </div>
 </body>
 </html>

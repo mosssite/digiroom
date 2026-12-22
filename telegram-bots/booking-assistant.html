@@ -167,7 +167,7 @@ footer p{text-align:right;color:var(--gray);font-size:9px;line-height:1.8}
  .cap-row i{width:32%}
  .cap-plus{display:block}
  .cap-grid article:first-child .cap-btn{display:none}
- .cap-grid article:first-child .cap-row>div:after{content:"В корзину →";display:block;width:fit-content;margin-top:6px;border-radius:30px;background:#111;color:white;padding:5px 12px;font-size:13px}
+ .cap-grid article:first-child .cap-row>div:after{content:"В корзину";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10H18 M11 3L18 10L11 17' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-position:right 8px center!important;background-repeat:no-repeat!important;background-size:1.2em!important;padding-right:2.1em!important;display:block;width:fit-content;margin-top:6px;border-radius:30px;background:#111;color:white;padding:5px 12px;font-size:13px}
  .cap-grid article:first-child .cap-row>div{font-weight:700}
  .cap-grid article:first-child small{font-weight:400;margin-top:2px}
  .cap-agenda p{margin:0;padding:6px 0 6px 36px}
@@ -223,7 +223,7 @@ header .logo{font-size:19px}
 #demo .beauty-service{padding:16px 10px;border:none;box-shadow:0 4px 14px #4525290b;font-family:inherit}
 #demo .beauty-service b,#demo .beauty-service em{font-size:14px}
 #demo .beauty-service small{display:none}
-#demo .beauty-service em:after{content:" ›";color:#111;margin-left:6px}
+#demo .beauty-service em:after{content:"";display:inline-block;width:1.2em;height:1.2em;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10H18 M11 3L18 10L11 17' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;color:#111;margin-left:6px}
 #demo .beauty-service:hover{background:#ffeded}
 #demo :is(button,input,.beauty-summary){border-radius:13px}
 #demo :is(.beauty-option,.beauty-summary,.beauty-success p,.beauty-muted){font-size:14px;overflow-wrap:anywhere}
@@ -322,6 +322,12 @@ header.service-header {
 #features .cap-body{width:min(100%,390px);margin:0 auto;padding:10px 18px 22px;gap:12px;font-size:15px;container-type:inline-size}
 #features .cap-row i{width:32%}
 #features .cap-toggle:focus-visible{outline:2px solid #df172c;outline-offset:-3px;border-radius:20px}
+</style><style>.dr-vector{display:inline-block!important;vertical-align:-.18em!important;width:1.24em!important;height:1.24em!important;flex:none;pointer-events:none}</style><style>
+.dr-return{display:flex;justify-content:center;padding:20px 0 26px;clear:both}
+.dr-return a.dr-home{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#131313;color:white;border:0;border-radius:99px;padding:0 22px;min-height:44px;font:600 14px/1.2 Manrope,Arial,sans-serif;letter-spacing:normal;text-decoration:none;text-transform:none}
+.dr-return a.dr-home:after{display:none}
+.dr-return a.dr-home svg{width:20px;height:20px;transform:rotate(180deg);flex:none}
+.dr-return a.dr-home:hover{background:#ce2030}
 </style></head>
 <body>
 <div class="page">
@@ -329,7 +335,7 @@ header.service-header {
 <a class="service-brand" href="../index.html">DIGIROOM<span>.</span></a>
 <a class="service-contact" href="https://t.me/Di_room_bot?start=bot">ОБСУДИТЬ ПРОЕКТ <span aria-hidden="true"><svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></span></a>
 </header>
-<a class="back" href="../index.html#services">← ВСЕ УСЛУГИ</a>
+<a class="back" href="../index.html#services"><svg class="dr-vector" style="transform:rotate(180deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg> ВСЕ УСЛУГИ</a>
 <main>
 <section class="hero">
 <div class="eyebrow">01 / АВТОМАТИЗАЦИЯ</div>
@@ -415,7 +421,7 @@ header.service-header {
 <div id="cap-01" class="cap-body">
 <div class="cap-row"><i></i><div>Кресло Луна<small>29 000 ₽</small></div><span class="cap-plus" aria-hidden="true">+</span></div>
 <div class="cap-row"><i class="lamp"></i><div>Лампа Точка<small>6 500 ₽</small></div><span class="cap-plus" aria-hidden="true">+</span></div>
-<div class="cap-btn">В корзину →</div>
+<div class="cap-btn">В корзину <svg class="dr-vector" style="transform:rotate(0deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></div>
 </div></article>
 <article>
 <h3><span>02</span>Бот-<br>консультант</h3>
@@ -423,7 +429,7 @@ header.service-header {
 <div id="cap-02" class="cap-body cap-chat">
 <p>Куда поехать в мае?</p>
 <div>Попробуйте Португалию</div>
-<div class="cap-row"><i class="lisbon"></i><div>Лиссабон<small class="accent">Смотреть →</small></div></div>
+<div class="cap-row"><i class="lisbon"></i><div>Лиссабон<small class="accent">Смотреть <svg class="dr-vector" style="transform:rotate(0deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></small></div></div>
 </div></article>
 <article>
 <h3><span>03</span>Бот для<br>записи</h3>
@@ -432,7 +438,7 @@ header.service-header {
 <div class="cap-row"><i class="studio"></i><div>Пилатес<small>50 минут</small></div></div>
 <div class="cap-choose">Выберите дату</div>
 <div class="cap-slots"><span>12 мая</span><span>13 мая</span><span>14 мая</span><span>10:00</span><span class="accent">14:00</span><span>18:00</span></div>
-<div class="cap-btn">Записаться →</div>
+<div class="cap-btn">Записаться <svg class="dr-vector" style="transform:rotate(0deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></div>
 </div></article>
 <article>
 <h3><span>04</span>Бот-<br>ассистент</h3>
@@ -446,13 +452,9 @@ header.service-header {
 </div>
 </section>
 
-<section class="cta">
-<h2>НУЖЕН ТАКОЙ БОТ<br>ДЛЯ ВАШЕГО БИЗНЕСА?</h2>
-<p>Разработаем сценарий под ваши услуги, добавим нужные функции и настроим получение заявок.</p>
-<a href="https://t.me/Di_room_bot?start=bot">ОБСУДИТЬ ПРОЕКТ <span><svg class="right6" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></span></a>
-</section>
+
 </main>
-<footer><div class="footer-title">DIGIROOM<span>.</span></div><p>DIGITAL SOLUTIONS STUDIO<br>© 2026 ALL RIGHTS RESERVED</p></footer>
+<footer><div class="footer-title">DIGIROOM<span>.</span></div><p>DIGITAL SOLUTIONS STUDIO<br>© 2026 ALL RIGHTS RESERVED</p></footer><div class="dr-return"><a class="dr-home" href="../index.html"><svg  width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg>Вернуться на главную</a></div>
 </div>
 <script>
 const capToggles=document.querySelectorAll('.cap-toggle');
@@ -468,18 +470,18 @@ const demoTimes=['10:00','12:30','14:00','16:30'];
 function renderBeauty(markup){beautyApp.innerHTML=markup;beautyApp.scrollTop=0}
 const beautyHome=beautyApp.innerHTML;
 function resetBeauty(){Object.keys(demoState).forEach(key=>demoState[key]='');renderBeauty(beautyHome)}
-function showBeautyDates(){renderBeauty(`<div class="beauty-view"><button class="beauty-back" data-home>← НАЗАД К УСЛУГАМ</button><h3>ВЫБЕРИТЕ ДАТУ</h3><p class="beauty-muted">${demoState.service} · ${demoState.duration} · ${demoState.price}</p><div class="beauty-options">${demoDates.map(d=>`<button class="beauty-option" data-date="${d}">${d}</button>`).join('')}</div></div>`)}
-function showBeautyTimes(){renderBeauty(`<div class="beauty-view"><button class="beauty-back" data-dates>← ИЗМЕНИТЬ ДАТУ</button><h3>СВОБОДНОЕ ВРЕМЯ</h3><p class="beauty-muted">${demoState.date}. Выберите удобное время.</p><div class="beauty-options">${demoTimes.map(t=>`<button class="beauty-option" data-time="${t}">${t}</button>`).join('')}</div></div>`)}
-function showBeautyDetails(){renderBeauty(`<div class="beauty-view"><button class="beauty-back" data-times>← ИЗМЕНИТЬ ВРЕМЯ</button><h3>ВАШИ ДАННЫЕ</h3><p class="beauty-muted">Для демо можно указать вымышленные данные.</p><div class="beauty-summary">${demoState.service}<br>${demoState.date} · ${demoState.time}<br>${demoState.price}</div><form id="beautyDetails"><div class="beauty-field"><label for="demoName">ИМЯ</label><input id="demoName" name="name" placeholder="Как к вам обращаться?" required maxlength="50"></div><div class="beauty-field"><label for="demoPhone">ТЕЛЕФОН</label><input id="demoPhone" name="phone" type="tel" placeholder="+7 900 000-00-00" required maxlength="25"></div><button class="beauty-primary">ПОСМОТРЕТЬ ПОДТВЕРЖДЕНИЕ →</button></form></div>`)
+function showBeautyDates(){renderBeauty(`<div class="beauty-view"><button class="beauty-back" data-home><svg class="dr-vector" style="transform:rotate(180deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg> НАЗАД К УСЛУГАМ</button><h3>ВЫБЕРИТЕ ДАТУ</h3><p class="beauty-muted">${demoState.service} · ${demoState.duration} · ${demoState.price}</p><div class="beauty-options">${demoDates.map(d=>`<button class="beauty-option" data-date="${d}">${d}</button>`).join('')}</div></div>`)}
+function showBeautyTimes(){renderBeauty(`<div class="beauty-view"><button class="beauty-back" data-dates><svg class="dr-vector" style="transform:rotate(180deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg> ИЗМЕНИТЬ ДАТУ</button><h3>СВОБОДНОЕ ВРЕМЯ</h3><p class="beauty-muted">${demoState.date}. Выберите удобное время.</p><div class="beauty-options">${demoTimes.map(t=>`<button class="beauty-option" data-time="${t}">${t}</button>`).join('')}</div></div>`)}
+function showBeautyDetails(){renderBeauty(`<div class="beauty-view"><button class="beauty-back" data-times><svg class="dr-vector" style="transform:rotate(180deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg> ИЗМЕНИТЬ ВРЕМЯ</button><h3>ВАШИ ДАННЫЕ</h3><p class="beauty-muted">Для демо можно указать вымышленные данные.</p><div class="beauty-summary">${demoState.service}<br>${demoState.date} · ${demoState.time}<br>${demoState.price}</div><form id="beautyDetails"><div class="beauty-field"><label for="demoName">ИМЯ</label><input id="demoName" name="name" placeholder="Как к вам обращаться?" required maxlength="50"></div><div class="beauty-field"><label for="demoPhone">ТЕЛЕФОН</label><input id="demoPhone" name="phone" type="tel" placeholder="+7 900 000-00-00" required maxlength="25"></div><button class="beauty-primary">ПОСМОТРЕТЬ ПОДТВЕРЖДЕНИЕ <svg class="dr-vector" style="transform:rotate(0deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></button></form></div>`)
   const fields=document.getElementById('beautyDetails').elements;
   fields.namedItem('name').value=demoState.name;
   fields.namedItem('phone').value=demoState.phone;
 }
-function showBeautyConfirm(){renderBeauty(`<div class="beauty-view"><button class="beauty-back" data-details>← НАЗАД</button><h3>ПРОВЕРЬТЕ ДАННЫЕ</h3><div class="beauty-summary">${demoState.service}<br>${demoState.date} · ${demoState.time}<br><span data-name></span><br><span data-phone></span><br>${demoState.price}</div><button class="beauty-primary" data-finish>ЗАВЕРШИТЬ ДЕМО →</button></div>`)
+function showBeautyConfirm(){renderBeauty(`<div class="beauty-view"><button class="beauty-back" data-details><svg class="dr-vector" style="transform:rotate(180deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg> НАЗАД</button><h3>ПРОВЕРЬТЕ ДАННЫЕ</h3><div class="beauty-summary">${demoState.service}<br>${demoState.date} · ${demoState.time}<br><span data-name></span><br><span data-phone></span><br>${demoState.price}</div><button class="beauty-primary" data-finish>ЗАВЕРШИТЬ ДЕМО <svg class="dr-vector" style="transform:rotate(0deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></button></div>`)
   beautyApp.querySelector('[data-name]').textContent=demoState.name;
   beautyApp.querySelector('[data-phone]').textContent=demoState.phone;
 }
-function finishBeauty(){renderBeauty(`<div class="beauty-success"><div style="font-size:36px;color:#df172c;margin-bottom:12px">✓</div><b>ВОТ ТАК ВЫГЛЯДИТ ЗАПИСЬ</b><p>Это демонстрация Digiroom. Настоящая заявка никуда не отправлена. В реальном подключённом боте данные поступят владельцу бизнеса в Telegram.</p><button class="beauty-primary" data-home>ПОСМОТРЕТЬ ЕЩЁ РАЗ →</button></div>`)}
+function finishBeauty(){renderBeauty(`<div class="beauty-success"><div style="font-size:36px;color:#df172c;margin-bottom:12px">✓</div><b>ВОТ ТАК ВЫГЛЯДИТ ЗАПИСЬ</b><p>Это демонстрация Digiroom. Настоящая заявка никуда не отправлена. В реальном подключённом боте данные поступят владельцу бизнеса в Telegram.</p><button class="beauty-primary" data-home>ПОСМОТРЕТЬ ЕЩЁ РАЗ <svg class="dr-vector" style="transform:rotate(0deg)!important" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H18 M11 3L18 10L11 17"/></svg></button></div>`)}
 beautyApp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.service!==undefined){demoState.service=b.dataset.service;demoState.price=b.dataset.price;demoState.duration=b.dataset.duration;showBeautyDates()}
 else if(b.dataset.date){demoState.date=b.dataset.date;showBeautyTimes()}
